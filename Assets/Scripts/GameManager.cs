@@ -1,5 +1,7 @@
+//using LZWPCore;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : NetworkBehaviour
 {
@@ -211,6 +213,57 @@ public class GameManager : NetworkBehaviour
             netObj.transform.rotation = rot;
         }
     }
+
+    /*
+    private void ShiftPlayer(Vector3 offset)
+    {
+        // U¿ywamy przypisanego playerTransform, a jeœli jest pusty – pobieramy LzwpCoreOrigin
+        Transform target = playerTransform != null 
+            ? playerTransform 
+            : (LzwpCoreOrigin.Instance != null ? LzwpCoreOrigin.Instance.transform : null);
+
+        if (target == null)
+        {
+            Debug.LogError("[GameManager] Brak referencji do gracza/kamery oraz brak LzwpCoreOrigin w scenie!");
+            return;
+        }
+
+        bool isLzwpOrigin = LzwpCoreOrigin.Instance != null && target == LzwpCoreOrigin.Instance.transform;
+
+        // LzwpCoreOrigin jest automatycznie synchronizowany przez bibliotekê z instancji nadrzêdnej (Master/Server)
+        // na wszystkie instancje podrzêdne, wiêc zmieniamy go tylko na serwerze[cite: 22, 32]
+        if (isLzwpOrigin && !IsServer)
+        {
+            return;
+        }
+
+        // Jeœli obiekt posiada LzwpCoreMovementController, bezpoœrednia zmiana transform.position
+        // zosta³aby nadpisana w kolejnej klatce — nale¿y u¿yæ metody Teleport()[cite: 24]
+        if (target.TryGetComponent<LzwpCoreMovementController>(out var lzwpMovement))
+        {
+            lzwpMovement.Teleport(target.position + offset, target.rotation);
+            return;
+        }
+
+        // Standardowa obs³uga dla zwyk³ych obiektów / awatara
+        CharacterController cc = target.GetComponent<CharacterController>();
+        if (cc == null) cc = target.GetComponentInChildren<CharacterController>();
+
+        if (cc != null) cc.enabled = false;
+
+        Rigidbody rb = target.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.position += offset;
+        }
+
+        target.position += offset;
+
+        if (cc != null) cc.enabled = true;
+    }
+     */
 
     private void ShiftPlayer(Vector3 offset)
     {

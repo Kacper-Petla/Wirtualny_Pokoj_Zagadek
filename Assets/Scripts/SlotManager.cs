@@ -293,55 +293,52 @@ public class SlotManager : NetworkBehaviour
 
     private void GeneratePuzzlesData()
     {
-        // 1. ZAGADKA 1: Średnia arytmetyczna 5 liczb
-        // Losujemy średnią od 12.0 do 45.8 z krokiem 0.2 (ułamek dziesiętny: .0, .2, .4, .6, .8)
-        int step = UnityEngine.Random.Range(60, 230); // 60 * 0.2 = 12.0, 229 * 0.2 = 45.8
-        int sum = step; // Suma 5 liczb całkowitych = step
-        float mean1 = sum / 5.0f;
+        // 1. ZAGADKA 1: Średnia arytmetyczna 5 liczb całkowitych
+        // Losujemy docelową średnią od 120 do 458 (liczba 3-cyfrowa bez przecinka)
+        int mean1 = UnityEngine.Random.Range(120, 459);
+        int sum = mean1 * 5; // Suma 5 liczb całkowitych
 
-        // Rozbijamy sumę na 5 liczb wokół średniej
-        int baseVal = sum / 5;
-        int rem = sum % 5;
+        // Rozbijamy sumę na 5 identycznych bazowych wartości
         int[] vals = new int[5];
-        for (int i = 0; i < 5; i++) vals[i] = baseVal + (i < rem ? 1 : 0);
+        for (int i = 0; i < 5; i++) vals[i] = mean1;
 
-        // Lekkie rozproszenie liczb, by nie były identyczne
-        vals[0] -= 4; vals[1] += 4;
-        vals[2] -= 2; vals[3] += 2;
+        // Rozproszenie liczb wokół średniej (zachowuje stałą sumę, wszystkie wartości > 0)
+        vals[0] -= 40; vals[1] += 40;
+        vals[2] -= 20; vals[3] += 20;
 
         syncedBoard1Text.Value = $"Ostatnie wygrane:\n {vals[0]}\n {vals[1]}\n {vals[2]}\n {vals[3]}\n {vals[4]}";
         targetCode1 = ExtractDigits(mean1);
         machine1.SetupReelOptions(targetCode1);
 
         // 2. ZAGADKA 2: Średnia ważona (Wartość oczekiwana)
-        // 3 kombinacje: Wisienki (C), Dzwonki (B), Diamenty (D)
         // Wagi sumują się do 10: w1 + w2 + w3 = 10
         int w1 = 5;
         int w2 = 3;
         int w3 = 2;
 
-        int val1 = UnityEngine.Random.Range(2, 6) * 5;  // 10, 15, 20...
-        int val2 = UnityEngine.Random.Range(4, 9) * 5;
-        int val3 = UnityEngine.Random.Range(8, 15) * 5;
+        // Wartości wygranych pomnożone 10x (np. 100, 150, 200...)
+        int val1 = UnityEngine.Random.Range(2, 6) * 50;  // 100 - 250
+        int val2 = UnityEngine.Random.Range(4, 9) * 50;  // 200 - 400
+        int val3 = UnityEngine.Random.Range(8, 15) * 50; // 400 - 700
 
-        float mean2 = (w1 * val1 + w2 * val2 + w3 * val3) / 10.0f;
+        // Wynik całkowity bez przecinka (np. (5*100 + 3*200 + 2*400) / 10 = 190)
+        int mean2 = (w1 * val1 + w2 * val2 + w3 * val3) / 10;
 
         syncedBoard2Text.Value = $"Nagrody:\n3x🍒 - {val1}\n3x🔔 - {val2}\n3x💎 - {val3}";
-        syncedNoteText.Value = $"Zapiski częstości losoawnia:\n3x🍒 Wypadły {w1} razy\n3x🔔 Wypadły {w2} razy\n3x💎 Wypadły {w3} razy";
+        syncedNoteText.Value = $"Zapiski częstości losowania:\n3x🍒 Wypadły {w1} razy\n3x🔔 Wypadły {w2} razy\n3x💎 Wypadły {w3} razy";
 
         targetCode2 = ExtractDigits(mean2);
         machine2.SetupReelOptions(targetCode2);
 
-        Debug.Log($"[DualSlot] Maszyna 1 cel: {mean1:F1} (Kod: {targetCode1[0]}{targetCode1[1]},{targetCode1[2]})");
-        Debug.Log($"[DualSlot] Maszyna 2 cel: {mean2:F1} (Kod: {targetCode2[0]}{targetCode2[1]},{targetCode2[2]})");
+        Debug.Log($"[DualSlot] Maszyna 1 cel: {mean1} (Kod: {targetCode1[0]}{targetCode1[1]}{targetCode1[2]})");
+        Debug.Log($"[DualSlot] Maszyna 2 cel: {mean2} (Kod: {targetCode2[0]}{targetCode2[1]}{targetCode2[2]})");
     }
 
-    private int[] ExtractDigits(float value)
+    private int[] ExtractDigits(int value)
     {
-        int totalTenths = Mathf.RoundToInt(value * 10f); // np. 14.5 -> 145
-        int d1 = (totalTenths / 100) % 10;               // 1
-        int d2 = (totalTenths / 10) % 10;                // 4
-        int d3 = totalTenths % 10;                       // 5
+        int d1 = (value / 100) % 10; // Setki
+        int d2 = (value / 10) % 10;  // Dziesiątki
+        int d3 = value % 10;         // Jedności
         return new int[] { d1, d2, d3 };
     }
 }

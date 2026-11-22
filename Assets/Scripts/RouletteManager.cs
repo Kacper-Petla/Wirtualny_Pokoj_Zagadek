@@ -181,7 +181,14 @@ public class RouletteManager : NetworkBehaviour
             generatedNumbers[i] = val;
             sortedCopy[i] = val;
 
-            sb.AppendLine($"{i + 1}.\t{val}");
+            if(val <= 9)
+            {
+                sb.AppendLine($"{i + 1}.\t  {val}");
+            }
+            else
+            {
+                sb.AppendLine($"{i + 1}.\t{val}");
+            }
         }
 
         syncedNumbersText.Value = sb.ToString();
