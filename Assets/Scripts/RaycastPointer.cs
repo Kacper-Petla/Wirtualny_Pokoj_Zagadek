@@ -1,4 +1,4 @@
-//using LZWPCore;
+using LZWPCore;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -60,7 +60,7 @@ public class RaycastPointer : NetworkBehaviour
         if (IsServer)
         {
             UpdateAimWithMouse();
-            //HandleSnapTurnInput();
+            HandleSnapTurnInput();
             HandleGrabInput();
             PerformRaycast();
             HandleHoverHighlight();
@@ -76,8 +76,7 @@ public class RaycastPointer : NetworkBehaviour
         UpdateVisualLine();
     }
 
-    /*
-     * 
+    
     private FlystickData GetFlystick()
     {
         var input = LzwpCoreManager.Input;
@@ -226,94 +225,9 @@ public class RaycastPointer : NetworkBehaviour
         }
     }
 
-    */
+   
 
-    private void HandleToolToggleInput()
-    {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || GameManager.Instance == null) return;
-
-        // Klawisz N - prze³¹czenie notatnika
-        if (keyboard.nKey.wasPressedThisFrame)
-        {
-            GameManager.Instance.ToggleNotebookSocket();
-        }
-
-        // Klawisz C - prze³¹czenie kalkulatora
-        if (keyboard.cKey.wasPressedThisFrame)
-        {
-            GameManager.Instance.ToggleCalculatorSocket();
-        }
-
-        // Klawisz P - przejœcie do nastêpnego pokoju (debug / test)
-        if (keyboard.pKey.wasPressedThisFrame)
-        {
-            GameManager.Instance.GoToNextRoom();
-        }
-    }
-
-    private void HandleGrabInput()
-    {
-        Mouse mouse = Mouse.current;
-        if (mouse == null) return;
-
-        if (mouse.leftButton.wasPressedThisFrame)
-        {
-            if (grabbedObject != null && (!grabbedObject.IsGrabbed || grabbedObject == null))
-            {
-                grabbedObject = null;
-            }
-
-            if (grabbedObject != null)
-            {
-                grabbedObject.Drop();
-                grabbedObject = null;
-                return;
-            }
-
-            Ray ray = new Ray(rayOrigin.position, rayOrigin.forward);
-            if (Physics.Raycast(ray, out RaycastHit hit, maxDistance, interactableLayer))
-            {
-                if (hit.collider.TryGetComponent<GrabbableObject>(out var targetObject))
-                {
-                    grabbedObject = targetObject;
-                    currentHoldDistance = hit.distance;
-                    grabbedObject.Grab(rayOrigin, hit.distance);
-                }
-                else if (hit.collider.TryGetComponent<IInteractable>(out var interactable))
-                {
-                    interactable.Interact(this, hit);
-                }
-            }
-        }
-    }
-
-    private void HandleDistanceAdjustment()
-    {
-        if (grabbedObject == null) return;
-
-        float verticalInput = 0f;
-
-        if (Keyboard.current != null)
-        {
-            if (Keyboard.current.upArrowKey.isPressed)
-            {
-                verticalInput += 1f; // Oddalanie (w przód)
-            }
-            if (Keyboard.current.downArrowKey.isPressed)
-            {
-                verticalInput -= 1f; // Przybli¿anie (do gracza)
-            }
-        }
-
-        if (Mathf.Abs(verticalInput) > 0.01f)
-        {
-            currentHoldDistance += verticalInput * scrollSpeed * Time.deltaTime;
-            currentHoldDistance = Mathf.Clamp(currentHoldDistance, minGrabDistance, maxGrabDistance);
-
-            grabbedObject.UpdateHoldDistance(currentHoldDistance);
-        }
-    }
+    
 
     //===============================================
 

@@ -1,4 +1,4 @@
-//using LZWPCore;
+using LZWPCore;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -214,7 +214,7 @@ public class GameManager : NetworkBehaviour
         }
     }
 
-    /*
+    
     private void ShiftPlayer(Vector3 offset)
     {
         // U¿ywamy przypisanego playerTransform, a jeœli jest pusty – pobieramy LzwpCoreOrigin
@@ -263,8 +263,8 @@ public class GameManager : NetworkBehaviour
 
         if (cc != null) cc.enabled = true;
     }
-     */
-
+     
+    /*
     private void ShiftPlayer(Vector3 offset)
     {
         Transform target = playerTransform;
@@ -290,9 +290,11 @@ public class GameManager : NetworkBehaviour
 
         target.position += offset;
 
+        playerTransform.position = target.position;
+
         if (cc != null) cc.enabled = true;
     }
-
+    */
     public RoomController GetRoom(int index)
     {
         if (rooms != null && index >= 0 && index < rooms.Length)
