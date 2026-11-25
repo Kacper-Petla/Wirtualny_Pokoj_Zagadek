@@ -7,7 +7,9 @@ public class DoorWithSlots : NetworkBehaviour, IInteractable
     [SerializeField] private Transform[] snapSockets;
     [SerializeField] private GrabbableObject[] expectedItems;
 
-    [SerializeField] private int roomNumber;
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[2];
 
     public readonly NetworkVariable<bool> IsUnlocked = new(
         false,
@@ -38,8 +40,6 @@ public class DoorWithSlots : NetworkBehaviour, IInteractable
             {
                 placedSlots[slotIndex] = true;
                 snappable.SnapToSlot(snapSockets[slotIndex]);
-
-                Debug.Log($"[Room{roomNumber}] Wpasowano element w slot {slotIndex} ({CountPlaced()}/{TotalSlots})");
             }
         }
     }
@@ -53,7 +53,7 @@ public class DoorWithSlots : NetworkBehaviour, IInteractable
         if (CountPlaced() == TotalSlots)
         {
             IsUnlocked.Value = true;
-            Debug.Log($"[Room{roomNumber}] SUKCES: Wszystkie sloty zape³nione!");
+            PlaySound(0);
 
             if (GameManager.Instance != null)
             {
@@ -62,7 +62,7 @@ public class DoorWithSlots : NetworkBehaviour, IInteractable
         }
         else
         {
-            Debug.Log($"[Room{roomNumber}] Brakuje jeszcze {TotalSlots - CountPlaced()} elementów. Resetowanie nieznalezionych...");
+            PlaySound(1);
             ResetMissingItems();
         }
     }
@@ -91,5 +91,15 @@ public class DoorWithSlots : NetworkBehaviour, IInteractable
             if (placedSlots[i]) count++;
         }
         return count;
+    }
+
+    private void PlaySound(int number)
+    {
+        if (audioSource == null) return;
+
+        if (sounds[number] != null)
+        {
+            audioSource.PlayOneShot(sounds[number]);
+        }
     }
 }

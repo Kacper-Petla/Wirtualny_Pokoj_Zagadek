@@ -6,6 +6,8 @@ using UnityEngine;
 
 public class TutorialManager : NetworkBehaviour
 {
+    public static TutorialManager Instance { get; private set; }
+
     public enum TutorialStep
     {
         AimAtGhost,
@@ -13,8 +15,8 @@ public class TutorialManager : NetworkBehaviour
         PlaceRedCube,
         ClickFakeKey,
         ClickDoorToReset,
-        TakeNotebook,
         OpenNotebook,
+        Rotate,
         Completed
     }
 
@@ -26,17 +28,10 @@ public class TutorialManager : NetworkBehaviour
 
     [SerializeField] private GameObject fakeKeyObject;
     [SerializeField] private GameObject realKey;
-    [SerializeField] private GameObject ghostHandNotebook;
+    [SerializeField] private Transform box;
 
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip introAudio;
-    [SerializeField] private AudioClip AimAtGhostAudio;
-    [SerializeField] private AudioClip PlaceGreenCubeAudio;
-    [SerializeField] private AudioClip PlaceRedCubeAudio;
-    [SerializeField] private AudioClip ClickFakeKeyAudio;
-    [SerializeField] private AudioClip ClickDoorToResetAudio;
-    [SerializeField] private AudioClip TakeNotebookAudio;
-    [SerializeField] private AudioClip OpenNotebookAudio;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[8];
 
     public readonly NetworkVariable<TutorialStep> CurrentStep = new(
         TutorialStep.AimAtGhost,
@@ -55,9 +50,36 @@ public class TutorialManager : NetworkBehaviour
     private readonly string msgRedCube = "<mark=#FFFFFF0F><color=white>Cudownie! Mam dobre przeczucie co do ciebie, teraz przenieœ <color=red>czerwony szeœcian</color> na <color=red>czerwon¹ podk³adkê</color>. By nie musieæ siê gimnastykowaæ mo¿esz manipulowaæ moc¹ latarki u¿ywaj¹c joysticka, by oddalaæ i przybli¿aæ obiekt!</color></mark>";
     private readonly string msgFakeKey = "<mark=#FFFFFF0F><color=white>Niesamowite! Z komody przy drzwiach wy³oni³ siê klucz. Podnieœ go i w³ó¿ do drzwi by siê z t¹d wydostaæ!</color></mark>";
     private readonly string msgDoorReset = "<mark=#FFFFFF0F><color=white>Cholibka, obiekty w tym miejscu potrafi¹ znikaæ! Naszczêœcie zwykle s¹ powi¹zane z innymi i wystarczy ¿e go klikniesz by zresetowaæ ich stan. Spróbuj drzwi wyjœciowe.</color></mark>";
-    private readonly string msgTakeNotebook = "<mark=#FFFFFF0F><color=white>Matematycznie! Nie mogê jednak opuœciæ z tob¹ tego pokoju by pomóc ci w dalszej wyprawie, ale weŸ ten <color=yellow><i>notatnik wiedzy</i></color>. Z czasem zbierze on kluczowe wskazówki które mog¹ okazaæ siê niezbêdne do opuszczenia tego miejsca.</color></mark>";
     private readonly string msgOpenNotebook = "<mark=#FFFFFF0F><color=white>Kapitalnie! Teraz twoja latarka mo¿e go zmaterializowaæ w ka¿dej chwili. Kliknij przycisk 2 na kontrolerze, by go otworzyæ.</color></mark>";
+    private readonly string msgRotate = "<mark=#FFFFFF0F><color=white>Œwietnie! Mo¿esz te¿ obracaæ siê w miejscu bez krêcenia g³ow¹. U¿yj przycisków 1 lub 4 na kontrolerze, aby wykonaæ obrót.</color></mark>";
     private readonly string msgTakeRealKey = "<mark=#FFFFFF0F><color=green>Rewelacyjnie! Wiêcej ciê ju¿ nie nauczê. Bierz klucz i powodzenia!</color></mark>";
+
+    private Vector3 openLocalOffset = new Vector3(0f, 0f, 0.2f);
+    private Vector3 openRotationEuler = Vector3.zero;
+
+    private Vector3 initialPosition;
+    private Quaternion initialRotation;
+    private Vector3 targetPosition;
+    private Quaternion targetRotation;
+
+    private void Awake()
+    {
+        if (box != null)
+        {
+            initialPosition = box.localPosition;
+            initialRotation = box.localRotation;
+
+            targetPosition = initialPosition + openLocalOffset;
+            targetRotation = initialRotation * Quaternion.Euler(openRotationEuler);
+        }
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
 
     public override void OnNetworkSpawn()
     {
@@ -98,11 +120,16 @@ public class TutorialManager : NetworkBehaviour
 
         if (fakeKeyObject != null) SetItemActive(fakeKeyObject, step == TutorialStep.ClickFakeKey);
 
-        if (ghostHandNotebook != null) SetItemActive(ghostHandNotebook, step == TutorialStep.TakeNotebook);
+        if (box != null)
+        {
+            bool isOpen = step >= TutorialStep.ClickFakeKey;
+            box.localPosition = isOpen ? targetPosition : initialPosition;
+            box.localRotation = isOpen ? targetRotation : initialRotation;
+        }
 
         if (realKey != null)
         {
-            bool showKey = step >= TutorialStep.TakeNotebook;
+            bool showKey = step >= TutorialStep.OpenNotebook;
             SetItemActive(realKey, showKey);
             if (step < TutorialStep.Completed)
             {
@@ -120,8 +147,7 @@ public class TutorialManager : NetworkBehaviour
 
         syncedDialogue.Value = msgIntro;
 
-        audioSource.clip = introAudio;
-        audioSource.Play();
+        PlaySound(0);
     }
 
     public void OnGhostClicked()
@@ -131,8 +157,7 @@ public class TutorialManager : NetworkBehaviour
         CurrentStep.Value = TutorialStep.PlaceGreenCube;
         syncedDialogue.Value = msgGreenCube;
 
-        audioSource.clip = AimAtGhostAudio;
-        audioSource.Play();
+        PlaySound(1);
     }
 
     public void OnGreenPadPlaced()
@@ -142,8 +167,7 @@ public class TutorialManager : NetworkBehaviour
         CurrentStep.Value = TutorialStep.PlaceRedCube;
         syncedDialogue.Value = msgRedCube;
 
-        audioSource.clip = PlaceGreenCubeAudio;
-        audioSource.Play();
+        PlaySound(2);
     }
 
     public void OnRedPadPlaced()
@@ -153,8 +177,7 @@ public class TutorialManager : NetworkBehaviour
         CurrentStep.Value = TutorialStep.ClickFakeKey;
         syncedDialogue.Value = msgFakeKey;
 
-        audioSource.clip = PlaceRedCubeAudio;
-        audioSource.Play();
+        PlaySound(3);
     }
 
     public void OnFakeKeyClicked()
@@ -166,49 +189,37 @@ public class TutorialManager : NetworkBehaviour
         CurrentStep.Value = TutorialStep.ClickDoorToReset;
         syncedDialogue.Value = msgDoorReset;
 
-        audioSource.clip = ClickFakeKeyAudio;
-        audioSource.Play();
+        PlaySound(4);
     }
 
     public void OnDoorClickedForReset()
     {
         if (!IsServer || CurrentStep.Value != TutorialStep.ClickDoorToReset) return;
 
-        CurrentStep.Value = TutorialStep.TakeNotebook;
-        syncedDialogue.Value = msgTakeNotebook;
+        CurrentStep.Value = TutorialStep.OpenNotebook;
+        syncedDialogue.Value = msgOpenNotebook;
 
-        audioSource.clip = ClickDoorToResetAudio;
-        audioSource.Play();
-    }
-
-    public void OnNotebookTaken()
-    {
-        if (!IsServer || CurrentStep.Value != TutorialStep.TakeNotebook) return;
-
-        if (ghostHandNotebook != null) ghostHandNotebook.SetActive(false);
-
-        //CurrentStep.Value = TutorialStep.OpenNotebook;
-        //syncedDialogue.Value = msgOpenNotebook;
-
-        //audioSource.clip = TakeNotebookAudio;
-        //audioSource.Play();
-
-        CurrentStep.Value = TutorialStep.Completed;
-        syncedDialogue.Value = msgTakeRealKey;
-
-        audioSource.clip = OpenNotebookAudio;
-        audioSource.Play();
+        PlaySound(5);
     }
 
     public void OnNotebookOpenedByPlayer()
     {
         if (!IsServer || CurrentStep.Value != TutorialStep.OpenNotebook) return;
 
+        CurrentStep.Value = TutorialStep.Rotate;
+        syncedDialogue.Value = msgRotate;
+
+        PlaySound(6);
+    }
+
+    public void OnRotatedByPlayer()
+    {
+        if (!IsServer || CurrentStep.Value != TutorialStep.Rotate) return;
+
         CurrentStep.Value = TutorialStep.Completed;
         syncedDialogue.Value = msgTakeRealKey;
 
-        audioSource.clip = OpenNotebookAudio;
-        audioSource.Play();
+        PlaySound(7);
     }
 
     private void SetItemActive(GameObject item, bool active)
@@ -229,6 +240,20 @@ public class TutorialManager : NetworkBehaviour
         {
             rb.isKinematic = !active;
             rb.useGravity = active;
+        }
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                audioSource.clip = sounds[number];
+                audioSource.Play();
+            }
         }
     }
 }

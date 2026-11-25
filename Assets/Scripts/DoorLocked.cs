@@ -10,23 +10,22 @@ public class DoorLocked : NetworkBehaviour, IInteractable
         NetworkVariableWritePermission.Server
     );
 
+    [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip doorOpenSound;
-    [SerializeField] private AudioClip doorLockedSound;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[2];
 
     public void UnlockDoor()
     {
         if (!IsServer || IsUnlocked.Value) return;
 
         IsUnlocked.Value = true;
-        Debug.Log($"[{gameObject.name}] Drzwi zosta³y odblokowane.");
     }
 
     public void Interact()
     {
         if (IsUnlocked.Value)
         {
-            PlaySound(true);
+            PlaySound(0);
 
             if (GameManager.Instance != null)
             {
@@ -35,19 +34,17 @@ public class DoorLocked : NetworkBehaviour, IInteractable
         }
         else
         {
-            PlaySound(false);
-            Debug.Log($"[{gameObject.name}] Drzwi s¹ zamkniête. Ukoñcz zagadkê w tym pokoju.");
+            PlaySound(1);
         }
     }
 
-    private void PlaySound(bool isOpenSuccess)
+    private void PlaySound(int number)
     {
         if (audioSource == null) return;
 
-        AudioClip clip = isOpenSuccess ? doorOpenSound : doorLockedSound;
-        if (clip != null)
+        if (sounds[number] != null)
         {
-            audioSource.PlayOneShot(clip);
+            audioSource.PlayOneShot(sounds[number]);
         }
     }
 }

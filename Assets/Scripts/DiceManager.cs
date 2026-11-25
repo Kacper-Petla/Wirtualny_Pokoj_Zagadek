@@ -19,10 +19,7 @@ public class DiceManager : NetworkBehaviour
     [SerializeField] private DoorItem keyItem;
 
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip introAudio;
-    [SerializeField] private AudioClip successAudio;
-    [SerializeField] private AudioClip failAudio;
-    [SerializeField] private AudioClip solvedAudio;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[4];
 
 
     private string introDialogue = $"<mark=#FFFFFF0F><color=white>Mam wra¿enie, ¿e te koœci nie s¹ równo wywa¿one. Spisa³am w moim notatniku {CombinationsCount} kombinacji, jakie mi wypad³y, ale nie wiem, jaka jest dominanta ich sumy.\nDaj znaæ jak skoñczysz.</color></mark>";
@@ -66,6 +63,8 @@ public class DiceManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
+    private string cachedNoteText;
+
     public override void OnNetworkSpawn()
     {
         syncedCombinations.OnValueChanged += OnCombinationChanged;
@@ -74,8 +73,8 @@ public class DiceManager : NetworkBehaviour
         IsSolved.OnValueChanged += OnSolvedChanged;
 
         ApplyRewardState(IsSolved.Value);
-
         SetVisibility(isNoteVisible.Value);
+        RefreshDisplay();
 
         if (!syncedDialogue.Value.IsEmpty && riddleDisplay != null)
         {
@@ -101,7 +100,10 @@ public class DiceManager : NetworkBehaviour
 
     private void OnCombinationChanged(FixedString512Bytes oldVal, FixedString512Bytes newVal)
     {
-        RefreshDisplay();
+        if (noteTextDisplay != null)
+        {
+            noteTextDisplay.text = newVal.ToString();
+        }
     }
 
     private void OnNoteVisibilityChanged(bool oldVal, bool newVal)
@@ -147,8 +149,7 @@ public class DiceManager : NetworkBehaviour
     {
         if (IsSolved.Value)
         {
-            audioSource.clip = solvedAudio;
-            audioSource.Play();
+            PlaySound(3);
 
             syncedDialogue.Value = alreadySolvedDialogue;
             return;
@@ -156,8 +157,7 @@ public class DiceManager : NetworkBehaviour
 
         if (!Explained.Value)
         {
-            audioSource.clip = introAudio;
-            audioSource.Play();
+            PlaySound(0);
 
             syncedDialogue.Value = introDialogue;
             Explained.Value = true;
@@ -169,6 +169,8 @@ public class DiceManager : NetworkBehaviour
 
     public void DisplayNote()
     {
+        syncedCombinations.Value = syncedCombinations.Value.IsEmpty ? cachedNoteText : string.Empty;
+
         isNoteVisible.Value = !isNoteVisible.Value;
     }
 
@@ -228,7 +230,7 @@ public class DiceManager : NetworkBehaviour
             sb.AppendLine($"{i + 1}.\t({d1} + {d2})");
         }
 
-        syncedCombinations.Value = sb.ToString();
+        cachedNoteText = sb.ToString();
         RefreshDisplay();
 
         Debug.Log($"[GhostPuzzle] Wygenerowano deterministyczn¹ dominantê: {modeValue} (wystêpuje {modeFrequency} razy)");
@@ -250,10 +252,6 @@ public class DiceManager : NetworkBehaviour
         if (notePanelRoot != null)
         {
             notePanelRoot.SetActive(visible);
-        }
-        else if (noteTextDisplay != null)
-        {
-            noteTextDisplay.gameObject.SetActive(visible);
         }
     }
 
@@ -278,23 +276,38 @@ public class DiceManager : NetworkBehaviour
             }
         }
 
-        Debug.Log($"[GhostPuzzle] Suma koœci gracza: {currentSum} | Oczekiwana dominanta: {targetModeSum.Value}");
-
         if (currentSum == targetModeSum.Value)
         {
-            audioSource.clip = successAudio;
-            audioSource.Play();
+            PlaySound(1);
 
             IsSolved.Value = true;
             syncedDialogue.Value = successDialogue;
         }
         else
         {
-            audioSource.clip = failAudio;
-            audioSource.Play();
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
+
+            PlaySound(2);
 
             syncedDialogue.Value = failDialogue;
             Explained.Value = false;
+        }
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                audioSource.clip = sounds[number];
+                audioSource.Play();
+            }
         }
     }
 }

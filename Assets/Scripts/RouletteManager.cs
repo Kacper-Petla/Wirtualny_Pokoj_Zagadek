@@ -17,13 +17,10 @@ public class RouletteManager : NetworkBehaviour
     [SerializeField] private Transform rouletteLidTransform;
 
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip introAudio;
-    [SerializeField] private AudioClip successAudio;
-    [SerializeField] private AudioClip failAudio;
-    [SerializeField] private AudioClip noChipAudio;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[4];
 
-    private float openHeightOffset = 1.5f; 
-    private float openXOffset = 2.0f;
+    private float openHeightOffset = 0f; 
+    private float openXOffset = 0f;
     private Vector3 openRotationEuler = new Vector3(90f, 0f, 0f);
 
     private string riddleText = $"<mark=#FFFFFF0F><color=white>Maszyna zaciê³a siê. Za ka¿dym razem wypada mediana z ostatnich {NumberCount} losowañ. Obstaw j¹ i zakrêæ by wygraæ!</color></mark>";
@@ -112,10 +109,12 @@ public class RouletteManager : NetworkBehaviour
 
     public void DisplayRiddle()
     {
-        syncedRiddleText.Value = riddleText;
+        if (IsServer)
+        {
+            syncedRiddleText.Value = riddleText;
 
-        audioSource.clip = introAudio;
-        audioSource.Play();
+            PlaySound(0);
+        }
     }
 
     private void OnNumbersChanged(FixedString512Bytes oldVal, FixedString512Bytes newVal)
@@ -204,39 +203,47 @@ public class RouletteManager : NetworkBehaviour
     {
         if (IsSolved.Value)
         {
-            Debug.Log("[Roulette] Zagadka ju¿ rozwi¹zana.");
             return;
         }
 
         if (targetChip == null || targetChip.CurrentField == null)
         {
-            audioSource.clip = noChipAudio;
-            audioSource.Play();
-
-            Debug.Log("[Roulette] ¯eton nie le¿y na ¿adnym polu!");
             syncedRiddleText.Value = noChipMessage;
+            PlaySound(3);
             return;
         }
 
         int placedValue = targetChip.CurrentField.FieldValue;
-        Debug.Log($"[Roulette] Sprawdzanie pola: {placedValue} (Wymagane: {correctFieldValue.Value})");
 
         if (placedValue == correctFieldValue.Value)
         {
-            audioSource.clip = successAudio;
-            audioSource.Play();
-
             IsSolved.Value = true;
-            Debug.Log("[Roulette] SUKCES! W³aœciwe pole obstawione.");
             syncedRiddleText.Value = winMessage;
+            PlaySound(1);
         }
         else
         {
-            audioSource.clip = failAudio;
-            audioSource.Play();
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
 
-            Debug.Log("[Roulette] B£¥D! Z³e pole.");
             syncedRiddleText.Value = loseMessage;
+            PlaySound(2);
+        }
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                audioSource.clip = sounds[number];
+                audioSource.Play();
+            }
         }
     }
 }

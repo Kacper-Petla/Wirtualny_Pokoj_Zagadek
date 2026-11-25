@@ -34,16 +34,8 @@ public class SlotManager : NetworkBehaviour
     [SerializeField] private GameObject rewardNote;
     [SerializeField] private GameObject rewardKey;
 
-    [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip intro1Audio;
-    [SerializeField] private AudioClip riddle1Audio;
-    [SerializeField] private AudioClip intro2Audio;
-    [SerializeField] private AudioClip riddle2Audio;
-    [SerializeField] private AudioClip successAudio;
-    [SerializeField] private AudioClip failAudio;
-    [SerializeField] private AudioClip solvedAudio;
-    [SerializeField] private AudioClip pickupAudio;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[8];
 
     public readonly NetworkVariable<PuzzleStage> CurrentStage = new(
         PuzzleStage.WaitingForGhost,
@@ -160,8 +152,7 @@ public class SlotManager : NetworkBehaviour
         isNotePinnedToWall.Value = true;
         syncedGhostText.Value = pickupDialogue;
 
-        audioSource.clip = pickupAudio;
-        audioSource.Play();
+        PlaySound(7);
     }
 
     private void ApplyNoteWallState(bool pinned)
@@ -212,29 +203,25 @@ public class SlotManager : NetworkBehaviour
             lever1.SetUnlocked(true);
             syncedGhostText.Value = introDialogue1;
 
-            audioSource.clip = intro1Audio;
-            audioSource.Play();
+            PlaySound(0);
         }
         else if (CurrentStage.Value == PuzzleStage.Machine1_Active)
         {
             syncedGhostText.Value = riddleDialogue1;
 
-            audioSource.clip = riddle1Audio;
-            audioSource.Play();
+            PlaySound(1);
         }
         else if (CurrentStage.Value == PuzzleStage.Machine2_Active)
         {
             syncedGhostText.Value = riddleDialogue2;
 
-            audioSource.clip = riddle2Audio;
-            audioSource.Play();
+            PlaySound(3);
         }
         else
         {
             syncedGhostText.Value = alreadySolvedDialogue;
 
-            audioSource.clip = solvedAudio;
-            audioSource.Play();
+            PlaySound(6);
         }
     }
 
@@ -255,15 +242,18 @@ public class SlotManager : NetworkBehaviour
                 lever2.SetUnlocked(true);
                 syncedGhostText.Value = introDialogue2;
 
-                audioSource.clip = intro2Audio;
-                audioSource.Play();
+                PlaySound(2);
             }
             else
             {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.RegisterWrongAnswer();
+                }
+
                 syncedGhostText.Value = failDialogue;
 
-                audioSource.clip = failAudio;
-                audioSource.Play();
+                PlaySound(5);
             }
         }
         else if (machineIndex == 1 && CurrentStage.Value == PuzzleStage.Machine2_Active)
@@ -278,15 +268,18 @@ public class SlotManager : NetworkBehaviour
                 lever2.SetUnlocked(false);
                 syncedGhostText.Value = successDialogue;
 
-                audioSource.clip = successAudio;
-                audioSource.Play();
+                PlaySound(4);
             }
             else
             {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.RegisterWrongAnswer();
+                }
+
                 syncedGhostText.Value = failDialogue;
 
-                audioSource.clip = failAudio;
-                audioSource.Play();
+                PlaySound(5);
             }
         }
     }
@@ -340,5 +333,19 @@ public class SlotManager : NetworkBehaviour
         int d2 = (value / 10) % 10;  // Dziesiątki
         int d3 = value % 10;         // Jedności
         return new int[] { d1, d2, d3 };
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                audioSource.clip = sounds[number];
+                audioSource.Play();
+            }
+        }
     }
 }

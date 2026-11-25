@@ -3,6 +3,13 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum AudioMuteMode
+{
+    AllEnabled = 0,
+    MuteVoices = 1,
+    MuteAll = 2
+}
+
 public class GameManager : NetworkBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -29,6 +36,20 @@ public class GameManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
+    public readonly NetworkVariable<AudioMuteMode> AudioMode = new(
+        AudioMuteMode.AllEnabled,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    public readonly NetworkVariable<int> WrongAnswersCount = new(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+
+
     private bool isNotebookAtDefault = true;
     private bool isCalculatorAtDefault = true;
 
@@ -45,24 +66,48 @@ public class GameManager : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         CurrentRoomIndex.OnValueChanged += HandleRoomIndexChanged;
+        AudioMode.OnValueChanged += HandleAudioModeChanged;
+
+        ApplyAudioListenerState(AudioMode.Value);
     }
 
     public override void OnNetworkDespawn()
     {
         CurrentRoomIndex.OnValueChanged -= HandleRoomIndexChanged;
+        AudioMode.OnValueChanged -= HandleAudioModeChanged;
+    }
+
+    public void CycleAudioMode()
+    {
+        if (!IsServer) return;
+
+        int nextMode = ((int)AudioMode.Value + 1) % 3;
+        AudioMode.Value = (AudioMuteMode)nextMode;
+    }
+
+    private void HandleAudioModeChanged(AudioMuteMode oldMode, AudioMuteMode newMode)
+    {
+        ApplyAudioListenerState(newMode);
+    }
+
+    private void ApplyAudioListenerState(AudioMuteMode mode)
+    {
+        // Wycisza globalnie ca³¹ grê tylko w trybie MuteAll
+        AudioListener.pause = (mode == AudioMuteMode.MuteAll);
     }
 
     public void ToggleSkipTutorial()
     {
         if (!IsServer) return;
         SkipTutorial.Value = !SkipTutorial.Value;
-        Debug.Log($"[GameManager] Pomiñ tutorial: {SkipTutorial.Value}");
     }
 
     public void StartGame()
     {
         if (!IsServer) return;
         if (CurrentRoomIndex.Value != 0) return;
+
+        WrongAnswersCount.Value = 0;
 
         int targetRoom = SkipTutorial.Value ? 2 : 1;
 
@@ -79,11 +124,8 @@ public class GameManager : NetworkBehaviour
         int nextIndex = CurrentRoomIndex.Value + 1;
         if (rooms == null || nextIndex >= rooms.Length)
         {
-            Debug.Log("[GameManager] Wszystkie pokoje ukoñczone!");
             return;
         }
-
-        Debug.Log($"[GameManager] Przejœcie do pokoju: {nextIndex}");
         CurrentRoomIndex.Value = nextIndex;
     }
 
@@ -217,7 +259,6 @@ public class GameManager : NetworkBehaviour
     
     private void ShiftPlayer(Vector3 offset)
     {
-        // U¿ywamy przypisanego playerTransform, a jeœli jest pusty – pobieramy LzwpCoreOrigin
         Transform target = playerTransform != null 
             ? playerTransform 
             : (LzwpCoreOrigin.Instance != null ? LzwpCoreOrigin.Instance.transform : null);
@@ -230,22 +271,17 @@ public class GameManager : NetworkBehaviour
 
         bool isLzwpOrigin = LzwpCoreOrigin.Instance != null && target == LzwpCoreOrigin.Instance.transform;
 
-        // LzwpCoreOrigin jest automatycznie synchronizowany przez bibliotekê z instancji nadrzêdnej (Master/Server)
-        // na wszystkie instancje podrzêdne, wiêc zmieniamy go tylko na serwerze[cite: 22, 32]
         if (isLzwpOrigin && !IsServer)
         {
             return;
         }
 
-        // Jeœli obiekt posiada LzwpCoreMovementController, bezpoœrednia zmiana transform.position
-        // zosta³aby nadpisana w kolejnej klatce — nale¿y u¿yæ metody Teleport()[cite: 24]
         if (target.TryGetComponent<LzwpCoreMovementController>(out var lzwpMovement))
         {
             lzwpMovement.Teleport(target.position + offset, target.rotation);
             return;
         }
 
-        // Standardowa obs³uga dla zwyk³ych obiektów / awatara
         CharacterController cc = target.GetComponent<CharacterController>();
         if (cc == null) cc = target.GetComponentInChildren<CharacterController>();
 
@@ -264,37 +300,6 @@ public class GameManager : NetworkBehaviour
         if (cc != null) cc.enabled = true;
     }
      
-    /*
-    private void ShiftPlayer(Vector3 offset)
-    {
-        Transform target = playerTransform;
-
-        if (target == null)
-        {
-            Debug.LogError("[GameManager] Brak referencji do gracza/kamery!");
-            return;
-        }
-
-        CharacterController cc = target.GetComponent<CharacterController>();
-        if (cc == null) cc = target.GetComponentInChildren<CharacterController>();
-
-        if (cc != null) cc.enabled = false;
-
-        Rigidbody rb = target.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.position += offset;
-        }
-
-        target.position += offset;
-
-        playerTransform.position = target.position;
-
-        if (cc != null) cc.enabled = true;
-    }
-    */
     public RoomController GetRoom(int index)
     {
         if (rooms != null && index >= 0 && index < rooms.Length)
@@ -302,5 +307,12 @@ public class GameManager : NetworkBehaviour
             return rooms[index];
         }
         return null;
+    }
+
+    public void RegisterWrongAnswer()
+    {
+        if (!IsServer) return;
+
+        WrongAnswersCount.Value++;
     }
 }

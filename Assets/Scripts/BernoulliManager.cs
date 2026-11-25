@@ -30,7 +30,7 @@ public class BernoulliManager : NetworkBehaviour
     [Header("Table Cards (10 kart na stoliku)")]
     [SerializeField] private BernoulliCard[] tableCards = new BernoulliCard[10];
 
-    [SerializeField] private GameObject keyItem;
+    [SerializeField] private DoorItem keyItem;
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;

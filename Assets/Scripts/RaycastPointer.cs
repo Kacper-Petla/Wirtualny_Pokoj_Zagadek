@@ -108,6 +108,11 @@ public class RaycastPointer : NetworkBehaviour
     {
         if (LzwpCoreOrigin.Instance == null) return;
 
+        if (TutorialManager.Instance != null)
+        {
+            TutorialManager.Instance.OnRotatedByPlayer();
+        }
+
         // Jeœli na uk³adzie odniesienia jest komponent ruchu, u¿ywamy jego metody Rotate()
         // (bezpoœredni zapis do transform zosta³by przez niego nadpisany w ka¿dej klatce)
         if (LzwpCoreOrigin.Instance.TryGetComponent<LzwpCoreMovementController>(out var movementController))
@@ -134,12 +139,25 @@ public class RaycastPointer : NetworkBehaviour
         if (toggleNotebook)
         {
             GameManager.Instance.ToggleNotebookSocket();
+
+            if (TutorialManager.Instance != null)
+            {
+                TutorialManager.Instance.OnNotebookOpenedByPlayer();
+            }
         }
 
         // Klawisz C - prze³¹czenie kalkulatora
         if (keyboard != null && keyboard.cKey.wasPressedThisFrame)
         {
             GameManager.Instance.ToggleCalculatorSocket();
+        }
+
+        if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+        {
+            if (TutorialManager.Instance != null)
+            {
+                TutorialManager.Instance.OnRotatedByPlayer();
+            }
         }
 
         // Klawisz P lub Przycisk 3 na kontrolerze - przejœcie do nastêpnego pokoju (debug / test)

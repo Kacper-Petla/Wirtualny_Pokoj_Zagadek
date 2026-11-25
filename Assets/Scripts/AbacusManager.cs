@@ -18,7 +18,7 @@ public class AbacusManager : NetworkBehaviour
 
     [SerializeField] private Abacus[] abacuses = new Abacus[8];
 
-    [SerializeField] private GameObject keyItem;
+    [SerializeField] private DoorItem keyItem;
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
@@ -85,6 +85,7 @@ public class AbacusManager : NetworkBehaviour
         CurrentStep.OnValueChanged += HandleStepChanged;
         IsRiddleStarted.OnValueChanged += HandleRiddleStartedChanged;
         IsSolved.OnValueChanged += OnSolvedChanged;
+        selectedDatasetIndex.OnValueChanged += OnDatasetIndexChanged;
 
         ApplyRewardState(IsSolved.Value);
 
@@ -113,6 +114,11 @@ public class AbacusManager : NetworkBehaviour
         CurrentStep.OnValueChanged -= HandleStepChanged;
         IsRiddleStarted.OnValueChanged -= HandleRiddleStartedChanged;
         IsSolved.OnValueChanged -= OnSolvedChanged;
+    }
+
+    private void OnDatasetIndexChanged(int oldIdx, int newIdx)
+    {
+        RecalculateSolutions(newIdx);
     }
 
     private void OnNoteTextChanged(FixedString512Bytes oldVal, FixedString512Bytes newVal)
@@ -188,11 +194,14 @@ public class AbacusManager : NetworkBehaviour
         targetSolutions[6] = variance;
         targetSolutions[7] = stdDevUnderRoot;
 
-        Debug.Log($"[Abakus] Cel: {avg}, {diff1Sq}, {diff2Sq}, {diff3Sq}, {diff4Sq}, {sumSquares}, {variance}");
+        if (IsServer)
+        {
+            Debug.Log($"[Abakus] Cel: {avg}, {diff1Sq}, {diff2Sq}, {diff3Sq}, {diff4Sq}, {sumSquares}, {variance}");
 
-        syncedNoteText.Value = $"Aby uwolniæ siê z tego miejsca, musisz zrozumieæ, jak stabilne by³y moje ma³e eksperymenty.\n\n" +
-                                  $"Spójrz na historiê czterech identycznych turniejów z wygranymi:\n" +
-                                  $"<b>{data.a},  {data.b},  {data.c},  {data.d}</b>";
+            syncedNoteText.Value = $"Aby uwolniæ siê z tego miejsca, musisz zrozumieæ, jak stabilne by³y moje ma³e eksperymenty.\n\n" +
+                                      $"Spójrz na historiê czterech identycznych turniejów z wygranymi:\n" +
+                                      $"<b>{data.a},  {data.b},  {data.c},  {data.d}</b>";
+        }
     }
 
 

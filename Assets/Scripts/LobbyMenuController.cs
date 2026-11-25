@@ -8,23 +8,16 @@ public class LobbyMenuController : NetworkBehaviour
     [SerializeField] private TMP_Text skipTutorialStatusText;
     [SerializeField] private TMP_Text muteAudioStatusText;
 
-    public readonly NetworkVariable<bool> IsAudioMuted = new(
-        false,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
-
     public override void OnNetworkSpawn()
     {
         if (GameManager.Instance != null)
         {
             GameManager.Instance.SkipTutorial.OnValueChanged += OnSkipOptionChanged;
             UpdateSkipDisplay(GameManager.Instance.SkipTutorial.Value);
-        }
 
-        IsAudioMuted.OnValueChanged += OnAudioMuteChanged;
-        UpdateMuteDisplay(IsAudioMuted.Value);
-        ApplyAudioListenerState(IsAudioMuted.Value);
+            GameManager.Instance.AudioMode.OnValueChanged += OnAudioModeChanged;
+            UpdateAudioDisplay(GameManager.Instance.AudioMode.Value);
+        }
     }
 
     public override void OnNetworkDespawn()
@@ -32,40 +25,38 @@ public class LobbyMenuController : NetworkBehaviour
         if (GameManager.Instance != null)
         {
             GameManager.Instance.SkipTutorial.OnValueChanged -= OnSkipOptionChanged;
+            GameManager.Instance.AudioMode.OnValueChanged -= OnAudioModeChanged;
         }
-
-        IsAudioMuted.OnValueChanged -= OnAudioMuteChanged;
     }
 
-    public void OnToggleMutePressed()
+    public void OnToggleAudioModePressed()
     {
-        if (!IsServer)
+        if (GameManager.Instance != null)
         {
-            return;
+            GameManager.Instance.CycleAudioMode();
         }
-
-        IsAudioMuted.Value = !IsAudioMuted.Value;
     }
 
-    private void OnAudioMuteChanged(bool oldVal, bool newVal)
+    private void OnAudioModeChanged(AudioMuteMode oldMode, AudioMuteMode newMode)
     {
-        UpdateMuteDisplay(newVal);
-        ApplyAudioListenerState(newVal);
+        UpdateAudioDisplay(newMode);
     }
 
-    private void ApplyAudioListenerState(bool isMuted)
+    private void UpdateAudioDisplay(AudioMuteMode mode)
     {
-        // Globalne wyciszenie wszystkich d毆i麑, AudioSource' i muzyki na scenie
-        AudioListener.pause = isMuted;
-    }
+        if (muteAudioStatusText == null) return;
 
-    private void UpdateMuteDisplay(bool isMuted)
-    {
-        if (muteAudioStatusText != null)
+        switch (mode)
         {
-            muteAudioStatusText.text = isMuted
-                ? "<color=red>[X] D集IﾊK: WYCISZONY</color>"
-                : "<color=green>[ ] D集IﾊK: W｣･CZONY</color>";
+            case AudioMuteMode.AllEnabled:
+                muteAudioStatusText.text = "D集IﾊK:\n<color=green>W｣･CZONY</color>";
+                break;
+            case AudioMuteMode.MuteVoices:
+                muteAudioStatusText.text = "D集IﾊK:\n<color=yellow>WYCISZONE G｣OSY</color>";
+                break;
+            case AudioMuteMode.MuteAll:
+                muteAudioStatusText.text = "D集IﾊK:\n<color=red>WYCISZONE WSZYSTKO</color>";
+                break;
         }
     }
 
@@ -79,8 +70,8 @@ public class LobbyMenuController : NetworkBehaviour
         if (skipTutorialStatusText != null)
         {
             skipTutorialStatusText.text = isSkipped
-                ? "<color=green>[X] POMIﾑ TUTORIAL: W｣･CZONE</color>"
-                : "<color=red>[ ] POMIﾑ TUTORIAL: WY｣･CZONE</color>";
+                ? "POMIﾑ TUTORIAL?:\n<color=red>TAK</color>"
+                : "POMIﾑ TUTORIAL?:\n<color=green>NIE</color>";
         }
     }
 

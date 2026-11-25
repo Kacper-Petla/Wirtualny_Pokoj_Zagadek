@@ -17,19 +17,19 @@ public class DiceRotateButton : MonoBehaviour, IInteractable
         switch (rotateDirection)
         {
             case Direction.Up:
-                axis = Vector3.right;
-                angle = -90f;
-                break;
-            case Direction.Down:
-                axis = Vector3.right;
+                axis = Vector3.forward;
                 angle = 90f;
                 break;
-            case Direction.Left:
+            case Direction.Down:
                 axis = Vector3.forward;
+                angle = -90f;
+                break;
+            case Direction.Left:
+                axis = Vector3.right;
                 angle = -90f;
                 break;
             case Direction.Right:
-                axis = Vector3.forward;
+                axis = Vector3.right;
                 angle = 90f;
                 break;
         }

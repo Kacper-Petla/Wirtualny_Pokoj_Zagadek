@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class DiceController : NetworkBehaviour
 {
+    [SerializeField] private AudioClip clickSound;
+
     private readonly (Vector3 localDir, int value)[] faceMappings = new[]
     {
         (Vector3.up, 4),
@@ -19,6 +21,13 @@ public class DiceController : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
+    private AudioSource audioSource;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
     public override void OnNetworkSpawn()
     {
         if (IsServer)
@@ -29,6 +38,11 @@ public class DiceController : NetworkBehaviour
 
     public void RotateDice(Vector3 axis, float angle)
     {
+        if (audioSource != null && clickSound != null)
+        {
+            audioSource.PlayOneShot(clickSound);
+        }
+
         transform.rotation = Quaternion.AngleAxis(angle, axis) * transform.rotation;
 
         UpdateTopValue();

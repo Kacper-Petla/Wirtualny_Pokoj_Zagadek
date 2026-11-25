@@ -6,6 +6,7 @@ using UnityEngine;
 public class SlotReel : NetworkBehaviour
 {
     [SerializeField] private TMP_Text[] faceTexts = new TMP_Text[4];
+    [SerializeField] private AudioClip clickSound;
 
     private Vector3 localRotationAxis = Vector3.back;
 
@@ -31,6 +32,13 @@ public class SlotReel : NetworkBehaviour
             if (string.IsNullOrEmpty(s) || CurrentIndex.Value >= s.Length) return 0;
             return s[CurrentIndex.Value] - '0';
         }
+    }
+
+    private AudioSource audioSource;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void SetupNumbers(int[] digits)
@@ -99,6 +107,11 @@ public class SlotReel : NetworkBehaviour
     public void RotateStep(int direction)
     {
         if (!IsServer) return;
+
+        if (audioSource != null && clickSound != null)
+        {
+            audioSource.PlayOneShot(clickSound);
+        }
 
         int nextIndex = (CurrentIndex.Value + direction) % 4;
         if (nextIndex < 0) nextIndex += 4;
