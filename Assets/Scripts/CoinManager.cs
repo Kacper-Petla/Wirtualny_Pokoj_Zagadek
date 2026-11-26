@@ -19,8 +19,7 @@ public class CoinManager : NetworkBehaviour
     [SerializeField] private DoorItem keyItem;
 
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip introAudio;
-    [SerializeField] private AudioClip successAudio;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[2];
 
 
     private string riddleText = string.Empty;
@@ -73,8 +72,7 @@ public class CoinManager : NetworkBehaviour
         {
             syncedRiddleText.Value = riddleText;
 
-            audioSource.clip = introAudio;
-            audioSource.Play();
+            PlaySound(0);
         }
     }
 
@@ -123,32 +121,34 @@ public class CoinManager : NetworkBehaviour
         if (machine == redMachine)
         {
             isCorrect = (score == targetRed);
-            Debug.Log($"[CoinManager] Sprawdzanie maszyny CZERWONEJ: {score} / {targetRed}");
         }
         else if (machine == blueMachine)
         {
             isCorrect = (score == targetBlue);
-            Debug.Log($"[CoinManager] Sprawdzanie maszyny NIEBIESKIEJ: {score} / {targetBlue}");
         }
         else if (machine == greenMachine)
         {
             isCorrect = (score == targetGreen);
-            Debug.Log($"[CoinManager] Sprawdzanie maszyny ZIELONEJ: {score} / {targetGreen}");
         }
         else if (machine == mainMachine)
         {
             isCorrect = (score == targetMain);
-            Debug.Log($"[CoinManager] Sprawdzanie maszyny G£ÓWNEJ: {score} / {targetMain}");
 
             if (isCorrect && !IsSolved.Value)
             {
                 IsSolved.Value = true;
                 syncedRiddleText.Value = winText;
 
-                audioSource.clip = successAudio;
-                audioSource.Play();
+                PlaySound(1);
 
                 Debug.Log("[CoinManager] Sukces! Maszyna g³ówna rozwi¹zana.");
+            }
+            else 
+            {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.RegisterWrongAnswer();
+                }
             }
         }
 
@@ -182,5 +182,19 @@ public class CoinManager : NetworkBehaviour
         syncedRiddleText.Value = riddleText;
 
         Debug.Log($"[ProbabilityPuzzle] Cele: R={targetRed}, B={targetBlue}, G={targetGreen} | G³ówny={targetMain}/{Denominator}");
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                audioSource.clip = sounds[number];
+                audioSource.Play();
+            }
+        }
     }
 }

@@ -3,6 +3,7 @@ using TMPro;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TutorialManager : NetworkBehaviour
 {
@@ -29,6 +30,9 @@ public class TutorialManager : NetworkBehaviour
     [SerializeField] private GameObject fakeKeyObject;
     [SerializeField] private GameObject realKey;
     [SerializeField] private Transform box;
+
+    [SerializeField] private Image controllerHintImage;
+    [SerializeField] private Sprite[] stepControllerSprites = new Sprite[8];
 
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip[] sounds = new AudioClip[8];
@@ -115,6 +119,8 @@ public class TutorialManager : NetworkBehaviour
 
     private void ApplyStepEnvironment(TutorialStep step)
     {
+        UpdateControllerHint(step);
+
         SetItemActive(greenCube, step >= TutorialStep.PlaceGreenCube);
         SetItemActive(redCube, step >= TutorialStep.PlaceRedCube);
 
@@ -138,6 +144,27 @@ public class TutorialManager : NetworkBehaviour
                     grabbable.enabled = false;
                 }
             }
+        }
+    }
+
+    private void UpdateControllerHint(TutorialStep step)
+    {
+        if (controllerHintImage == null) return;
+
+        int index = (int)step;
+        Sprite targetSprite = (stepControllerSprites != null && index >= 0 && index < stepControllerSprites.Length)
+            ? stepControllerSprites[index]
+            : null;
+
+        if (targetSprite != null)
+        {
+            controllerHintImage.sprite = targetSprite;
+            controllerHintImage.enabled = true;
+        }
+        else
+        {
+            // Ukrywa obrazek, jeœli dla danego kroku (np. Completed) nie przypisano grafiki
+            controllerHintImage.enabled = false;
         }
     }
 

@@ -20,12 +20,8 @@ public class AbacusManager : NetworkBehaviour
 
     [SerializeField] private DoorItem keyItem;
 
-    [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip ghostInteractSound;
-    [SerializeField] private AudioClip stepSuccessSound;
-    [SerializeField] private AudioClip errorResetSound;
-    [SerializeField] private AudioClip puzzleCompletedSound;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[10];
 
     private readonly PresetDataSet[] prebakedPool = new PresetDataSet[]
     {
@@ -212,12 +208,13 @@ public class AbacusManager : NetworkBehaviour
             syncedFeedbackText.Value = introText;
 
             IsRiddleStarted.Value = true;
-            PlayAudio(3);
+            PlaySound(0);
             return;
         }
 
         if (CurrentStep.Value >= 8)
         {
+            PlaySound(9);
             syncedFeedbackText.Value = stepNextInstructions[7];
             return;
         }
@@ -236,16 +233,17 @@ public class AbacusManager : NetworkBehaviour
 
         if (playerValue == expectedValue)
         {
-            PlayAudio(0);
             int nextStep = step + 1;
             CurrentStep.Value = nextStep;
 
             if (nextStep < 8)
             {
+                PlaySound(step+2);
                 syncedFeedbackText.Value = stepNextInstructions[step];
             }
             else
             {
+                PlaySound(9);
                 IsSolved.Value = true;
                 syncedFeedbackText.Value = stepNextInstructions[7];
                 OnPuzzleCompleted();
@@ -254,8 +252,13 @@ public class AbacusManager : NetworkBehaviour
         else
         {
             currentAbacus.ResetValue();
-            PlayAudio(1);
+            PlaySound(1);
             syncedFeedbackText.Value = failText;
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
         }
     }
 
@@ -277,16 +280,20 @@ public class AbacusManager : NetworkBehaviour
 
     private void OnPuzzleCompleted()
     {
-        PlayAudio(2);
+        PlaySound(9);
     }
 
-    private void PlayAudio(int soundType)
+    private void PlaySound(int number)
     {
-        if (audioSource == null) return;
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (audioSource == null) return;
 
-        if (soundType == 0 && stepSuccessSound != null) audioSource.PlayOneShot(stepSuccessSound);
-        else if (soundType == 1 && errorResetSound != null) audioSource.PlayOneShot(errorResetSound);
-        else if (soundType == 2 && puzzleCompletedSound != null) audioSource.PlayOneShot(puzzleCompletedSound);
-        else if (soundType == 3 && ghostInteractSound != null) audioSource.PlayOneShot(ghostInteractSound);
+            if (sounds[number] != null)
+            {
+                audioSource.clip = sounds[number];
+                audioSource.Play();
+            }
+        }
     }
 }

@@ -19,6 +19,10 @@ public class CoinMachine : NetworkBehaviour
     [SerializeField] private Material lightSuccessMat;
     [SerializeField] private Material lightErrorMat;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip coinsound;
+    [SerializeField] private AudioClip buttonsound;
+
     private readonly NetworkVariable<int> currentScore = new(
         0,
         NetworkVariableReadPermission.Everyone,
@@ -58,6 +62,9 @@ public class CoinMachine : NetworkBehaviour
         {
             if (currentLightState.Value != LightState.Off) currentLightState.Value = LightState.Off;
 
+            audioSource.clip = coinsound;
+            audioSource.Play();
+
             currentScore.Value += coin.Value;
 
             //usuwanie obiektu
@@ -91,6 +98,9 @@ public class CoinMachine : NetworkBehaviour
 
         if (coinManager != null)
         {
+            audioSource.clip = buttonsound;
+            audioSource.Play();
+
             coinManager.VerifyMachine(this);
         }
     }
@@ -115,6 +125,9 @@ public class CoinMachine : NetworkBehaviour
         if (!IsServer) return;
 
         if (currentLightState.Value == LightState.Success) return;
+
+        audioSource.clip = buttonsound;
+        audioSource.Play();
 
         currentScore.Value = 0;
         currentLightState.Value = LightState.Off;

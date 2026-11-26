@@ -7,7 +7,10 @@ public class Abacus : NetworkBehaviour
     [SerializeField] private Transform[] tensBeads = new Transform[9];
     [SerializeField] private Transform[] unitsBeads = new Transform[9];
 
-    
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip sound;
+
+
     private Vector3 shiftOffsetLocal = new Vector3(0f, 0f, -0.26f);
 
     private Vector3[] tensBasePositions;
@@ -66,6 +69,9 @@ public class Abacus : NetworkBehaviour
     private void ClickRow(bool isTens)
     {
         if (isLocked) return;
+
+        audioSource.clip = sound;
+        audioSource.Play();
 
         if (isTens)
         {
