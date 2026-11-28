@@ -183,6 +183,11 @@ public class KeypadManager : NetworkBehaviour
             }
             else
             {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.RegisterWrongAnswer();
+                }
+
                 CurrentInputCode.Value = "0";
                 SyncedFeedbackText.Value = "<color=red>Niepoprawny kod</color>";
                 PlayAudio(3);

@@ -27,8 +27,6 @@ public class LiquidCylinderManager : NetworkBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip valveTurnSound;
-    [SerializeField] private AudioClip steamHissSound;
     [SerializeField] private AudioClip successSound;
     [SerializeField] private AudioClip errorResetSound;
 
@@ -104,16 +102,12 @@ public class LiquidCylinderManager : NetworkBehaviour
 
         IsValveInstalled.Value = true;
         syncedFeedback.Value = "<color=yellow>KUREK ZAMONTOWANY. USTAW WARTOŒCI NA CYLINDRACH.</color>";
-        PlayAudio(3); // DŸwiêk monta¿u
     }
 
     public void OnValveTurned()
     {
         if (IsSteamCutOff.Value) return;
 
-        PlayAudio(0); // DŸwiêk kurka
-
-        // Sumujemy wartoœci ze wszystkich 4 cylindrów (np. Cyl1: 40 + Cyl2: 5 = 45‰)
         int totalEntered = 0;
         foreach (var c in cylinders)
         {
@@ -124,10 +118,9 @@ public class LiquidCylinderManager : NetworkBehaviour
 
         if (totalEntered == target)
         {
-            // SUKCES: Zamkniêcie pary wodnej
             IsSteamCutOff.Value = true;
             syncedFeedback.Value = "<color=green>ZAWÓR ODCINAJ¥CY ZAMKNIÊTY. PARA USUNIÊTA.</color>";
-            PlayAudio(1); // Sukces
+            PlayAudio(0);
 
             if (exitDoor != null)
             {
@@ -136,14 +129,18 @@ public class LiquidCylinderManager : NetworkBehaviour
         }
         else
         {
-            // B£¥D: Reset p³ynu w cylindrach
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
+
             foreach (var c in cylinders)
             {
                 if (c != null) c.ResetValue();
             }
 
             syncedFeedback.Value = $"<color=red>NIEPOPRAWNE CIŒNIENIE ({totalEntered}‰). ZRESETOWANO POZIOMY.</color>";
-            PlayAudio(2); // B³¹d
+            PlayAudio(1);
         }
     }
 
@@ -156,7 +153,6 @@ public class LiquidCylinderManager : NetworkBehaviour
     {
         if (valveHandleInteractable != null)
         {
-            // W³¹czamy skrypt i collider kurka dopiero po jego fizycznym wpiêciu w gniazdo
             valveHandleInteractable.enabled = isInstalled;
             if (valveHandleInteractable.TryGetComponent<Collider>(out var col))
             {
@@ -168,8 +164,7 @@ public class LiquidCylinderManager : NetworkBehaviour
     private void PlayAudio(int soundId)
     {
         if (audioSource == null) return;
-        if (soundId == 0 && valveTurnSound != null) audioSource.PlayOneShot(valveTurnSound);
-        else if (soundId == 1 && successSound != null) audioSource.PlayOneShot(successSound);
-        else if (soundId == 2 && errorResetSound != null) audioSource.PlayOneShot(errorResetSound);
+        if (soundId == 0 && successSound != null) audioSource.PlayOneShot(successSound);
+        else if (soundId == 1 && errorResetSound != null) audioSource.PlayOneShot(errorResetSound);
     }
 }

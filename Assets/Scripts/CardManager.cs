@@ -11,7 +11,7 @@ public class CardManager : NetworkBehaviour
     {
         [TextArea(2, 4)]
         public string riddleDescription;
-        public int expectedDenominator; // Oczekiwana suma kart (mianownik)
+        public int expectedDenominator;
     }
 
     [SerializeField] private TMP_Text riddleDisplayText;
@@ -23,7 +23,6 @@ public class CardManager : NetworkBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip riddleVoiceClip;
     [SerializeField] private AudioClip successSound;
     [SerializeField] private AudioClip errorSound;
 
@@ -132,16 +131,19 @@ public class CardManager : NetworkBehaviour
 
         if (currentSum == expected)
         {
-            // SUKCES
             IsPuzzleCompleted.Value = true;
             syncedFeedbackText.Value = $"<color=green>POPRAWNY MIANOWNIK (1/{expected})! PRZEDMIOT ODBLOKOWANY.</color>";
-            PlayAudio(1); // Sukces
+            PlayAudio(1);
         }
         else
         {
-            // B£¥D
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
+
             syncedFeedbackText.Value = $"<color=red>B£¥D: Suma to {currentSum}, a nie poprawny mianownik.</color>";
-            PlayAudio(2); // B³¹d
+            PlayAudio(2);
         }
     }
 

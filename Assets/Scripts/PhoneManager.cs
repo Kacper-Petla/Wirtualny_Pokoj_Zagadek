@@ -14,7 +14,7 @@ public class PhoneManager : NetworkBehaviour
         public string win2Fraction;
         public int win2Amount;
         public string win3Fraction;
-        public int expectedNetProfit; // Oczekiwany zysk netto (wpisywany numer)
+        public int expectedNetProfit;
     }
 
     [SerializeField] private TMP_Text digit0Text;
@@ -32,6 +32,9 @@ public class PhoneManager : NetworkBehaviour
 
     [SerializeField] private GameObject keyItem;
 
+    [Header("R_Audio")]
+    [SerializeField] private AudioSource r_audioSource;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[1];
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
@@ -49,7 +52,6 @@ public class PhoneManager : NetworkBehaviour
         new SlotRiddleData { win1Fraction = "1/4", win1Amount = 120, win2Fraction = "3/10", win2Amount = 100, win3Fraction = "9/20", expectedNetProfit = 60 }
     };
 
-    // Cyfry: [0] = dziesiπtki, [1] = jednoúci
     public readonly NetworkVariable<int> Digit0 = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     public readonly NetworkVariable<int> Digit1 = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     public readonly NetworkVariable<int> ActiveDigitIndex = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
@@ -59,6 +61,8 @@ public class PhoneManager : NetworkBehaviour
     private readonly NetworkVariable<int> selectedIndex = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     private readonly NetworkVariable<FixedString512Bytes> syncedRulesText = new(string.Empty, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     private readonly NetworkVariable<FixedString64Bytes> syncedFeedbackText = new(string.Empty, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    private string riddle;
 
     public override void OnNetworkSpawn()
     {
@@ -85,33 +89,41 @@ public class PhoneManager : NetworkBehaviour
         UpdatePhoneDisplay();
     }
 
+    public void DisplayRiddle()
+    {
+        if (IsServer)
+        {
+            syncedRulesText.Value = riddle;
+
+            PlaySound(0);
+        }
+    }
+
     private void InitPuzzle()
     {
         int chosen = UnityEngine.Random.Range(0, datasets.Length);
         selectedIndex.Value = chosen;
 
         var d = datasets[chosen];
-        syncedRulesText.Value = $"<b>REGU£Y GRY:</b>\n\n" +
+        riddle = $"<b>REGU£Y GRY:</b>\n\n" +
                                $"ï Szansa <b>{d.win1Fraction}</b> na wygranπ <b>{d.win1Amount} monet</b>\n" +
                                $"ï Szansa <b>{d.win2Fraction}</b> na wygranπ <b>{d.win2Amount} monet</b>\n" +
                                $"ï Szansa <b>{d.win3Fraction}</b>, øe nie wygrasz nic (0 monet)\n\n" +
                                $"Oblicz úredni zysk na jednej grze i zadzwoÒ pod ten numer na telefonie.";
+
+        syncedRulesText.Value = riddle;
 
         syncedFeedbackText.Value = "WPROWADè NUMER";
 
         Debug.Log($"[Phone] Cel: {d.expectedNetProfit}");
     }
 
-    // =========================================================================
-    // OBS£UGA PRZYCISK”W TELEFONU
-    // =========================================================================
-
 
     public void ChangeActiveDigit(int delta)
     {
         if (IsUnlocked.Value) return;
 
-        PlayAudio(0); // DüwiÍk klawisza
+        PlayAudio(0);
 
         if (ActiveDigitIndex.Value == 0)
         {
@@ -131,8 +143,8 @@ public class PhoneManager : NetworkBehaviour
     {
         if (IsUnlocked.Value) return;
 
-        PlayAudio(1); // DüwiÍk zmiany pozycji
-        ActiveDigitIndex.Value = (ActiveDigitIndex.Value + 1) % 2; // Prze≥πczenie 0 <-> 1
+        PlayAudio(1);
+        ActiveDigitIndex.Value = (ActiveDigitIndex.Value + 1) % 2;
     }
 
     public void SubmitCall()
@@ -144,26 +156,27 @@ public class PhoneManager : NetworkBehaviour
 
         if (enteredNumber == target)
         {
-            // SUKCES
             IsUnlocked.Value = true;
             syncedFeedbackText.Value = "<color=green>PO£•CZONO! ODBLOKOWANO.</color>";
-            PlayAudio(2); // DüwiÍk sukcesu
+            PlayAudio(2);
         }
         else
         {
-            // B£•D
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
+
             syncedFeedbackText.Value = "<color=red>NIE MA TAKIEGO NUMERU</color>";
-            PlayAudio(3); // Sygna≥ zajÍtoúci
+            PlayAudio(3);
         }
     }
 
     private void UpdatePhoneDisplay()
     {
-        // Aktualizacja cyfr
         if (digit0Text != null) digit0Text.text = Digit0.Value.ToString();
         if (digit1Text != null) digit1Text.text = Digit1.Value.ToString();
 
-        // Aktualizacja materia≥Ûw t≥a
         if (IsUnlocked.Value)
         {
             SetBackgroundMaterial(digit0BackgroundRenderer, normalMaterial);
@@ -220,5 +233,19 @@ public class PhoneManager : NetworkBehaviour
         else if (soundId == 1 && nextPositionSound != null) audioSource.PlayOneShot(nextPositionSound);
         else if (soundId == 2 && successSound != null) audioSource.PlayOneShot(successSound);
         else if (soundId == 3 && busyErrorSound != null) audioSource.PlayOneShot(busyErrorSound);
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (r_audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                r_audioSource.clip = sounds[number];
+                r_audioSource.Play();
+            }
+        }
     }
 }
