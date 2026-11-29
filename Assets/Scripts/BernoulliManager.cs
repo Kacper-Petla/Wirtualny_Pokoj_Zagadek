@@ -38,7 +38,7 @@ public class BernoulliManager : NetworkBehaviour
 
     private readonly BernoulliDataSet[] datasets = new BernoulliDataSet[]
      {
-        new BernoulliDataSet
+        /*new BernoulliDataSet
         {
             ghostSpeech = "Obstawiam zawsze moj¹ szczêœliw¹ <b>siódemkê</b> w ruletce (1 z 37 liczb). Jeœli wypadnie dok³adnie <b>3 razy w 4 spinach</b>, bêdê wolny...\n" +
                           "Uzupe³nij schemat Bernoulliego na tablicy kartami ze sto³u.",
@@ -66,7 +66,7 @@ public class BernoulliManager : NetworkBehaviour
             valN = "6", valK = "4", valP = "18/37", valQ = "19/37",
             distractors = new string[] { "2", "5", "18/36", "1/2", "4/6", "36/37" }
         },
-        new BernoulliDataSet
+        */new BernoulliDataSet
         {
             ghostSpeech = "K³adê ¿eton na róg czterech liczb w ruletce (4 z 37 pól). Z³amiesz kl¹twê, jeœli wygram dok³adnie <b>2 razy w 4 spinach</b>...\n" +
                           "Uzupe³nij schemat Bernoulliego na tablicy kartami ze sto³u.",
