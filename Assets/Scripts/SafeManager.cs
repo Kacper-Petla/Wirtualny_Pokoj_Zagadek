@@ -25,6 +25,10 @@ public class SafeManager : NetworkBehaviour
     [SerializeField] private Vector3 doorOpenEulerAngles = new Vector3(0f, -90f, 0f);
     [SerializeField] private GameObject keyItem;
 
+    [Header("R_Audio")]
+    [SerializeField] private AudioSource r_audioSource;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[1];
+
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip buttonClickSound;
@@ -62,6 +66,8 @@ public class SafeManager : NetworkBehaviour
         string.Empty, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server
     );
 
+    private string riddle;
+
     private Quaternion doorClosedRotation;
 
     private void Awake()
@@ -90,6 +96,16 @@ public class SafeManager : NetworkBehaviour
         if (IsSafeOpen.Value) OpenDoorVisuals();
     }
 
+    public void DisplayRiddle()
+    {
+        if (IsServer)
+        {
+            syncedGhostText.Value = riddle;
+
+            PlaySound(0);
+        }
+    }
+
     private void InitPuzzle()
     {
         int chosenIndex = UnityEngine.Random.Range(0, datasets.Length);
@@ -98,11 +114,13 @@ public class SafeManager : NetworkBehaviour
         BayesDataSet data = datasets[chosenIndex];
         int riggedPercent = 100 - data.regularPercent;
 
-        syncedGhostText.Value = $"W³aœciciel zdradzi³ mi, ¿e s¹ tu dwa typy automatów:\n\n" +
+        riddle = $"W³aœciciel zdradzi³ mi, ¿e s¹ tu dwa typy automatów:\n\n" +
                                $"• <b>„Zwyk³e”</b>: stanowi¹ <b>{data.regularPercent}%</b> wszystkich i daj¹ <b>{data.regularWinChance}%</b> szansy na wygran¹.\n" +
                                $"• <b>„Podkrêcone”</b>: stanowi¹ pozosta³e <b>{riggedPercent}%</b> i maj¹ a¿ <b>{data.riggedWinChance}%</b> szansy.\n\n" +
                                $"W³aœnie pad³a wygrana na jednym z nich. Jakie jest prawdopodobieñstwo, ¿e ten automat jest <b>podkrêcony</b>?\n" +
                                $"WprowadŸ wynik w procentach na sejfie.";
+
+        syncedGhostText.Value = riddle;
 
         Debug.Log($"[Sejf] Kod: {data.expectedResultPercent}");
     }
@@ -111,9 +129,8 @@ public class SafeManager : NetworkBehaviour
     {
         if (IsSafeOpen.Value) return;
 
-        PlayAudio(0); // Click
+        PlayAudio(0);
 
-        // Wyczyszczenie komunikatu b³êdu/sukcesu po klikniêciu przycisków cyfr
         if (!syncedStatusMessage.Value.IsEmpty)
         {
             syncedStatusMessage.Value = string.Empty;
@@ -121,7 +138,6 @@ public class SafeManager : NetworkBehaviour
 
         int newVal = CurrentInputValue.Value + delta;
 
-        // Zapêtlenie w przedziale 0 - 99%
         if (newVal < 0) newVal = 99;
         if (newVal > 99) newVal = 0;
 
@@ -136,17 +152,19 @@ public class SafeManager : NetworkBehaviour
 
         if (CurrentInputValue.Value == currentData.expectedResultPercent)
         {
-            // SUKCES: Otwarcie sejfu
             syncedStatusMessage.Value = "DOBRY KOD";
             IsSafeOpen.Value = true;
-            PlayAudio(2); // Safe unlock
-            Debug.Log("[BayesSafe] Kod poprawny! Sejf otwarty.");
+            PlayAudio(2);
         }
         else
         {
-            // B£¥D: Bez opóŸnienia, natychmiastowy komunikat
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
+
             syncedStatusMessage.Value = "Z£Y KOD";
-            PlayAudio(1); // Error
+            PlayAudio(1);
         }
     }
 
@@ -228,5 +246,19 @@ public class SafeManager : NetworkBehaviour
         if (soundId == 0 && buttonClickSound != null) audioSource.PlayOneShot(buttonClickSound);
         else if (soundId == 1 && errorLockSound != null) audioSource.PlayOneShot(errorLockSound);
         else if (soundId == 2 && safeUnlockSound != null) audioSource.PlayOneShot(safeUnlockSound);
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (r_audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                r_audioSource.clip = sounds[number];
+                r_audioSource.Play();
+            }
+        }
     }
 }

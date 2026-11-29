@@ -55,7 +55,16 @@ public class BernoulliCard : NetworkBehaviour
 
     private void UpdateVisuals(string text)
     {
-        if (frontText != null) frontText.text = text;
-        if (backText != null) backText.text = text;
+        if (frontText != null)
+        {
+            frontText.fontStyle |= FontStyles.Bold;
+            frontText.text = text;
+        }
+
+        if (backText != null)
+        {
+            backText.fontStyle |= FontStyles.Bold;
+            backText.text = text;
+        }
     }
 }

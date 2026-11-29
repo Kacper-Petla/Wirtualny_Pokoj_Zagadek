@@ -32,14 +32,12 @@ public class BernoulliManager : NetworkBehaviour
 
     [SerializeField] private DoorItem keyItem;
 
-    [Header("Audio")]
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip ghostInteractSound;
-    [SerializeField] private AudioClip successSound;
-    [SerializeField] private AudioClip errorResetSound;
+    [Header("R_Audio")]
+    [SerializeField] private AudioSource r_audioSource;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[3];
 
     private readonly BernoulliDataSet[] datasets = new BernoulliDataSet[]
-    {
+     {
         new BernoulliDataSet
         {
             ghostSpeech = "Obstawiam zawsze moj¹ szczêœliw¹ <b>siódemkê</b> w ruletce (1 z 37 liczb). Jeœli wypadnie dok³adnie <b>3 razy w 4 spinach</b>, bêdê wolny...\n" +
@@ -47,23 +45,35 @@ public class BernoulliManager : NetworkBehaviour
             valN = "4", valK = "3", valP = "1/37", valQ = "36/37",
             distractors = new string[] { "5", "2", "1", "7", "35/37", "1/38" }
         },
-        /*
-        new BernoulliDataSet
-        {
-            ghostSpeech = "Rzucam klasyczn¹ koœci¹ do gry. Uwolniê siê, jeœli <b>szóstka</b> wypadnie dok³adnie <b>2 razy w 5 rzutach</b>...\n" +
-                          "Uzupe³nij schemat Bernoulliego na tablicy kartami ze sto³u.",
-            valN = "5", valK = "2", valP = "1/6", valQ = "5/6",
-            distractors = new string[] { "6", "3", "4", "1/5", "2/6", "1/36" }
-        },
         new BernoulliDataSet
         {
             ghostSpeech = "Stawiam na czerwone w ruletce (18 z 37 pól). Wygram, gdy czerwone padnie dok³adnie <b>2 razy w 3 zakrêceniach</b>...\n" +
                           "Uzupe³nij schemat Bernoulliego na tablicy kartami ze sto³u.",
             valN = "3", valK = "2", valP = "18/37", valQ = "19/37",
             distractors = new string[] { "4", "1", "1/37", "36/37", "18/36", "2/3" }
+        },
+        new BernoulliDataSet
+        {
+            ghostSpeech = "Obstawiam pierwsz¹ dwunastkê w ruletce (12 z 37 liczb). Uwolniê siê, jeœli trafi dok³adnie <b>2 razy w 5 spinach</b>...\n" +
+                          "Uzupe³nij schemat Bernoulliego na tablicy kartami ze sto³u.",
+            valN = "5", valK = "2", valP = "12/37", valQ = "25/37",
+            distractors = new string[] { "3", "4", "12", "12/36", "24/37", "1/12" }
+        },
+        new BernoulliDataSet
+        {
+            ghostSpeech = "Gram na parzyste w ruletce (18 z 37 pól, zero siê nie liczy). Wygram, gdy parzysta padnie dok³adnie <b>4 razy w 6 zakrêceniach</b>...\n" +
+                          "Uzupe³nij schemat Bernoulliego na tablicy kartami ze sto³u.",
+            valN = "6", valK = "4", valP = "18/37", valQ = "19/37",
+            distractors = new string[] { "2", "5", "18/36", "1/2", "4/6", "36/37" }
+        },
+        new BernoulliDataSet
+        {
+            ghostSpeech = "K³adê ¿eton na róg czterech liczb w ruletce (4 z 37 pól). Z³amiesz kl¹twê, jeœli wygram dok³adnie <b>2 razy w 4 spinach</b>...\n" +
+                          "Uzupe³nij schemat Bernoulliego na tablicy kartami ze sto³u.",
+            valN = "4", valK = "2", valP = "4/37", valQ = "33/37",
+            distractors = new string[] { "3", "1", "4/36", "32/37", "1/4", "36/37" }
         }
-        */
-    };
+     };
 
     public readonly NetworkVariable<bool> IsPuzzleCompleted = new(
         false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server
@@ -110,6 +120,8 @@ public class BernoulliManager : NetworkBehaviour
         syncedSpeech.Value = d.ghostSpeech;
         syncedFeedback.Value = "Wstaw karty do wzoru i kliknij Ducha, aby sprawdziæ.";
 
+        PlaySound(0);
+
         Debug.Log($"[Bernoulli] N: {d.valN}, K: {d.valK}, P: {d.valP}, Q: {d.valQ},");
 
         // Przygotowanie 10 wartoœci: 4 poprawne + 6 losowych dystraktorów
@@ -135,17 +147,12 @@ public class BernoulliManager : NetworkBehaviour
         }
     }
 
-    // =========================================================================
-    // SPRAWDZENIE ODPOWIEDZI (Interakcja z Duchem)
-    // =========================================================================
-
     public void OnGhostClicked()
     {
         if (IsPuzzleCompleted.Value) return;
 
         var d = datasets[selectedIndex.Value];
 
-        // Sprawdzamy czy ka¿dy slot ma poprawn¹ wartoœæ
         bool nOk = formulaSockets[0] != null && formulaSockets[0].CurrentValue == d.valN;
         bool kOk = formulaSockets[1] != null && formulaSockets[1].CurrentValue == d.valK;
         bool pOk = formulaSockets[2] != null && formulaSockets[2].CurrentValue == d.valP;
@@ -153,17 +160,20 @@ public class BernoulliManager : NetworkBehaviour
 
         if (nOk && kOk && pOk && qOk)
         {
-            // SUKCES
             IsPuzzleCompleted.Value = true;
             syncedFeedback.Value = "<color=green>WZÓR POPRAWNY! DUCH JEST WOLNY. KLUCZ WYDANY.</color>";
-            PlayAudio(1); // Sukces
+            PlaySound(1);
         }
         else
         {
-            // B£¥D - Wszystkie karty wracaj¹ na stolik
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterWrongAnswer();
+            }
+
             ResetAllCards();
             syncedFeedback.Value = "<color=red>B£ÊDNY WZÓR! KARTY WRACAJ¥ NA STÓ£.</color>";
-            PlayAudio(2); // B³¹d
+            PlaySound(2);
         }
     }
 
@@ -172,7 +182,6 @@ public class BernoulliManager : NetworkBehaviour
     {
         if (IsPuzzleCompleted.Value) return;
 
-        // Opró¿niamy socket tablicy
         foreach (var s in formulaSockets)
         {
             if (s != null && s.IsOccupied.Value)
@@ -181,7 +190,6 @@ public class BernoulliManager : NetworkBehaviour
             }
         }
 
-        // Wszystkie karty wracaj¹ do punktów startowych na stoliku
         foreach (var c in tableCards)
         {
             if (c != null)
@@ -218,11 +226,17 @@ public class BernoulliManager : NetworkBehaviour
         }
     }
 
-    private void PlayAudio(int soundId)
+    private void PlaySound(int number)
     {
-        if (audioSource == null) return;
-        if (soundId == 0 && ghostInteractSound != null) audioSource.PlayOneShot(ghostInteractSound);
-        else if (soundId == 1 && successSound != null) audioSource.PlayOneShot(successSound);
-        else if (soundId == 2 && errorResetSound != null) audioSource.PlayOneShot(errorResetSound);
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (r_audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                r_audioSource.clip = sounds[number];
+                r_audioSource.Play();
+            }
+        }
     }
 }
