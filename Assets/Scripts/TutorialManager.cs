@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using TMPro;
 using Unity.Collections;
 using Unity.Netcode;
@@ -11,18 +11,19 @@ public class TutorialManager : NetworkBehaviour
 
     public enum TutorialStep
     {
-        AimAtGhost,
-        PlaceGreenCube,
-        PlaceRedCube,
-        ClickFakeKey,
-        ClickDoorToReset,
-        OpenNotebook,
-        Rotate,
-        Completed
+        AimAtGhost = 0,
+        OpenNotebook = 1,
+        Rotate = 2,
+        PlaceGreenCube = 3,
+        PlaceRedCube = 4,
+        ClickFakeKey = 5,
+        ClickDoorToReset = 6,
+        Completed = 7
     }
 
 
     [SerializeField] private TMP_Text ghostDialogueDisplay;
+    [SerializeField] private TMP_Text ghostFaceDisplay;
 
     [SerializeField] private GameObject greenCube;
     [SerializeField] private GameObject redCube;
@@ -49,14 +50,26 @@ public class TutorialManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
-    private readonly string msgIntro = "<mark=#FFFFFF0F><color=white>Witaj zagubiona duszo. Widzê, ¿e znalaz³eœ/aœ <color=yellow><i>latarkê indukcyjn¹</i></color>. Jest to potê¿ny artefakt który pozwala rozmawiaæ z duchami <color=yellow><i>wielkich kasyniarzy</i></color>. Spróbuj skierowaæ j¹ na mnie i naciœnij spust.</color></mark>";
-    private readonly string msgGreenCube = "<mark=#FFFFFF0F><color=white>Wspaniale! Nie by³em pewny czy zdo³asz okie³znaæ tak potê¿ny artefakt. Skoro znasz ju¿ podstawy przenieœ ten <color=green>zielony szeœcian</color> na <color=green>zielon¹ podk³adkê</color>. Wyceluj latark¹ i naciœnij spust, by go podnieœæ/upuœciæ.</color></mark>";
-    private readonly string msgRedCube = "<mark=#FFFFFF0F><color=white>Cudownie! Mam dobre przeczucie co do ciebie, teraz przenieœ <color=red>czerwony szeœcian</color> na <color=red>czerwon¹ podk³adkê</color>. By nie musieæ siê gimnastykowaæ mo¿esz manipulowaæ moc¹ latarki u¿ywaj¹c joysticka, by oddalaæ i przybli¿aæ obiekt!</color></mark>";
-    private readonly string msgFakeKey = "<mark=#FFFFFF0F><color=white>Niesamowite! Z komody przy drzwiach wy³oni³ siê klucz. Podnieœ go i w³ó¿ do drzwi by siê z t¹d wydostaæ!</color></mark>";
-    private readonly string msgDoorReset = "<mark=#FFFFFF0F><color=white>Cholibka, obiekty w tym miejscu potrafi¹ znikaæ! Naszczêœcie zwykle s¹ powi¹zane z innymi i wystarczy ¿e go klikniesz by zresetowaæ ich stan. Spróbuj drzwi wyjœciowe.</color></mark>";
-    private readonly string msgOpenNotebook = "<mark=#FFFFFF0F><color=white>Kapitalnie! Teraz twoja latarka mo¿e go zmaterializowaæ w ka¿dej chwili. Kliknij przycisk 2 na kontrolerze, by go otworzyæ.</color></mark>";
-    private readonly string msgRotate = "<mark=#FFFFFF0F><color=white>Œwietnie! Mo¿esz te¿ obracaæ siê w miejscu bez krêcenia g³ow¹. U¿yj przycisków 1 lub 4 na kontrolerze, aby wykonaæ obrót.</color></mark>";
-    private readonly string msgTakeRealKey = "<mark=#FFFFFF0F><color=green>Rewelacyjnie! Wiêcej ciê ju¿ nie nauczê. Bierz klucz i powodzenia!</color></mark>";
+    private string[] stepGhostFaces = new string[8]
+    {
+        "| |\nU",
+        "| |\nU",
+        "| |\nU",
+        "| |\nU",
+        "| |\nU",
+        "| |\nU",
+        "oo\nO",
+        "| |\nU",
+    };
+
+    private readonly string msgIntro = "<mark=#FFFFFF0F><color=white>Witaj zagubiona duszo. WidzÄ™, Å¼e znalazÅ‚eÅ›/aÅ› <color=yellow><i>latarkÄ™ indukcyjnÄ…</i></color>. Pozwala ona rozmawiaÄ‡ z duchami <color=yellow><i>wielkich kasyniarzy</i></color>. Skieruj jÄ… na mnie i naciÅ›nij <color=yellow><i>spust</i></color>.</color></mark>";
+    private readonly string msgOpenNotebook = "<mark=#FFFFFF0F><color=white>Wspaniale! Twoja latarka potrafi teÅ¼ przywoÅ‚aÄ‡ <color=yellow><i>notatnik wiedzy</i></color>, w ktÃ³rym pojawiÄ… siÄ™ wskazÃ³wki do zagadek. NaciÅ›nij <color=yellow><i>przycisk 2</i></color> na kontrolerze, by go otworzyÄ‡.</color></mark>";
+    private readonly string msgRotate = "<mark=#FFFFFF0F><color=white>Kapitalnie! Latarka pozwala ci teÅ¼ manipulowaÄ‡ przestrzeniÄ…. UÅ¼yj <color=yellow><i>przyciskÃ³w 1 lub 4</i></color> na kontrolerze, aby obrÃ³ciÄ‡ pokÃ³j.</color></mark>";
+    private readonly string msgGreenCube = "<mark=#FFFFFF0F><color=white>Åšwietnie! Skoro znasz juÅ¼ podstawy, przenieÅ› ten <color=green>zielony szeÅ›cian</color> na <color=green>zielonÄ… podkÅ‚adkÄ™</color>. Wyceluj latarkÄ… i naciÅ›nij <color=yellow><i>spust</i></color>, by go podnieÅ›Ä‡ i upuÅ›ciÄ‡.</color></mark>";
+    private readonly string msgRedCube = "<mark=#FFFFFF0F><color=white>Cudownie! Teraz przenieÅ› <color=red>czerwony szeÅ›cian</color> na <color=red>czerwonÄ… podkÅ‚adkÄ™</color>. UÅ¼yj <color=yellow><i>joysticka</i></color> na kontrolerze, aby oddalaÄ‡ i przybliÅ¼aÄ‡ trzymany obiekt!</color></mark>";
+    private readonly string msgFakeKey = "<mark=#FFFFFF0F><color=white>Niesamowite! Z komody przy drzwiach wyÅ‚oniÅ‚ siÄ™ klucz. PodnieÅ› go, aby wydostaÄ‡ siÄ™ z tego pokoju!</color></mark>";
+    private readonly string msgDoorReset = "<mark=#FFFFFF0F><color=white>Cholibka, obiekty w tym miejscu potrafiÄ… znikaÄ‡! Na szczÄ™Å›cie czÄ™sto sÄ… powiÄ…zane z innymi obiektami i wystarczy go kliknÄ…Ä‡, by zresetowaÄ‡ ich stan. SprÃ³buj drzwi wyjÅ›ciowe.</color></mark>";
+    private readonly string msgTakeRealKey = "<mark=#FFFFFF0F><color=green>Rewelacyjnie! WiÄ™cej ciÄ™ juÅ¼ nie nauczÄ™. Bierz klucz i powodzenia!</color></mark>";
 
     private Vector3 openLocalOffset = new Vector3(0f, 0f, 0.2f);
     private Vector3 openRotationEuler = Vector3.zero;
@@ -120,6 +133,7 @@ public class TutorialManager : NetworkBehaviour
     private void ApplyStepEnvironment(TutorialStep step)
     {
         UpdateControllerHint(step);
+        UpdateGhostFace(step);
 
         SetItemActive(greenCube, step >= TutorialStep.PlaceGreenCube);
         SetItemActive(redCube, step >= TutorialStep.PlaceRedCube);
@@ -135,15 +149,19 @@ public class TutorialManager : NetworkBehaviour
 
         if (realKey != null)
         {
-            bool showKey = step >= TutorialStep.OpenNotebook;
+            bool showKey = step >= TutorialStep.Completed;
             SetItemActive(realKey, showKey);
-            if (step < TutorialStep.Completed)
-            {
-                if (realKey.TryGetComponent<GrabbableObject>(out var grabbable))
-                {
-                    grabbable.enabled = false;
-                }
-            }
+        }
+    }
+
+    private void UpdateGhostFace(TutorialStep step)
+    {
+        if (ghostFaceDisplay == null) return;
+
+        int index = (int)step;
+        if (stepGhostFaces != null && index >= 0 && index < stepGhostFaces.Length)
+        {
+            ghostFaceDisplay.text = stepGhostFaces[index];
         }
     }
 
@@ -163,7 +181,6 @@ public class TutorialManager : NetworkBehaviour
         }
         else
         {
-            // Ukrywa obrazek, jeœli dla danego kroku (np. Completed) nie przypisano grafiki
             controllerHintImage.enabled = false;
         }
     }
@@ -181,52 +198,9 @@ public class TutorialManager : NetworkBehaviour
     {
         if (!IsServer || CurrentStep.Value != TutorialStep.AimAtGhost) return;
 
-        CurrentStep.Value = TutorialStep.PlaceGreenCube;
-        syncedDialogue.Value = msgGreenCube;
-
-        PlaySound(1);
-    }
-
-    public void OnGreenPadPlaced()
-    {
-        if (!IsServer || CurrentStep.Value != TutorialStep.PlaceGreenCube) return;
-
-        CurrentStep.Value = TutorialStep.PlaceRedCube;
-        syncedDialogue.Value = msgRedCube;
-
-        PlaySound(2);
-    }
-
-    public void OnRedPadPlaced()
-    {
-        if (!IsServer || CurrentStep.Value != TutorialStep.PlaceRedCube) return;
-
-        CurrentStep.Value = TutorialStep.ClickFakeKey;
-        syncedDialogue.Value = msgFakeKey;
-
-        PlaySound(3);
-    }
-
-    public void OnFakeKeyClicked()
-    {
-        if (!IsServer || CurrentStep.Value != TutorialStep.ClickFakeKey) return;
-
-        if (fakeKeyObject != null) fakeKeyObject.SetActive(false);
-
-        CurrentStep.Value = TutorialStep.ClickDoorToReset;
-        syncedDialogue.Value = msgDoorReset;
-
-        PlaySound(4);
-    }
-
-    public void OnDoorClickedForReset()
-    {
-        if (!IsServer || CurrentStep.Value != TutorialStep.ClickDoorToReset) return;
-
         CurrentStep.Value = TutorialStep.OpenNotebook;
         syncedDialogue.Value = msgOpenNotebook;
-
-        PlaySound(5);
+        PlaySound(1);
     }
 
     public void OnNotebookOpenedByPlayer()
@@ -235,17 +209,53 @@ public class TutorialManager : NetworkBehaviour
 
         CurrentStep.Value = TutorialStep.Rotate;
         syncedDialogue.Value = msgRotate;
-
-        PlaySound(6);
+        PlaySound(2);
     }
 
     public void OnRotatedByPlayer()
     {
         if (!IsServer || CurrentStep.Value != TutorialStep.Rotate) return;
 
+        CurrentStep.Value = TutorialStep.PlaceGreenCube;
+        syncedDialogue.Value = msgGreenCube;
+        PlaySound(3);
+    }
+
+    public void OnGreenPadPlaced()
+    {
+        if (!IsServer || CurrentStep.Value != TutorialStep.PlaceGreenCube) return;
+
+        CurrentStep.Value = TutorialStep.PlaceRedCube;
+        syncedDialogue.Value = msgRedCube;
+        PlaySound(4);
+    }
+
+    public void OnRedPadPlaced()
+    {
+        if (!IsServer || CurrentStep.Value != TutorialStep.PlaceRedCube) return;
+
+        CurrentStep.Value = TutorialStep.ClickFakeKey;
+        syncedDialogue.Value = msgFakeKey;
+        PlaySound(5);
+    }
+
+    public void OnFakeKeyClicked()
+    {
+        if (!IsServer || CurrentStep.Value != TutorialStep.ClickFakeKey) return;
+
+        if (fakeKeyObject != null) SetItemActive(fakeKeyObject, false);
+
+        CurrentStep.Value = TutorialStep.ClickDoorToReset;
+        syncedDialogue.Value = msgDoorReset;
+        PlaySound(6);
+    }
+
+    public void OnDoorClickedForReset()
+    {
+        if (!IsServer || CurrentStep.Value != TutorialStep.ClickDoorToReset) return;
+
         CurrentStep.Value = TutorialStep.Completed;
         syncedDialogue.Value = msgTakeRealKey;
-
         PlaySound(7);
     }
 

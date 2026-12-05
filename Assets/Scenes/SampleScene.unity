@@ -2799,7 +2799,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 59075f775befbc94fb3f2bc60ca0f90b, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20472,7 +20472,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25900,7 +25900,7 @@ MonoBehaviour:
   playerIdx: -1
   staticPlayer: 0
   staticPlayerHeight: 1.7
-  movementType: 0
+  movementType: 1
   doublePressTogglesMode: 1
   doublePressTime: 0.4
   speed: 5
@@ -31211,7 +31211,7 @@ MonoBehaviour:
   keyItem: {fileID: 1673944130}
   audioSource: {fileID: 1552071164}
   sounds:
-  - {fileID: 8300000, guid: 7902f0415cf080a4fba1bcf782fa4baf, type: 3}
+  - {fileID: 8300000, guid: 2de64101836b845448aa6ba8ee452a2c, type: 3}
   - {fileID: 8300000, guid: a58f586477828d341857522609bf9c8e, type: 3}
   - {fileID: 8300000, guid: 0af1c98d890a8b64194a5528be1b9f34, type: 3}
   - {fileID: 8300000, guid: 534854616bad1904ea507d21b05cbd34, type: 3}
@@ -63424,9 +63424,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'I I
-
-    U'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3eb8f27c6abf554ba56b029e3cf28b8, type: 2}
   m_sharedMaterial: {fileID: 4635277193682679157, guid: e3eb8f27c6abf554ba56b029e3cf28b8, type: 2}
@@ -63459,9 +63457,9 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -64178,6 +64176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
   ShowTopMostFoldoutHeaderGroup: 1
   ghostDialogueDisplay: {fileID: 1010821905}
+  ghostFaceDisplay: {fileID: 1173817419}
   greenCube: {fileID: 235503160}
   redCube: {fileID: 2019412393}
   fakeKeyObject: {fileID: 85277698}
@@ -64186,23 +64185,23 @@ MonoBehaviour:
   controllerHintImage: {fileID: 161600750}
   stepControllerSprites:
   - {fileID: -4143066647713213283, guid: 937c089194d1c974c98a5f8d36d6356b, type: 3}
-  - {fileID: -4143066647713213283, guid: 937c089194d1c974c98a5f8d36d6356b, type: 3}
-  - {fileID: 8143735962773817, guid: c9a4e77ed32c59745a18d020d168c7b2, type: 3}
-  - {fileID: -4143066647713213283, guid: 937c089194d1c974c98a5f8d36d6356b, type: 3}
-  - {fileID: -4143066647713213283, guid: 937c089194d1c974c98a5f8d36d6356b, type: 3}
   - {fileID: -8768694623826251424, guid: 3d6f1c8df13724a4998a3ab17a290674, type: 3}
   - {fileID: -3523654117692492176, guid: a6284b6a9a51acc4aafdb1c9c1b90211, type: 3}
+  - {fileID: -4143066647713213283, guid: 937c089194d1c974c98a5f8d36d6356b, type: 3}
+  - {fileID: 8143735962773817, guid: c9a4e77ed32c59745a18d020d168c7b2, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   audioSource: {fileID: 370736361}
   sounds:
-  - {fileID: 8300000, guid: 8b3605299999d61468a9dc431873493d, type: 3}
-  - {fileID: 8300000, guid: 17ff2205b958b20499eb7ed5dfa6f769, type: 3}
-  - {fileID: 8300000, guid: 29050a15ca623194babbf0ef58536a0e, type: 3}
-  - {fileID: 8300000, guid: 0f0e50e5f59865f44838bca4f2e454dc, type: 3}
-  - {fileID: 8300000, guid: 8f100767ac3400d419b7cba67147b39c, type: 3}
-  - {fileID: 8300000, guid: 5697239e6a1048b43bbbe854cc6b2f8c, type: 3}
-  - {fileID: 8300000, guid: b523392fec5333b4cb3cbee037324292, type: 3}
-  - {fileID: 8300000, guid: d70c9835e64cc664e8e22a9bed5285e6, type: 3}
+  - {fileID: 8300000, guid: 11e9f1157265d084a96252c9bbb5df1c, type: 3}
+  - {fileID: 8300000, guid: 26de028bd16fa1f429e38c4d56190bad, type: 3}
+  - {fileID: 8300000, guid: af26d35832119d146a49add68bffa1ea, type: 3}
+  - {fileID: 8300000, guid: 7ddede817b5ffb4468a0a4555f11ad7f, type: 3}
+  - {fileID: 8300000, guid: 66a7009a3a93e2547bcc5565280c86b0, type: 3}
+  - {fileID: 8300000, guid: 2d13a027292c3214682152ac619d2452, type: 3}
+  - {fileID: 8300000, guid: ef1befd31654d6145b6354f40b2dd9cf, type: 3}
+  - {fileID: 8300000, guid: cb1e6f15333b99143a9794b67346c49e, type: 3}
 --- !u!4 &1177738346
 Transform:
   m_ObjectHideFlags: 0
@@ -76288,8 +76287,8 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -77110,7 +77109,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -82929,7 +82928,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -93291,7 +93290,7 @@ Transform:
   m_GameObject: {fileID: 1673944128}
   serializedVersion: 2
   m_LocalRotation: {x: -0.6532815, y: -0.27059805, z: -0.27059805, w: 0.6532815}
-  m_LocalPosition: {x: -0.353, y: 0.112, z: -0.531}
+  m_LocalPosition: {x: -0.685, y: 0.378, z: -0.915}
   m_LocalScale: {x: 20, y: 20, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -101734,7 +101733,7 @@ MonoBehaviour:
   rouletteLidTransform: {fileID: 1602485852}
   audioSource: {fileID: 1096890279}
   sounds:
-  - {fileID: 8300000, guid: ea6ce021ba5499e4abba76a2fdd10a2b, type: 3}
+  - {fileID: 8300000, guid: 94dd8f6b2e352c24b9ece28ea51a760b, type: 3}
   - {fileID: 8300000, guid: 49abec335c57919478e7cbd20014d52f, type: 3}
   - {fileID: 8300000, guid: d796b5756a7ff18438e6057cb4ba9d78, type: 3}
   - {fileID: 8300000, guid: 974019395c148204ebd6bc451da8dfaf, type: 3}
@@ -105461,7 +105460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LZWPCore.Runtime::LZWPCore.LzwpCoreManager
   initMode: 0
-  config: {fileID: 4900000, guid: d372a201d13f4d788bccf80319215220, type: 3}
+  config: {fileID: 4900000, guid: c9d310a4f7b24e6580a3e1c8b52d70f6, type: 3}
 --- !u!4 &1888147817
 Transform:
   m_ObjectHideFlags: 0
@@ -113976,7 +113975,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -115758,7 +115757,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -118299,12 +118298,12 @@ SceneRoots:
   - {fileID: 490112318}
   - {fileID: 1814133375}
   - {fileID: 1781851285}
+  - {fileID: 2130962177}
+  - {fileID: 1450150902}
+  - {fileID: 1859555470}
+  - {fileID: 1430366311}
   - {fileID: 1937312710}
   - {fileID: 145292752}
   - {fileID: 317644467}
   - {fileID: 2052689440}
   - {fileID: 301573219}
-  - {fileID: 2130962177}
-  - {fileID: 1450150902}
-  - {fileID: 1859555470}
-  - {fileID: 1430366311}

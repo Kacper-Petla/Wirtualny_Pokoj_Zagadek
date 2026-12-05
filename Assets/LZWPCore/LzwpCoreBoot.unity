@@ -246,6 +246,64 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &349098202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 349098205}
+  - component: {fileID: 349098204}
+  - component: {fileID: 349098203}
+  m_Layer: 0
+  m_Name: '[LZWPCore Boot]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &349098203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349098202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c04e93a1d7f6b28499c1e5327b8a061d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LZWPCore.Runtime::LZWPCore.LzwpCoreBootPanel
+--- !u!114 &349098204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349098202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d61b4f27a3c05e4ab7f2c8e13d059bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LZWPCore.Runtime::LZWPCore.LzwpCoreBootTarget
+  targetScene: SampleScene
+--- !u!4 &349098205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349098202}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &472686163
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,7 +412,7 @@ MonoBehaviour:
   jumpSpeed: 5
   stickToGroundForce: 10
   gravityMultiplier: 1
-  flystickIndex: -1
+  flystickIndex: -2
   jumpButton: 99
   runButton: 4
   joystickDeadZone: 0.05
@@ -452,64 +510,6 @@ Transform:
   - {fileID: 1961527503}
   - {fileID: 968358687}
   - {fileID: 472686164}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &802248965
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 802248968}
-  - component: {fileID: 802248967}
-  - component: {fileID: 802248966}
-  m_Layer: 0
-  m_Name: '[LZWPCore Boot]'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &802248966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 802248965}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c04e93a1d7f6b28499c1e5327b8a061d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LZWPCore.Runtime::LZWPCore.LzwpCoreBootPanel
---- !u!114 &802248967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 802248965}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d61b4f27a3c05e4ab7f2c8e13d059bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LZWPCore.Runtime::LZWPCore.LzwpCoreBootTarget
-  targetScene: SampleScene
---- !u!4 &802248968
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 802248965}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &968358685
@@ -936,7 +936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LZWPCore.Runtime::LZWPCore.LzwpCoreManager
   initMode: 0
-  config: {fileID: 4900000, guid: d372a201d13f4d788bccf80319215220, type: 3}
+  config: {fileID: 4900000, guid: c9d310a4f7b24e6580a3e1c8b52d70f6, type: 3}
 --- !u!4 &1888147817
 Transform:
   m_ObjectHideFlags: 0
@@ -1064,4 +1064,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 1888147817}
   - {fileID: 490112318}
-  - {fileID: 802248968}
+  - {fileID: 349098205}
