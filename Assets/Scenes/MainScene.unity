@@ -56946,7 +56946,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LZWPCore.Runtime::LZWPCore.LzwpCoreManager
   initMode: 0
-  config: {fileID: 4900000, guid: c9d310a4f7b24e6580a3e1c8b52d70f6, type: 3}
+  config: {fileID: 4900000, guid: d372a201d13f4d788bccf80319215220, type: 3}
 --- !u!4 &1720960134
 Transform:
   m_ObjectHideFlags: 0
