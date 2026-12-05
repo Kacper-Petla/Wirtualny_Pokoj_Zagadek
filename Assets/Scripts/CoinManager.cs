@@ -173,7 +173,7 @@ public class CoinManager : NetworkBehaviour
 
 
         // Treœæ zagadki
-        riddleText = $"<mark=#FFFFFF0F><color=white>Przed Tob¹ pojemnik. W œrodku spoczywa ³¹cznie 20 ¿etonów, z których:\n" +
+        riddleText = $"<mark=#FFFFFF0F><color=white>W pojemniku spoczywa ³¹cznie 20 ¿etonów, z których:\n" +
                       $"• <color=red>{red} czerwonych</color>\n" +
                       $"• <color=lightblue>{blue} niebieskich</color>\n" +
                       $"• <color=green>{green} zielonych</color>\n\n" +
