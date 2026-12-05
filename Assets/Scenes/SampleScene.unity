@@ -755,7 +755,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4265,7 +4265,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9127,6 +9127,7 @@ Transform:
   - {fileID: 1290924291}
   - {fileID: 1583243557}
   - {fileID: 314245608}
+  - {fileID: 1781851285}
   m_Father: {fileID: 145292752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &170826983
@@ -9153,7 +9154,7 @@ MonoBehaviour:
   keyItem: {fileID: 1449997823}
   r_audioSource: {fileID: 314245610}
   sounds:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: df48b942ca2517146bdecd5d5a20c2cd, type: 3}
   audioSource: {fileID: 1571995881}
   keyClickSound: {fileID: 8300000, guid: c808a3ff55ebc6442982cd151ee1e200, type: 3}
   nextPositionSound: {fileID: 8300000, guid: 41a5ad8be9583b34f8609af3a40328e6, type: 3}
@@ -9719,7 +9720,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27072,9 +27073,9 @@ MonoBehaviour:
   keyItem: {fileID: 1276129092}
   r_audioSource: {fileID: 1845956242}
   sounds:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: c101355a06ab60d4e87f67b5e279d7c1, type: 3}
+  - {fileID: 8300000, guid: 34bc9ce40ab71144dbf6f66ccf553c6c, type: 3}
+  - {fileID: 8300000, guid: 5fa9517ed5facb94889f273082087627, type: 3}
 --- !u!114 &507126444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31073,7 +31074,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -40903,7 +40904,7 @@ MonoBehaviour:
   keyItem: {fileID: 1111763214}
   r_audioSource: {fileID: 177731159}
   sounds:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: ca2d0246bc8f67642bb84b81d51dd80c, type: 3}
   audioSource: {fileID: 1436203211}
   buttonClickSound: {fileID: 8300000, guid: c808a3ff55ebc6442982cd151ee1e200, type: 3}
   errorLockSound: {fileID: 8300000, guid: 902a93d9d795f7f45b579bca523b34b9, type: 3}
@@ -43637,7 +43638,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -46457,7 +46458,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.16299987, y: 1.342}
+  m_AnchoredPosition: {x: 0.16299987, y: 1.599}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &880568409
@@ -64065,7 +64066,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -75751,7 +75752,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b36b11cc52c29c14fa355603870d9b97, type: 2}
+  - {fileID: 2100000, guid: 5add52221090d0b4f8147a563f6abe1f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -99651,12 +99652,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1781851282}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 194.118, y: -0.475, z: 0.128}
-  m_LocalScale: {x: 0.4, y: 0.2, z: 0.4}
+  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -2.8859978, y: -0.475, z: 0.128}
+  m_LocalScale: {x: 0.2, y: 0.20000002, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 170826982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!1 &1782485201
 GameObject:
@@ -112613,7 +112614,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2042438187}
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 1.771}
+  m_LocalPosition: {x: 0, y: 0, z: 1.843}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -112621,7 +112622,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1.839, y: 0.621}
+  m_AnchoredPosition: {x: -1.839, y: 1.154}
   m_SizeDelta: {x: 10, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2042438189
@@ -113580,7 +113581,19 @@ MonoBehaviour:
   hintPages: []
   onRoomEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 768413653}
+        m_TargetAssemblyTypeName: SafeManager, Assembly-CSharp
+        m_MethodName: DisplayRiddle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2052689439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118297,7 +118310,6 @@ SceneRoots:
   - {fileID: 1888147817}
   - {fileID: 490112318}
   - {fileID: 1814133375}
-  - {fileID: 1781851285}
   - {fileID: 2130962177}
   - {fileID: 1450150902}
   - {fileID: 1859555470}

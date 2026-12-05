@@ -91,6 +91,8 @@ public class BernoulliManager : NetworkBehaviour
         string.Empty, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server
     );
 
+    bool introduced = false;
+
     public override void OnNetworkSpawn()
     {
         syncedSpeech.OnValueChanged += (o, n) => { if (ghostDialogueText != null) ghostDialogueText.text = n.ToString(); };
@@ -118,9 +120,9 @@ public class BernoulliManager : NetworkBehaviour
 
         var d = datasets[chosen];
         syncedSpeech.Value = d.ghostSpeech;
-        syncedFeedback.Value = "Wstaw karty do wzoru i kliknij Ducha, aby sprawdziæ.";
+        syncedFeedback.Value = "";
 
-        PlaySound(0);
+        //PlaySound(0);
 
         Debug.Log($"[Bernoulli] N: {d.valN}, K: {d.valK}, P: {d.valP}, Q: {d.valQ},");
 
@@ -151,6 +153,17 @@ public class BernoulliManager : NetworkBehaviour
     {
         if (IsPuzzleCompleted.Value) return;
 
+        if (!introduced)
+        {
+            syncedFeedback.Value = "Podstaw zmienne do wzoru i daj mi znaæ bym móg³ go sprawdziæ.";
+            PlaySound(0);
+
+            introduced = true;
+
+            return;
+        }
+
+
         var d = datasets[selectedIndex.Value];
 
         bool nOk = formulaSockets[0] != null && formulaSockets[0].CurrentValue == d.valN;
@@ -161,7 +174,7 @@ public class BernoulliManager : NetworkBehaviour
         if (nOk && kOk && pOk && qOk)
         {
             IsPuzzleCompleted.Value = true;
-            syncedFeedback.Value = "<color=green>WZÓR POPRAWNY! DUCH JEST WOLNY. KLUCZ WYDANY.</color>";
+            syncedFeedback.Value = "<color=green>Wzór poprawny! Oto twoja nagroda.</color>";
             PlaySound(1);
         }
         else
@@ -172,7 +185,7 @@ public class BernoulliManager : NetworkBehaviour
             }
 
             ResetAllCards();
-            syncedFeedback.Value = "<color=red>B£ÊDNY WZÓR! KARTY WRACAJ¥ NA STÓ£.</color>";
+            syncedFeedback.Value = "<color=red>B³êdny wzór, karty wracaj¹ na stó³.</color>";
             PlaySound(2);
         }
     }
