@@ -48,10 +48,25 @@ public class GameManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
+    public readonly NetworkVariable<float> FinalGameTime = new(
+        0f,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    private float elapsedGameTime = 0f;
+    private bool isTimerRunning = false;
 
 
     private bool isNotebookAtDefault = true;
     private bool isCalculatorAtDefault = true;
+
+    private void Update()
+    {
+        if (!IsServer || !isTimerRunning) return;
+
+        elapsedGameTime += Time.deltaTime;
+    }
 
     private void Awake()
     {
@@ -108,6 +123,9 @@ public class GameManager : NetworkBehaviour
         if (CurrentRoomIndex.Value != 0) return;
 
         WrongAnswersCount.Value = 0;
+        elapsedGameTime = 0f;
+        isTimerRunning = false;
+        FinalGameTime.Value = 0f;
 
         int targetRoom = SkipTutorial.Value ? 2 : 1;
 
@@ -145,6 +163,12 @@ public class GameManager : NetworkBehaviour
 
         if (IsServer)
         {
+            if (newIndex == 2 && !isTimerRunning && FinalGameTime.Value <= 0f)
+            {
+                elapsedGameTime = 0f;
+                isTimerRunning = true;
+            }
+
             InitRoomTools(newIndex);
         }
     }
@@ -314,5 +338,20 @@ public class GameManager : NetworkBehaviour
         if (!IsServer) return;
 
         WrongAnswersCount.Value++;
+    }
+
+    public float StopAndGetGameTime()
+    {
+        if (IsServer)
+        {
+            if (isTimerRunning)
+            {
+                isTimerRunning = false;
+                FinalGameTime.Value = elapsedGameTime;
+            }
+            return FinalGameTime.Value;
+        }
+
+        return FinalGameTime.Value > 0f ? FinalGameTime.Value : elapsedGameTime;
     }
 }

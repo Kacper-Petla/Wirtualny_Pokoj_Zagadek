@@ -7,48 +7,54 @@ public class StatsDisplay : NetworkBehaviour
     [Header("UI")]
     [SerializeField] private TMP_Text statsText;
 
-    [SerializeField] private string textFormat = "Liczba b³êdnych odpowiedzi: <b>{0}</b>";
+    private string textFormat = "Czas gry: <b>{0}</b>\n<color=red>B³êdne odpowiedzi: <b>{1}</b></color>";
 
-    private void Awake()
-    {
-        if (statsText == null)
-        {
-            statsText = GetComponent<TMP_Text>();
-        }
-    }
-
-    public override void OnNetworkSpawn()
+    private void OnEnable()
     {
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.WrongAnswersCount.OnValueChanged += HandleWrongAnswersChanged;
+            GameManager.Instance.FinalGameTime.OnValueChanged += OnFinalTimeChanged;
+            GameManager.Instance.WrongAnswersCount.OnValueChanged += OnWrongAnswersChanged;
         }
-
-        RefreshStats();
     }
 
-    public override void OnNetworkDespawn()
+    private void OnDisable()
     {
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.WrongAnswersCount.OnValueChanged -= HandleWrongAnswersChanged;
+            GameManager.Instance.FinalGameTime.OnValueChanged -= OnFinalTimeChanged;
+            GameManager.Instance.WrongAnswersCount.OnValueChanged -= OnWrongAnswersChanged;
         }
     }
 
-    private void HandleWrongAnswersChanged(int oldVal, int newVal)
+    public void FinishAndDisplayStats()
     {
-        UpdateDisplay(newVal);
+        if (GameManager.Instance == null) return;
+
+        float totalSeconds = GameManager.Instance.StopAndGetGameTime();
+        UpdateDisplay(totalSeconds, GameManager.Instance.WrongAnswersCount.Value);
     }
 
-    public void RefreshStats()
+    private void OnFinalTimeChanged(float oldTime, float newTime)
     {
-        int count = GameManager.Instance != null ? GameManager.Instance.WrongAnswersCount.Value : 0;
-        UpdateDisplay(count);
+        int errors = GameManager.Instance != null ? GameManager.Instance.WrongAnswersCount.Value : 0;
+        UpdateDisplay(newTime, errors);
     }
 
-    private void UpdateDisplay(int count)
+    private void OnWrongAnswersChanged(int oldErrors, int newErrors)
+    {
+        float time = GameManager.Instance != null ? GameManager.Instance.FinalGameTime.Value : 0f;
+        UpdateDisplay(time, newErrors);
+    }
+
+    private void UpdateDisplay(float totalSeconds, int wrongAnswers)
     {
         if (statsText == null) return;
-        statsText.text = string.Format(textFormat, count);
+
+        int minutes = Mathf.FloorToInt(totalSeconds / 60f);
+        int seconds = Mathf.FloorToInt(totalSeconds % 60f);
+        string formattedTime = $"{minutes:00}:{seconds:00}";
+
+        statsText.text = string.Format(textFormat, formattedTime, wrongAnswers);
     }
 }

@@ -25,6 +25,8 @@ public class LiquidCylinderManager : NetworkBehaviour
 
     [SerializeField] private DoorLocked exitDoor;
 
+    [SerializeField] private ParticleSystem steamParticleSystem;
+
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip successSound;
@@ -58,11 +60,21 @@ public class LiquidCylinderManager : NetworkBehaviour
         string.Empty, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server
     );
 
+    private void Awake()
+    {
+        if (steamParticleSystem != null)
+        {
+            steamParticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            steamParticleSystem.gameObject.SetActive(false);
+        }
+    }
+
     public override void OnNetworkSpawn()
     {
         syncedNote.OnValueChanged += (o, n) => { if (noteContentText != null) noteContentText.text = n.ToString(); };
         syncedFeedback.OnValueChanged += (o, n) => { if (feedbackText != null) feedbackText.text = n.ToString(); };
         IsValveInstalled.OnValueChanged += HandleValveInstalledChanged;
+        IsSteamCutOff.OnValueChanged += HandleSteamCutOffChanged;
 
         if (noteContentText != null && !syncedNote.Value.IsEmpty)
             noteContentText.text = syncedNote.Value.ToString();
@@ -70,12 +82,47 @@ public class LiquidCylinderManager : NetworkBehaviour
         if (feedbackText != null && !syncedFeedback.Value.IsEmpty)
             feedbackText.text = syncedFeedback.Value.ToString();
 
+        if (IsSteamCutOff.Value)
+        {
+            StopAndHideSteamParticles();
+        }
+
         if (IsServer)
         {
             InitDataset();
         }
 
         UpdateValveInteractableState(IsValveInstalled.Value);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        IsValveInstalled.OnValueChanged -= HandleValveInstalledChanged;
+        IsSteamCutOff.OnValueChanged -= HandleSteamCutOffChanged;
+    }
+
+    public void StartSteamParticles()
+    {
+        if (IsSteamCutOff.Value || steamParticleSystem == null) return;
+
+        steamParticleSystem.gameObject.SetActive(true);
+        steamParticleSystem.Play(true);
+    }
+
+    public void StopAndHideSteamParticles()
+    {
+        if (steamParticleSystem == null) return;
+
+        steamParticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        steamParticleSystem.gameObject.SetActive(false);
+    }
+
+    private void HandleSteamCutOffChanged(bool oldVal, bool newVal)
+    {
+        if (newVal)
+        {
+            StopAndHideSteamParticles();
+        }
     }
 
     private void InitDataset()
@@ -119,6 +166,7 @@ public class LiquidCylinderManager : NetworkBehaviour
         if (totalEntered == target)
         {
             IsSteamCutOff.Value = true;
+            StopAndHideSteamParticles();
             syncedFeedback.Value = "<color=green>ZAWÓR ODCINAJ¥CY ZAMKNIÊTY. PARA USUNIÊTA.</color>";
             PlayAudio(0);
 

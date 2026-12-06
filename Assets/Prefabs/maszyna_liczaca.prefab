@@ -54,14 +54,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3424663455
+  GlobalObjectIdHash: 932321747
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -82,11 +82,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinMachine
   ShowTopMostFoldoutHeaderGroup: 1
+  coinManager: {fileID: 0}
   scoreDisplay: {fileID: 3056577279224415844}
   statusLightRenderer: {fileID: 7458648751348404498}
   lightOffMat: {fileID: -1874993395030144290, guid: c8d4dd8d8d42c974aac2e745f7fca62e, type: 3}
   lightSuccessMat: {fileID: 2100000, guid: 8fe3fded5b58b96429ef3131fef1a7ee, type: 2}
   lightErrorMat: {fileID: 2100000, guid: 8f9e31f91debe2348b12c5e6b2509acd, type: 2}
+  audioSource: {fileID: 0}
+  coinsound: {fileID: 0}
+  buttonsound: {fileID: 0}
 --- !u!65 &3469006968382538903
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -590,6 +594,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  clickSound: {fileID: 0}
 --- !u!65 &9023441346321478612
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -763,6 +768,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  clickSound: {fileID: 0}
 --- !u!65 &5873395607081721573
 BoxCollider:
   m_ObjectHideFlags: 0
