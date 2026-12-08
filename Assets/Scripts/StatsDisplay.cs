@@ -7,7 +7,28 @@ public class StatsDisplay : NetworkBehaviour
     [Header("UI")]
     [SerializeField] private TMP_Text statsText;
 
-    private string textFormat = "Czas gry: <b>{0}</b>\n<color=red>B³êdne odpowiedzi: <b>{1}</b></color>";
+    [SerializeField] private ParticleSystem[] celebrationParticles = new ParticleSystem[3];
+    [SerializeField] private AudioSource celebrationAudioSource;
+    [SerializeField] private AudioClip celebrationClip;
+
+    private string textFormat = "Uciek³eœ/aœ z kasyna \nw czasie:\n<b>{0}</b>\n\nUdzielaj¹c tylko:\n<color=red>{1} odpowiedzi.</color>";
+
+    private bool hasTriggeredEffects = false;
+
+    private void Awake()
+    {
+        if (celebrationParticles != null)
+        {
+            foreach (var ps in celebrationParticles)
+            {
+                if (ps != null)
+                {
+                    ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    ps.gameObject.SetActive(false);
+                }
+            }
+        }
+    }
 
     private void OnEnable()
     {
@@ -29,10 +50,43 @@ public class StatsDisplay : NetworkBehaviour
 
     public void FinishAndDisplayStats()
     {
-        if (GameManager.Instance == null) return;
+        if (GameManager.Instance != null)
+        {
+            float totalSeconds = GameManager.Instance.StopAndGetGameTime();
+            UpdateDisplay(totalSeconds, GameManager.Instance.WrongAnswersCount.Value);
+        }
 
-        float totalSeconds = GameManager.Instance.StopAndGetGameTime();
-        UpdateDisplay(totalSeconds, GameManager.Instance.WrongAnswersCount.Value);
+        PlayCelebrationEffects();
+    }
+
+    private void PlayCelebrationEffects()
+    {
+        if (hasTriggeredEffects) return;
+        hasTriggeredEffects = true;
+
+        if (celebrationParticles != null)
+        {
+            foreach (var ps in celebrationParticles)
+            {
+                if (ps != null)
+                {
+                    ps.gameObject.SetActive(true);
+                    ps.Play(true);
+                }
+            }
+        }
+
+        if (celebrationAudioSource != null)
+        {
+            if (celebrationClip != null)
+            {
+                celebrationAudioSource.PlayOneShot(celebrationClip);
+            }
+            else
+            {
+                celebrationAudioSource.Play();
+            }
+        }
     }
 
     private void OnFinalTimeChanged(float oldTime, float newTime)
@@ -51,10 +105,20 @@ public class StatsDisplay : NetworkBehaviour
     {
         if (statsText == null) return;
 
-        int minutes = Mathf.FloorToInt(totalSeconds / 60f);
-        int seconds = Mathf.FloorToInt(totalSeconds % 60f);
-        string formattedTime = $"{minutes:00}:{seconds:00}";
+        int totalSecs = Mathf.FloorToInt(Mathf.Max(0f, totalSeconds));
+        int hours = totalSecs / 3600;
+        int minutes = (totalSecs % 3600) / 60;
+        int seconds = totalSecs % 60;
 
-        statsText.text = string.Format(textFormat, formattedTime, wrongAnswers);
+        string formattedTime = $"{hours:00}:{minutes:00}:{seconds:00}";
+        string formattedErrors = FormatWrongAnswersGenitive(wrongAnswers);
+
+        statsText.text = string.Format(textFormat, formattedTime, formattedErrors);
+    }
+
+    private string FormatWrongAnswersGenitive(int count)
+    {
+        string label = count == 1 ? "b³êdnej" : "b³êdnych";
+        return $"<b>{count}</b> {label}";
     }
 }
