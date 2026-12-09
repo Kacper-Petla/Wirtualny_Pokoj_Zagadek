@@ -17,6 +17,7 @@ public class RaycastPointer : NetworkBehaviour
 
     [Header("LZWPCore Flystick")]
     [SerializeField] private int flystickIndex = 0;
+    [SerializeField] private int secondaryFlystickIndex = 1;
     [SerializeField] private float snapTurnAngle = 90.0f;
 
     private LineRenderer lineRenderer;
@@ -76,19 +77,19 @@ public class RaycastPointer : NetworkBehaviour
         UpdateVisualLine();
     }
 
-    
-    private FlystickData GetFlystick()
+
+    private FlystickData GetFlystick(int index)
     {
         var input = LzwpCoreManager.Input;
-        if (input == null || input.flystickData == null || flystickIndex < 0 || flystickIndex >= input.flystickData.Count)
+        if (input == null || input.flystickData == null || index < 0 || index >= input.flystickData.Count)
             return null;
 
-        return input.flystickData[flystickIndex];
+        return input.flystickData[index];
     }
 
     private void HandleSnapTurnInput()
     {
-        FlystickData flystick = GetFlystick();
+        FlystickData flystick = GetFlystick(flystickIndex);
         if (flystick == null) return;
 
         // Przycisk 1 (lewy) - obrót kamery / uk³adu odniesienia o -90 stopni
@@ -131,7 +132,9 @@ public class RaycastPointer : NetworkBehaviour
         if (GameManager.Instance == null) return;
 
         Keyboard keyboard = Keyboard.current;
-        FlystickData flystick = GetFlystick();
+        FlystickData flystick = GetFlystick(flystickIndex);
+        FlystickData secondaryFlystick = GetFlystick(secondaryFlystickIndex);
+
 
         // Klawisz N lub Przycisk 2 na kontrolerze - prze³¹czenie notatnika
         bool toggleNotebook = (keyboard != null && keyboard.nKey.wasPressedThisFrame) ||
@@ -162,7 +165,7 @@ public class RaycastPointer : NetworkBehaviour
 
         // Klawisz P lub Przycisk 3 na kontrolerze - przejœcie do nastêpnego pokoju (debug / test)
         bool nextRoom = (keyboard != null && keyboard.pKey.wasPressedThisFrame) ||
-                        (flystick != null && flystick.GetButton(FlystickButtonID.Button3).wasPressed);
+                        (secondaryFlystick != null && secondaryFlystick.GetButton(FlystickButtonID.Button3).wasPressed);
         if (nextRoom)
         {
             GameManager.Instance.GoToNextRoom();
@@ -172,7 +175,7 @@ public class RaycastPointer : NetworkBehaviour
     private void HandleGrabInput()
     {
         Mouse mouse = Mouse.current;
-        FlystickData flystick = GetFlystick();
+        FlystickData flystick = GetFlystick(flystickIndex);
 
         // Lewy przycisk myszy lub Spust (Fire) na kontrolerze
         bool grabPressed = (mouse != null && mouse.leftButton.wasPressedThisFrame) ||
@@ -228,7 +231,7 @@ public class RaycastPointer : NetworkBehaviour
         }
 
         // Oœ pionowa (indeks 1) ga³ki analogowej kontrolera Flystick
-        FlystickData flystick = GetFlystick();
+        FlystickData flystick = GetFlystick(flystickIndex);
         if (flystick != null && flystick.joysticks != null && flystick.joysticks.Length > 1)
         {
             verticalInput += flystick.joysticks[1];

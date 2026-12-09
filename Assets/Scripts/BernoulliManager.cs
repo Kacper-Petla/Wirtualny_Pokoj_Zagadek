@@ -155,7 +155,7 @@ public class BernoulliManager : NetworkBehaviour
 
         if (!introduced)
         {
-            syncedFeedback.Value = "Podstaw zmienne do wzoru i daj mi znaæ bym móg³ go sprawdziæ.";
+            syncedFeedback.Value = "<mark=#FFFFFF0F>Podstaw zmienne do wzoru i daj mi znaæ bym móg³ go sprawdziæ.</mark>";
             PlaySound(0);
 
             introduced = true;
@@ -174,7 +174,7 @@ public class BernoulliManager : NetworkBehaviour
         if (nOk && kOk && pOk && qOk)
         {
             IsPuzzleCompleted.Value = true;
-            syncedFeedback.Value = "<color=green>Wzór poprawny! Oto twoja nagroda.</color>";
+            syncedFeedback.Value = "<mark=#FFFFFF0F><color=green>Wzór poprawny! Oto twoja nagroda.</color></mark>";
             PlaySound(1);
         }
         else
@@ -185,7 +185,7 @@ public class BernoulliManager : NetworkBehaviour
             }
 
             ResetAllCards();
-            syncedFeedback.Value = "<color=red>B³êdny wzór, karty wracaj¹ na stó³.</color>";
+            syncedFeedback.Value = "<mark=#FFFFFF0F><color=red>B³êdny wzór, karty wracaj¹ na stó³.</color></mark>";
             PlaySound(2);
         }
     }

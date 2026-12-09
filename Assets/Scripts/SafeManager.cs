@@ -114,10 +114,10 @@ public class SafeManager : NetworkBehaviour
         BayesDataSet data = datasets[chosenIndex];
         int riggedPercent = 100 - data.regularPercent;
 
-        riddle = $"W³aœciciel zdradzi³ mi, ¿e s¹ tu dwa typy automatów:\n\n" +
+        riddle = $"<mark=#FFFFFF0F>W³aœciciel zdradzi³ mi, ¿e s¹ tu dwa typy automatów:\n\n" +
                                $"• <b>„Zwyk³e”</b>: stanowi¹ <b>{data.regularPercent}%</b> wszystkich i daj¹ <b>{data.regularWinChance}%</b> szansy na wygran¹.\n" +
                                $"• <b>„Podkrêcone”</b>: stanowi¹ pozosta³e <b>{riggedPercent}%</b> i maj¹ a¿ <b>{data.riggedWinChance}%</b> szansy na wygran¹.\n\n" +
-                               $"Kod do sejfu to wyra¿one w procentach prawdopodobieñstwo, ¿e automat jest <b>podkrêcony</b> jeœli pad³a na nim wygrana?\n";
+                               $"Kod do sejfu to wyra¿one w procentach prawdopodobieñstwo, ¿e automat jest <b>podkrêcony</b> jeœli pad³a na nim wygrana?</mark>";
 
         syncedGhostText.Value = riddle;
 

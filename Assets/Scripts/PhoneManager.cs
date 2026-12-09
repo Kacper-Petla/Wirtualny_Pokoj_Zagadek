@@ -105,11 +105,11 @@ public class PhoneManager : NetworkBehaviour
         selectedIndex.Value = chosen;
 
         var d = datasets[chosen];
-        riddle = $"<b>REGU£Y GRY:</b>\n\n" +
+        riddle = $"<mark=#FFFFFF0F><b>REGU£Y GRY:</b>\n\n" +
                                $"• Szansa <b>{d.win1Fraction}</b> na wygran¹ <b>{d.win1Amount} ¿etonów</b>\n" +
                                $"• Szansa <b>{d.win2Fraction}</b> na wygran¹ <b>{d.win2Amount} ¿etonów</b>\n" +
-                               $"• Szansa <b>{d.win3Fraction}</b>, ¿e nie wygrasz nic (0 ¿etonów)\n\n" +
-                               $"Wartoœæ oczekiwana pojedynczej gry to numer wewnêtrzny, zadzwoñ pod niego by otrzymaæ nagrodê.";
+                               $"• Szansa <b>{d.win3Fraction}</b>, ¿e nie wygrasz nic\n\n" +
+                               $"Wartoœæ oczekiwana pojedynczej gry to numer wewnêtrzny, zadzwoñ pod niego by otrzymaæ nagrodê.</mark>";
 
         syncedRulesText.Value = riddle;
 

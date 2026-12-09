@@ -26710,8 +26710,8 @@ MonoBehaviour:
   rewardKey: {fileID: 123396518}
   audioSource: {fileID: 1347588616}
   sounds:
-  - {fileID: 8300000, guid: b89a0bc66fca318479373ae9832e0be3, type: 3}
-  - {fileID: 8300000, guid: b89a0bc66fca318479373ae9832e0be3, type: 3}
+  - {fileID: 8300000, guid: df42798ffd530c34cab6fcd748cb0639, type: 3}
+  - {fileID: 8300000, guid: df42798ffd530c34cab6fcd748cb0639, type: 3}
   - {fileID: 8300000, guid: a57eb195fd4227044a6d4765ea786c5a, type: 3}
   - {fileID: 8300000, guid: cca0f58a0ef4a124b826c76705d0b2bd, type: 3}
   - {fileID: 8300000, guid: 8e7ec90872230f34286477d8cfae6251, type: 3}
@@ -31391,7 +31391,7 @@ MonoBehaviour:
   keyItem: {fileID: 1673944130}
   audioSource: {fileID: 1552071164}
   sounds:
-  - {fileID: 8300000, guid: 2de64101836b845448aa6ba8ee452a2c, type: 3}
+  - {fileID: 8300000, guid: 89ec4172ed31b734da25599c9b4d12e3, type: 3}
   - {fileID: 8300000, guid: a58f586477828d341857522609bf9c8e, type: 3}
   - {fileID: 8300000, guid: 0af1c98d890a8b64194a5528be1b9f34, type: 3}
   - {fileID: 8300000, guid: 534854616bad1904ea507d21b05cbd34, type: 3}
@@ -57563,6 +57563,7 @@ MonoBehaviour:
   minGrabDistance: 0.5
   maxGrabDistance: 15
   flystickIndex: 0
+  secondaryFlystickIndex: 1
   snapTurnAngle: 90
 --- !u!114 &1008780797
 MonoBehaviour:
@@ -72019,13 +72020,13 @@ MonoBehaviour:
   - {fileID: 0}
   audioSource: {fileID: 370736361}
   sounds:
-  - {fileID: 8300000, guid: 11e9f1157265d084a96252c9bbb5df1c, type: 3}
+  - {fileID: 8300000, guid: 6b08e261318c12b4db3a85bc3bf1bdf3, type: 3}
   - {fileID: 8300000, guid: 26de028bd16fa1f429e38c4d56190bad, type: 3}
   - {fileID: 8300000, guid: af26d35832119d146a49add68bffa1ea, type: 3}
   - {fileID: 8300000, guid: 7ddede817b5ffb4468a0a4555f11ad7f, type: 3}
   - {fileID: 8300000, guid: 66a7009a3a93e2547bcc5565280c86b0, type: 3}
   - {fileID: 8300000, guid: 2d13a027292c3214682152ac619d2452, type: 3}
-  - {fileID: 8300000, guid: ef1befd31654d6145b6354f40b2dd9cf, type: 3}
+  - {fileID: 8300000, guid: 937f51c85bbe15b42ae5a00cd76d1866, type: 3}
   - {fileID: 8300000, guid: cb1e6f15333b99143a9794b67346c49e, type: 3}
 --- !u!4 &1177738346
 Transform:
@@ -89182,7 +89183,7 @@ Transform:
   m_GameObject: {fileID: 1449997823}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.351, y: 1.57, z: -0.328}
+  m_LocalPosition: {x: 2.351, y: 1.758, z: -0.328}
   m_LocalScale: {x: 0.19999991, y: 0.19999996, z: 0.19999996}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -110502,7 +110503,7 @@ Transform:
   m_GameObject: {fileID: 1781851282}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -2.8859978, y: -0.475, z: 0.128}
+  m_LocalPosition: {x: -2.8859978, y: -0.475, z: -0.049}
   m_LocalScale: {x: 0.2, y: 0.20000002, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []

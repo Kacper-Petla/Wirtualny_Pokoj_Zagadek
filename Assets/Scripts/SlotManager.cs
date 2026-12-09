@@ -65,8 +65,8 @@ public class SlotManager : NetworkBehaviour
     private int[] targetCode1 = new int[3];
     private int[] targetCode2 = new int[3];
 
-    private string introDialogue1 = "<mark=#FFFFFF0F><color=white>Zauważyłem, że ten automat jest tak ustawiony, że jackpot to średnia z ostatnich 5 wygranych.</color></mark>";
-    private string riddleDialogue1 = "<mark=#FFFFFF0F><color=white>Zauważyłem, że ten automat jest tak ustawiony, że jackpot to średnia z ostatnich 5 wygranych.</color></mark>";
+    private string introDialogue1 = "<mark=#FFFFFF0F><color=white>Odkryłem, że ten automat ma ciekawą zasadę - jackpot można zdobyć, trafiając średnią arytmetyczną z 5 ostatnich wygranych!</color></mark>";
+    private string riddleDialogue1 = "<mark=#FFFFFF0F><color=white>Odkryłem, że ten automat ma ciekawą zasadę - jackpot można zdobyć, trafiając średnią arytmetyczną z 5 ostatnich wygranych!</color></mark>";
     private string introDialogue2 = "<mark=#FFFFFF0F><color=green>Wszędzie szukałem tej kartki, spisałem na niej, ile razy wypadła dana kombinacja na automacie po drugiej stronie, gdyż posiada podobną wadę, że jackpot to średnia wygranych, ale z całego dnia.</color></mark>";
     private string riddleDialogue2 = "<mark=#FFFFFF0F><color=white>Użyj mnożników z kartki i wygranych z tabliczki, by obliczyć średnią ważoną na drugim automacie.</color></mark>";
     private string successDialogue = "<mark=#FFFFFF0F><color=green>Niewiarygodne! To klucz do drzwi wyjściowych.</color></mark>";
@@ -286,20 +286,56 @@ public class SlotManager : NetworkBehaviour
 
     private void GeneratePuzzlesData()
     {
-        // 1. ZAGADKA 1: Średnia arytmetyczna 5 liczb całkowitych
-        // Losujemy docelową średnią od 120 do 458 (liczba 3-cyfrowa bez przecinka)
-        int mean1 = UnityEngine.Random.Range(120, 459);
-        int sum = mean1 * 5; // Suma 5 liczb całkowitych
+        // 1. ZAGADKA 1: Średnia arytmetyczna 5 losowych okrągłych liczb 3-cyfrowych
+        // Losujemy docelową średnią od 180 do 420 (zawsze kończy się na 0)
+        int mean1 = UnityEngine.Random.Range(18, 43) * 10;
+        int targetSum = mean1 * 5;
 
-        // Rozbijamy sumę na 5 identycznych bazowych wartości
         int[] vals = new int[5];
-        for (int i = 0; i < 5; i++) vals[i] = mean1;
+        int safetyCounter = 0;
 
-        // Rozproszenie liczb wokół średniej (zachowuje stałą sumę, wszystkie wartości > 0)
-        vals[0] -= 40; vals[1] += 40;
-        vals[2] -= 20; vals[3] += 20;
+        while (safetyCounter < 100)
+        {
+            safetyCounter++;
+            int currentSum = 0;
+
+            // Losujemy 4 pierwsze liczby (wielokrotności 10) w zakresie [mean1 - 80, mean1 + 80]
+            int minVal = Mathf.Max(100, mean1 - 80);
+            int maxVal = Mathf.Min(650, mean1 + 80);
+
+            for (int i = 0; i < 4; i++)
+            {
+                vals[i] = UnityEngine.Random.Range(minVal / 10, (maxVal / 10) + 1) * 10;
+                currentSum += vals[i];
+            }
+
+            // Wyliczamy 5. liczbę tak, aby suma zgadzała się co do dziesiątki
+            int fifthVal = targetSum - currentSum;
+
+            // Sprawdzamy, czy 5. liczba jest 3-cyfrowa (100 - 700) i nie jest równa samej średniej
+            if (fifthVal >= 100 && fifthVal <= 700 && fifthVal != mean1)
+            {
+                vals[4] = fifthVal;
+
+                // Sprawdzamy, czy mediana nie jest przypadkiem równa średniej
+                int[] sorted = (int[])vals.Clone();
+                System.Array.Sort(sorted);
+                if (sorted[2] != mean1)
+                {
+                    break; // Mamy idealny, w pełni losowy zestaw!
+                }
+            }
+        }
+
+        // Przetasowanie (Fisher-Yates), aby wyliczona 5. liczba nie była zawsze na końcu
+        for (int i = vals.Length - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (vals[i], vals[j]) = (vals[j], vals[i]);
+        }
 
         syncedBoard1Text.Value = $"Ostatnie wygrane:\n {vals[0]}\n {vals[1]}\n {vals[2]}\n {vals[3]}\n {vals[4]}";
+
         targetCode1 = ExtractDigits(mean1);
         machine1.SetupReelOptions(targetCode1);
 

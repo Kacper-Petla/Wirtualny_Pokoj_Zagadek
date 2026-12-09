@@ -68,7 +68,7 @@ public class TutorialManager : NetworkBehaviour
     private readonly string msgGreenCube = "<mark=#FFFFFF0F><color=white>Świetnie! Skoro znasz już podstawy, przenieś ten <color=green>zielony sześcian</color> na <color=green>zieloną podkładkę</color>. Wyceluj latarką i naciśnij <color=yellow><i>spust</i></color>, by go podnieść i upuścić.</color></mark>";
     private readonly string msgRedCube = "<mark=#FFFFFF0F><color=white>Cudownie! Teraz przenieś <color=red>czerwony sześcian</color> na <color=red>czerwoną podkładkę</color>. Użyj <color=yellow><i>joysticka</i></color> na kontrolerze, aby oddalać i przybliżać trzymany obiekt!</color></mark>";
     private readonly string msgFakeKey = "<mark=#FFFFFF0F><color=white>Niesamowite! Z komody przy drzwiach wyłonił się klucz. Podnieś go, aby wydostać się z tego pokoju!</color></mark>";
-    private readonly string msgDoorReset = "<mark=#FFFFFF0F><color=white>Cholibka, obiekty w tym miejscu potrafią znikać! Na szczęście często są powiązane z innymi obiektami i wystarczy go kliknąć, by zresetować ich stan. Spróbuj drzwi wyjściowe.</color></mark>";
+    private readonly string msgDoorReset = "<mark=#FFFFFF0F><color=white>Cholibka, obiekty w tym miejscu potrafią znikać! Na szczęście często są powiązane z <b>drzwiami</b> lub <b>dzwonkami</b> i wystarczy taki obiekt kliknąć, by przywrócić ich pozycję. Spróbuj kliknąć <b>drzwi wyjściowe</b>.</color></mark>";
     private readonly string msgTakeRealKey = "<mark=#FFFFFF0F><color=green>Rewelacyjnie! Więcej cię już nie nauczę. Bierz klucz i powodzenia!</color></mark>";
 
     private Vector3 openLocalOffset = new Vector3(0f, 0f, 0.2f);
