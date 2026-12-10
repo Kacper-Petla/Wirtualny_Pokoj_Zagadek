@@ -8034,15 +8034,15 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: 'Skala centylowa: Co to jest?'
     hintImage: {fileID: 0}
-    content: "<b>Centyl (percentyl)</b> informuje, jaki procent wszystkich wynik\xF3w w grupie jest <b>mniejszy lub r\xF3wny</b> danej warto\u015Bci.\r\n\r\nNa przyk\u0142ad <b>80. centyl</b> oznacza wynik lepszy lub r\xF3wny od <b>80%</b> wszystkich pozosta\u0142ych pr\xF3b."
+    content: "<b>Centyl (percentyl)</b> informuje, jaki procent wszystkich wynik\xF3w w grupie jest <b>mniejszy lub r\xF3wny</b> danej warto\u015Bci.\r\n\r\nNa przyk\u0142ad <b>80. centyl</b> oznacza wynik, od kt\xF3rego <b>80%</b> wszystkich wynik\xF3w w grupie jest gorszych lub takich samych."
     unlockDelaySeconds: 0
   - hintTitle: "Skala centylowa: Jak obliczy\u0107?"
     hintImage: {fileID: 0}
-    content: "1. Uporz\u0105dkuj wszystkie wyniki <b>od najmniejszego do najwi\u0119kszego</b>.\r\n2. Oblicz pozycj\u0119 dla <b>k-tego centyla</b> ze zbioru <b>n</b> element\xF3w:\r\n\r\n<color=#00E5FF><b>Pozycja = (k / 100) \xB7 (n + 1)</b></color>\r\n*(lub w przybli\u017Ceniu: odcinasz dolne <b>k%</b> uporz\u0105dkowanego zbioru)*\r\n\r\n<color=#FFD700>Warto pami\u0119ta\u0107:</color>\r\n\u2022 <b>25. centyl</b> = pierwszy kwartyl (Q1)\r\n\u2022 <b>50. centyl</b> = <b>mediana</b> (po\u0142owa wynik\xF3w)\r\n\u2022 <b>75. centyl</b> = trzeci kwartyl (Q3)"
+    content: "1. Uporz\u0105dkuj wszystkie wyniki <b>od najmniejszego do najwi\u0119kszego</b>.\r\n2. Oblicz, ile wynik\xF3w stanowi <b>k%</b> z ca\u0142ego zbioru (<b>n</b>):\r\n\r\n<color=#00E5FF><b>Pozycja = (k / 100) \xB7 n</b></color>\r\n*(je\u015Bli wyjdzie u\u0142amek, zaokr\u0105glij w g\xF3r\u0119 do pe\u0142nej pozycji)*\r\n\r\n<color=#FFD700>Warto pami\u0119ta\u0107:</color>\r\n\u2022  <b>25. centyl</b> = pierwszy kwartyl (Q1)\r\n\u2022  <b>50. centyl</b> = <b>mediana</b> (po\u0142owa wynik\xF3w)\r\n\u2022  <b>75. centyl</b> = trzeci kwartyl (Q3)"
     unlockDelaySeconds: 0
   - hintTitle: "Skala centylowa: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Uporz\u0105dkowane wyniki 10 graczy:\r\n<b>10, 15, 20, 25, 30, 35, 40, 45, 50, 60</b>\r\n\r\nSzukamy wyniku na poziomie <b>80. centyla</b> (lepszego ni\u017C 80% graczy):\r\n\u2022 80% z 10 wynik\xF3w to <b>8 najmniejszych liczb</b> (od 10 do 45).\r\n\u2022 Pierwszy wynik powy\u017Cej nich (na 9. miejscu) to <color=#00FF00><b>50</b></color>.\r\n\r\n<b>Wynik:</b> 80. centyl odpowiada warto\u015Bci <color=#00FF00><b>50</b></color>"
+    content: "Uporz\u0105dkowane wyniki 10 graczy:\r\n<b>10, 15, 20, 25, 30, 35, 40, <color=#00FF00>45</color>, 50, 60</b>\r\n\r\nSzukamy <b>80. centyla</b> (wyniku, od kt\xF3rego 80% graczy ma wynik mniejszy lub r\xF3wny):\r\n\u2022  Obliczamy pozycj\u0119: <b>80% z 10 = 8</b>.\r\n\u2022  Patrzymy na <b>8. wynik z kolei</b> - jest nim <color=#00FF00><b>45</b></color> (8 z 10 wynik\xF3w jest od niego mniejszych lub r\xF3wnych).\r\n\r\n<b>Wynik:</b> 80. centyl to <color=#00FF00><b>45</b></color>"
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
@@ -17057,11 +17057,11 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Prawdopodobie\u0144stwo warunkowe: Wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Prawdopodobie\u0144stwo zaj\u015Bcia <b>A</b> przy warunku <b>B</b> (gdy P(B) > 0) obliczamy ze wzoru:\r\n\r\n<color=#00E5FF><b>P(A|B) = P(A \u2229 B) / P(B)</b></color>\r\n\r\n\u2022 <b>P(A \u2229 B)</b> - prawdopodobie\u0144stwo jednoczesnego zaj\u015Bcia A i B\r\n\u2022 <b>P(B)</b> - prawdopodobie\u0144stwo samego warunku B"
+    content: "Prawdopodobie\u0144stwo zaj\u015Bcia <b>A</b> przy warunku <b>B</b> (gdy P(B) > 0) obliczamy ze wzoru:\r\n\r\n<color=#00E5FF><b>P(A|B) = P(A \u2229 B) / P(B)</b></color>\r\n\r\n\u2022  <b>P(A \u2229 B)</b> \u2014 prawdopodobie\u0144stwo jednoczesnego zaj\u015Bcia A i B (symbol <b>\u2229</b> oznacza \u201Ei\u201D)\r\n\u2022  <b>P(B)</b> \u2014 prawdopodobie\u0144stwo samego warunku B"
     unlockDelaySeconds: 0
   - hintTitle: "Prawdopodobie\u0144stwo warunkowe: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Rzucamy uczciw\u0105 kostk\u0105. Wypad\u0142a <b>liczba parzysta</b> (zdarzenie B: {2, 4, 6}). Jakie jest prawdopodobie\u0144stwo, \u017Ce wyrzucono <b>6</b> (zdarzenie A)?\r\n\r\n<b>Krok 1:</b> Warunek B zaw\u0119\u017Ca zbi\xF3r do <b>3 wynik\xF3w</b> ({2, 4, 6}).\r\n<b>Krok 2:</b> W\u015Br\xF3d nich jest tylko <b>1 wynik</b> sprzyjaj\u0105cy (sz\xF3stka).\r\n\r\n<b>Wynik:</b> P(A|B) = <color=#00FF00><b>1 / 3</b></color>"
+    content: "Rzucamy uczciw\u0105 kostk\u0105. Wypad\u0142a <b>liczba parzysta</b> (zdarzenie B: {2, 4, 6}). Jakie jest prawdopodobie\u0144stwo, \u017Ce wyrzucono <b>6</b> (zdarzenie A)?\r\n\r\nWarunek B zaw\u0119\u017Ca zbi\xF3r do <b>3 wynik\xF3w</b> ({2, 4, 6}), a w\u015Br\xF3d nich jest tylko <b>1 wynik</b> sprzyjaj\u0105cy (sz\xF3stka).\r\n\r\n\u2022 <b>P(A \u2229 B) = 1/6</b> (szansa na wynik parzysty i r\xF3wny 6 jednocze\u015Bnie)\r\n\u2022 <b>P(B) = 3/6</b> (szansa na dowoln\u0105 liczb\u0119 parzyst\u0105)\r\n\u2022 P(A|B) = (1/6) / (3/6) = <color=#00FF00><b>1 / 3</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: Co to jest?"
     hintImage: {fileID: 0}
@@ -17073,7 +17073,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Dwie maszyny produkuj\u0105 \u017Cetony:\r\n\u2022 <b>Maszyna A</b> (60% produkcji) - <b>5%</b> wadliwych\r\n\u2022 <b>Maszyna B</b> (40% produkcji) - <b>10%</b> wadliwych\r\n\r\n<b>Obliczenia (zamieniamy procenty na u\u0142amki):</b>\r\nP(Wadliwy) = 0,60 \xB7 0,05 + 0,40 \xB7 0,10\r\nP(Wadliwy) = 0,030 + 0,040 = <b>0,070</b>\r\n\r\n<b>Wynik:</b> <color=#00FF00><b>7% (czyli 70\u2030 promili)</b></color>"
+    content: "Dwie maszyny produkuj\u0105 \u017Cetony:\r\n\u2022 <b>Maszyna A</b> (60% produkcji) - <b>5%</b> wadliwych\r\n\u2022 <b>Maszyna B</b> (40% produkcji) - <b>10%</b> wadliwych\r\n\r\n<b>Obliczenia (zamieniamy procenty na u\u0142amki):</b>\r\nP(Wadliwy) = 0,60 \xB7 0,05 + 0,40 \xB7 0,10\r\nP(Wadliwy) = 0,030 + 0,040 = <b>0,070</b>\r\n\r\n<b>Wynik:</b> <color=#00FF00><b>7% (czyli 70\u2030 (promili))</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: 'Talia kart: Jak jest zbudowana?'
     hintImage: {fileID: 0}
@@ -117917,11 +117917,11 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Odchylenie standardowe: Wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Odchylenie standardowe to <b>pierwiastek kwadratowy z wariancji (\u03C3\xB2)</b>:\r\n\r\n1. Oblicz \u015Bredni\u0105 <b>x\u0304</b>.\r\n2. Dla ka\u017Cdej liczby oblicz kwadrat r\xF3\u017Cnicy: <b>(x\u1D62 - x\u0304)\xB2</b>.\r\n3. Oblicz ich \u015Bredni\u0105 - to jest <b>wariancja (\u03C3\xB2)</b>:\r\n<color=#00E5FF><b>\u03C3\xB2 = [ (x\u2081 - x\u0304)\xB2 + ... + (x\u2099 - x\u0304)\xB2 ] / n</b></color>\r\n\r\n4. Wyci\u0105gnij pierwiastek: <color=#00E5FF><b>\u03C3 = \u221A\u03C3\xB2</b></color>"
+    content: "Odchylenie standardowe (\u03C3) to <b>pierwiastek kwadratowy z wariancji (\u03C3\xB2)</b>:\r\n\r\n1. Oblicz \u015Bredni\u0105 <b>x\u0304</b>.\r\n2. Dla ka\u017Cdej liczby oblicz kwadrat r\xF3\u017Cnicy: <b>(x\u1D62 - x\u0304)\xB2</b>.\r\n3. Oblicz ich \u015Bredni\u0105 - to jest <b>wariancja (\u03C3\xB2)</b>:\r\n<color=#00E5FF><b>\u03C3\xB2 = [ (x\u2081 - x\u0304)\xB2 + ... + (x\u2099 - x\u0304)\xB2 ] / n</b></color>\r\n\r\n4. Wyci\u0105gnij pierwiastek: <color=#00E5FF><b>\u03C3 = \u221A\u03C3\xB2</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: "Odchylenie standardowe: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Wygrane: <b>4, 8, 12, 16</b> (\u015Brednia <b>x\u0304 = 10</b>)\r\n\r\n<b>Krok 1 (kwadraty r\xF3\u017Cnic od 10):</b>\r\n\u2022 (4 - 10)\xB2 = <b>36</b>   \u2022 (8 - 10)\xB2 = <b>4</b>\r\n\u2022 (12 - 10)\xB2 = <b>4</b>   \u2022 (16 - 10)\xB2 = <b>36</b>\r\n\r\n<b>Krok 2 (wariancja):</b>\r\n\u03C3\xB2 = (36 + 4 + 4 + 36) / 4 = 80 / 4 = <b>20</b>\r\n\r\n<b>Wynik:</b> Odchylenie \u03C3 = <color=#00FF00><b>\u221A20</b></color>"
+    content: "Wygrane: <b>4, 8, 12, 16</b> (\u015Brednia <b>x\u0304 = 10</b>)\r\n\r\n<b>Krok 1 (kwadraty r\xF3\u017Cnic od 10):</b>\r\n\u2022 (4 - 10)\xB2 = <b>36</b>   \u2022 (8 - 10)\xB2 = <b>4</b>\r\n\u2022 (12 - 10)\xB2 = <b>4</b>   \u2022 (16 - 10)\xB2 = <b>36</b>\r\n\r\n<b>Krok 2 (wariancja):</b>\r\n\u03C3\xB2 = (36 + 4 + 4 + 36) / 4 = 80 / 4 = <b>20</b>\r\n\r\n<b>Wynik:</b> Odchylenie \u03C3 = <color=#00FF00><b>\u221A20 \u2248 4,47</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: "Liczyd\u0142o: Jak dzia\u0142a w tym pokoju?"
     hintImage: {fileID: -6467165380271863114, guid: 7234bc40bbcec9d4db000d31ee53a457, type: 3}
@@ -127512,7 +127512,7 @@ MonoBehaviour:
   hintPages:
   - hintTitle: 'Twierdzenie Bayesa: Co to jest?'
     hintImage: {fileID: 0}
-    content: "<b>Twierdzenie Bayesa</b> pozwala odwr\xF3ci\u0107 kierunek wnioskowania - obliczy\u0107 prawdopodobie\u0144stwo <b>przyczyny (B)</b>, gdy znamy ju\u017C jej <b>skutek (A)</b>.\r\n\r\nAktualizuje ono nasz\u0105 pocz\u0105tkow\u0105 wiedz\u0119 o szansach w oparciu o nowy fakt (np. pad\u0142a wygrana - jaka jest szansa, \u017Ce maszyna by\u0142a podkr\u0119cona?)."
+    content: "<b>Twierdzenie Bayesa</b> pozwala odwr\xF3ci\u0107 kierunek wnioskowania - obliczy\u0107 prawdopodobie\u0144stwo <b>przyczyny (B)</b>, gdy znamy ju\u017C jej <b>skutek (A)</b>.\r\n\r\nAktualizuje ono nasz\u0105 pocz\u0105tkow\u0105 wiedz\u0119 o szansach w oparciu o nowy fakt (np. \u017Car\xF3wka okaza\u0142a si\u0119 wadliwa - jaka jest szansa, \u017Ce pochodzi z konkretnej fabryki?)."
     unlockDelaySeconds: 0
   - hintTitle: "Twierdzenie Bayesa: Wz\xF3r"
     hintImage: {fileID: 0}
@@ -127520,7 +127520,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Twierdzenie Bayesa: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "W kasynie <b>50%</b> to automaty zwyk\u0142e (<b>10%</b> szans na wygran\u0105), a <b>50%</b> to podkr\u0119cone (<b>30%</b> szans na wygran\u0105). Pad\u0142a wygrana - jaka jest szansa, \u017Ce automat by\u0142 podkr\u0119cony?\r\n<b>Krok 1 (szansa na wygran\u0105 z podkr\u0119conego):</b>\r\n0,50 \xB7 0,30 = <b>0,15</b>\r\n<b>Krok 2 (ca\u0142kowita szansa na wygran\u0105 P(A)):</b>\r\n(0,50 \xB7 0,10) + (0,50 \xB7 0,30) = 0,05 + 0,15 = <b>0,20</b>\r\n\r\n<b>Wynik:</b> P(Podkr\u0119cony|Wygrana) = 0,15 / 0,20 = <color=#00FF00><b>0,75 (75%)</b></color>"
+    content: "W sklepie <b>80%</b> \u017Car\xF3wek pochodzi z fabryki A (<b>5%</b> wadliwych), a <b>20%</b> z fabryki B (<b>30%</b> wadliwych). Kupiona \u017Car\xF3wka nie dzia\u0142a - jaka jest szansa, \u017Ce pochodzi z fabryki B?\r\n<b>Krok 1 (szansa na wadliw\u0105 z fabryki B):</b>\r\n0,20 \xB7 0,30 = <b>0,06</b>\r\n<b>Krok 2 (ca\u0142kowita szansa na wadliw\u0105 \u017Car\xF3wk\u0119 P(A)):</b>\r\n(0,80 \xB7 0,05) + (0,20 \xB7 0,30) = 0,04 + 0,06 = <b>0,10</b>\r\n\r\n<b>Wynik:</b> P(Fabryka B|Wadliwa) = 0,06 / 0,10 = <color=#00FF00><b>0,60 (60%)</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: 'Schemat Bernoulliego: Co to jest?'
     hintImage: {fileID: 0}
@@ -127528,11 +127528,11 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Schemat Bernoulliego: Wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Prawdopodobie\u0144stwo uzyskania dok\u0142adnie <b>k sukces\xF3w</b> w <b>n pr\xF3bach</b> wynosi:\r\n\r\n<color=#00E5FF><b>P\u2099(k) = (n po k) \xB7 p\u1D4F \xB7 q\u207F\u207B\u1D4F</b></color>\r\n\r\n\u2022 <b>n</b> - \u0142\u0105czna liczba wszystkich pr\xF3b\r\n\u2022 <b>k</b> - dok\u0142adna liczba oczekiwanych sukces\xF3w\r\n\u2022 <b>p</b> - prawdopodobie\u0144stwo sukcesu w jednej pr\xF3bie\r\n\u2022 <b>q = 1 - p</b> - prawdopodobie\u0144stwo pora\u017Cki w jednej pr\xF3bie"
+    content: "Prawdopodobie\u0144stwo uzyskania dok\u0142adnie <b>k sukces\xF3w</b> w <b>n pr\xF3bach</b> wynosi:\r\n\r\n<color=#00E5FF><b>P\u2099(k) = (n nad k) \xB7 p\u1D4F \xB7 q\u207F\u207B\u1D4F</b></color>\r\n\u2022 <b>(n nad k)</b> - symbol Newtona (liczba sposob\xF3w, na jakie mo\u017Ce wypa\u015B\u0107 k sukces\xF3w w n pr\xF3bach)\r\n\u2022 <b>n</b> - \u0142\u0105czna liczba wszystkich pr\xF3b\r\n\u2022 <b>k</b> - dok\u0142adna liczba oczekiwanych sukces\xF3w\r\n\u2022 <b>p</b> - prawdopodobie\u0144stwo sukcesu w jednej pr\xF3bie\r\n\u2022 <b>q = 1 - p</b> - prawdopodobie\u0144stwo pora\u017Cki w jednej pr\xF3bie"
     unlockDelaySeconds: 0
   - hintTitle: "Schemat Bernoulliego: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Rzucamy uczciw\u0105 monet\u0105 <b>n = 4</b> razy. Jaka jest szansa, \u017Ce orze\u0142 (sukces, <b>p = 1/2</b>) wypadnie dok\u0142adnie <b>k = 3</b> razy?\n\r\n<b>Krok 1 (parametry):</b>\r\nn = 4,  k = 3,  p = 1/2,  q = 1 - 1/2 = <b>1/2</b>\n\r\n<b>Krok 2 (podstawienie do wzoru):</b>\r\nP\u2084(3) = (4 po 3) \xB7 (1/2)\xB3 \xB7 (1/2)\u2074\u207B\xB3\r\nP\u2084(3) = 4 \xB7 1/8 \xB7 1/2 = 4/16 = <color=#00FF00><b>1/4 (25%)</b></color>"
+    content: "Rzucamy uczciw\u0105 monet\u0105 <b>n = 4</b> razy. Jaka jest szansa, \u017Ce orze\u0142 (sukces, <b>p = 1/2</b>) wypadnie dok\u0142adnie <b>k = 3</b> razy?\n\r\n<b>Krok 1 (parametry):</b>\r\nn = 4,  k = 3,  p = 1/2,  q = 1 - 1/2 = <b>1/2</b>\n\r\n<b>Krok 2 (podstawienie do wzoru):</b>\r\nP\u2084(3) = (4 po 3) \xB7 (1/2)\xB3 \xB7 (1/2)\u2074\u207B\xB3\r\nP\u2084(3) = 4 \xB7 1/8 \xB7 1/2 = 4/16 = <color=#00FF00><b>1/4 (25%)</b></color>\n*(sk\u0105d 4? 3 or\u0142y w 4 rzutach mog\u0105 wypa\u015B\u0107 na 4 sposoby: OOOR, OORO, OROO, ROOO)*"
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:

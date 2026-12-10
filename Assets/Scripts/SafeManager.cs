@@ -38,11 +38,11 @@ public class SafeManager : NetworkBehaviour
     // Gotowe zestawy danych z idealnymi liczbami ca³kowitymi
     private readonly BayesDataSet[] datasets = new BayesDataSet[]
     {
-        /*new BayesDataSet { regularPercent = 60, regularWinChance = 10, riggedWinChance = 60, expectedResultPercent = 80 },
+        new BayesDataSet { regularPercent = 60, regularWinChance = 10, riggedWinChance = 60, expectedResultPercent = 80 },
         new BayesDataSet { regularPercent = 75, regularWinChance = 20, riggedWinChance = 60, expectedResultPercent = 50 },
         new BayesDataSet { regularPercent = 80, regularWinChance = 10, riggedWinChance = 60, expectedResultPercent = 60 },
         new BayesDataSet { regularPercent = 50, regularWinChance = 20, riggedWinChance = 60, expectedResultPercent = 75 },
-        */new BayesDataSet { regularPercent = 70, regularWinChance = 10, riggedWinChance = 70, expectedResultPercent = 75 }
+        new BayesDataSet { regularPercent = 70, regularWinChance = 10, riggedWinChance = 70, expectedResultPercent = 75 }
     };
 
     // Stany sieciowe
