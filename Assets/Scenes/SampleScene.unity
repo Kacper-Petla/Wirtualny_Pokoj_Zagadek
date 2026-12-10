@@ -2289,7 +2289,7 @@ Transform:
   m_GameObject: {fileID: 42344259}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 1.507, y: -0.30000007, z: 0.116}
+  m_LocalPosition: {x: 1.561, y: -0.221, z: -0.029}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17075,6 +17075,14 @@ MonoBehaviour:
     hintImage: {fileID: 0}
     content: "Dwie maszyny produkuj\u0105 \u017Cetony:\r\n\u2022 <b>Maszyna A</b> (60% produkcji) - <b>5%</b> wadliwych\r\n\u2022 <b>Maszyna B</b> (40% produkcji) - <b>10%</b> wadliwych\r\n\r\n<b>Obliczenia (zamieniamy procenty na u\u0142amki):</b>\r\nP(Wadliwy) = 0,60 \xB7 0,05 + 0,40 \xB7 0,10\r\nP(Wadliwy) = 0,030 + 0,040 = <b>0,070</b>\r\n\r\n<b>Wynik:</b> <color=#00FF00><b>7% (czyli 70\u2030 promili)</b></color>"
     unlockDelaySeconds: 0
+  - hintTitle: 'Talia kart: Jak jest zbudowana?'
+    hintImage: {fileID: 0}
+    content: "Standardowa talia sk\u0142ada si\u0119 z <b>52 kart</b> podzielonych po r\xF3wno na <b>4 kolory</b> (po 13 kart w ka\u017Cdym):\r\n\r\n\u2022 <color=#FF4D4D><b>\u2665 Kier</b></color> (czerwone) - 13 kart\r\n\u2022 <color=#FF4D4D><b>\u2666 Karo</b></color> (czerwone) - 13 kart\r\n\u2022 <b>\u2660 Pik</b> (czarne) - 13 kart\r\n\u2022 <b>\u2663 Trefl</b> (czarne) - 13 kart\r\n\r\n\u0141\u0105cznie w talii jest <b>26 kart czerwonych</b> i <b>26 kart czarnych</b>."
+    unlockDelaySeconds: 0
+  - hintTitle: "Talia kart: Figury i warto\u015Bci"
+    hintImage: {fileID: 0}
+    content: "W ka\u017Cdym z 4 kolor\xF3w znajduj\u0105 si\u0119 identyczne karty:\r\n\r\n\u2022 <b>Blotki (od 2 do 10)</b> - 9 kart w kolorze (\u0142\u0105cznie <b>36</b> w talii)\r\n\u2022 <b>Figury (Walet, Dama, Kr\xF3l)</b> - 3 karty w kolorze (\u0142\u0105cznie <b>12</b> w talii)\r\n\u2022 <b>As</b> - 1 karta w kolorze (\u0142\u0105cznie <b>4 Asy</b> w talii)\r\n\r\n<color=#FFD700>Wskaz\xF3wka:</color> Ka\u017Cda konkretna warto\u015B\u0107 (np. Kr\xF3l, As czy Dziesi\u0105tka) wyst\u0119puje w talii dok\u0142adnie <b>4 razy</b>."
+    unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
       m_Calls:
@@ -25927,7 +25935,7 @@ Transform:
   m_GameObject: {fileID: 484606502}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalPosition: {x: 2.2, y: 0, z: 0}
   m_LocalScale: {x: 3.4000003, y: 3.4, z: 0.20000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -77089,7 +77097,7 @@ Transform:
   m_GameObject: {fileID: 1276129088}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 1.072, y: -0.41700003, z: 0.514}
+  m_LocalPosition: {x: 1.176, y: -0.58, z: 0.548}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -97055,7 +97063,7 @@ Transform:
   m_GameObject: {fileID: 1581423521}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 1.93, y: -0.95500004, z: 0.864}
+  m_LocalPosition: {x: 1.191, y: -0.95500004, z: 0.864}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -117915,6 +117923,10 @@ MonoBehaviour:
     hintImage: {fileID: 0}
     content: "Wygrane: <b>4, 8, 12, 16</b> (\u015Brednia <b>x\u0304 = 10</b>)\r\n\r\n<b>Krok 1 (kwadraty r\xF3\u017Cnic od 10):</b>\r\n\u2022 (4 - 10)\xB2 = <b>36</b>   \u2022 (8 - 10)\xB2 = <b>4</b>\r\n\u2022 (12 - 10)\xB2 = <b>4</b>   \u2022 (16 - 10)\xB2 = <b>36</b>\r\n\r\n<b>Krok 2 (wariancja):</b>\r\n\u03C3\xB2 = (36 + 4 + 4 + 36) / 4 = 80 / 4 = <b>20</b>\r\n\r\n<b>Wynik:</b> Odchylenie \u03C3 = <color=#00FF00><b>\u221A20</b></color>"
     unlockDelaySeconds: 0
+  - hintTitle: "Liczyd\u0142o: Jak dzia\u0142a w tym pokoju?"
+    hintImage: {fileID: -6467165380271863114, guid: 7234bc40bbcec9d4db000d31ee53a457, type: 3}
+    content: 
+    unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
       m_Calls:
@@ -124172,7 +124184,7 @@ Transform:
   m_GameObject: {fileID: 1996928023}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 2.3890004, y: -1.492, z: -0.16399954}
+  m_LocalPosition: {x: 1.595, y: -1.492, z: -0.164}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -130343,8 +130355,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 511, y: 184}
+  m_AnchoredPosition: {x: 0, y: -0.03}
+  m_SizeDelta: {x: 511, y: 521}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2070017982
 MonoBehaviour:
@@ -130366,7 +130378,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1366829387766642043, guid: 9393f3b225e401840888e4d36f2fb547, type: 3}
+  m_Sprite: {fileID: -6897591742948890209, guid: 43012ecd743e31049916fcc95b039c65, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
