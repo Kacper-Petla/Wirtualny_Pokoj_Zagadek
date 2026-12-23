@@ -2257,6 +2257,118 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 39355933}
   m_Mesh: {fileID: -2628482395200241503, guid: 51503e135c5750649972089138de3339, type: 3}
+--- !u!1 &40466519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 40466520}
+  - component: {fileID: 40466523}
+  - component: {fileID: 40466522}
+  - component: {fileID: 40466521}
+  m_Layer: 0
+  m_Name: o2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &40466520
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40466519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5000001, y: 0.49999994, z: 0.5000001, w: 0.49999994}
+  m_LocalPosition: {x: 0, y: -0.0094, z: -0.491}
+  m_LocalScale: {x: 0.0015, y: 1, z: 0.017}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1127615178}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &40466521
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40466519}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &40466522
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40466519}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &40466523
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40466519}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &42344259
 GameObject:
   m_ObjectHideFlags: 0
@@ -8417,11 +8529,11 @@ MonoBehaviour:
   hintPages:
   - hintTitle: "Warto\u015B\u0107 oczekiwana: Co to jest?"
     hintImage: {fileID: 0}
-    content: "<b>Warto\u015B\u0107 oczekiwana E(X)</b> to teoretyczna <b>\u015Brednia wygrana</b> (lub wynik), jak\u0105 uzyskasz na jedn\u0105 pr\xF3b\u0119, gdyby powt\xF3rzy\u0107 gr\u0119 bardzo wiele razy.\r\n\r\nJest to \u015Brednia wszystkich mo\u017Cliwych wynik\xF3w, w kt\xF3rej wagami s\u0105 ich <b>prawdopodobie\u0144stwa</b>."
+    content: "<b>Warto\u015B\u0107 oczekiwana E(X)</b> to \u015Brednia z warto\u015Bci, jakie mo\u017Ce przyj\u0105\u0107 zmienna losowa X, wa\u017Cona prawdopodobie\u0144stwami pojawiania si\u0119 tych warto\u015Bci w do\u015Bwiadczeniu losowym.\r\n\r\nJest to \u015Bredni wynik, jakiego mo\u017Cna si\u0119 spodziewa\u0107 przy wielokrotnym powtarzaniu tego do\u015Bwiadczenia."
     unlockDelaySeconds: 0
   - hintTitle: "Warto\u015B\u0107 oczekiwana: Wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Mno\u017Cymy ka\u017Cdy mo\u017Cliwy wynik (<b>x\u1D62</b>) przez prawdopodobie\u0144stwo jego wyst\u0105pienia (<b>p\u1D62</b>) i dodajemy wszystko do siebie:\r\n\r\n<color=#00E5FF><b>E(X) = x\u2081\xB7p\u2081 + x\u2082\xB7p\u2082 + ... + x\u2099\xB7p\u2099</b></color>\r\n\r\n\u2022 <b>x\u1D62</b> - warto\u015B\u0107 wygranej w danym przypadku\r\n\u2022 <b>p\u1D62</b> - prawdopodobie\u0144stwo tej wygranej (u\u0142amek lub procent)"
+    content: "Mno\u017Cymy ka\u017Cd\u0105 mo\u017Cliw\u0105 warto\u015B\u0107 (<b>x\u1D62</b>) przez prawdopodobie\u0144stwo jej wyst\u0105pienia (<b>p\u1D62</b>) i dodajemy wszystko do siebie:\r\n\r\n<color=#00E5FF><b>E(X) = x\u2081\xB7p\u2081 + x\u2082\xB7p\u2082 + ... + x\u2099\xB7p\u2099</b></color>\r\n\r\n\u2022 <b>x\u1D62</b> - warto\u015B\u0107 wygranej w danym przypadku\r\n\u2022 <b>p\u1D62</b> - prawdopodobie\u0144stwo tej wygranej (u\u0142amek lub procent)"
     unlockDelaySeconds: 0
   - hintTitle: "Warto\u015B\u0107 oczekiwana: Przyk\u0142ad"
     hintImage: {fileID: 0}
@@ -8433,7 +8545,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Skala centylowa: Jak obliczy\u0107?"
     hintImage: {fileID: 0}
-    content: "1. Uporz\u0105dkuj wszystkie wyniki <b>od najmniejszego do najwi\u0119kszego</b>.\r\n2. Oblicz, ile wynik\xF3w stanowi <b>k%</b> z ca\u0142ego zbioru (<b>n</b>):\r\n\r\n<color=#00E5FF><b>Pozycja = (k / 100) \xB7 n</b></color>\r\n*(je\u015Bli wyjdzie u\u0142amek, zaokr\u0105glij w g\xF3r\u0119 do pe\u0142nej pozycji)*\r\n\r\n<color=#FFD700>Warto pami\u0119ta\u0107:</color>\r\n\u2022  <b>25. centyl</b> = pierwszy kwartyl (Q1)\r\n\u2022  <b>50. centyl</b> = <b>mediana</b> (po\u0142owa wynik\xF3w)\r\n\u2022  <b>75. centyl</b> = trzeci kwartyl (Q3)"
+    content: "1. Uporz\u0105dkuj wszystkie wyniki <b>od najmniejszego do najwi\u0119kszego</b>.\r\n2. Oblicz, ile wynik\xF3w stanowi <b>k%</b> z ca\u0142ego zbioru (<b>n</b>):\r\n\r\n<color=#00E5FF><b>Pozycja = (k / 100) \xB7 n</b></color>\r\n(je\u015Bli wyjdzie u\u0142amek, zaokr\u0105glij w g\xF3r\u0119 do pe\u0142nej pozycji)\r\n\r\n<color=#FFD700>Warto pami\u0119ta\u0107:</color>\r\n\u2022  <b>25. centyl</b> = pierwszy kwartyl (Q1)\r\n\u2022  <b>50. centyl</b> = <b>mediana</b> (po\u0142owa wynik\xF3w)\r\n\u2022  <b>75. centyl</b> = trzeci kwartyl (Q3)"
     unlockDelaySeconds: 0
   - hintTitle: "Skala centylowa: Przyk\u0142ad"
     hintImage: {fileID: 0}
@@ -16582,6 +16694,118 @@ Transform:
   - {fileID: 275096873}
   m_Father: {fileID: 497585560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &307442140
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 307442141}
+  - component: {fileID: 307442144}
+  - component: {fileID: 307442143}
+  - component: {fileID: 307442142}
+  m_Layer: 0
+  m_Name: o4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &307442141
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307442140}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5000001, y: 0.49999994, z: 0.5000001, w: 0.49999994}
+  m_LocalPosition: {x: 0.00947, y: -0.0016, z: -0.491}
+  m_LocalScale: {x: 0.02, y: 1, z: 0.0014}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1127615178}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &307442142
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307442140}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &307442143
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307442140}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &307442144
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307442140}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &308855993
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21138,6 +21362,118 @@ Transform:
   - {fileID: 1173817418}
   m_Father: {fileID: 1177738346}
   m_LocalEulerAnglesHint: {x: 0, y: 40, z: 0}
+--- !u!1 &370802050
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 370802051}
+  - component: {fileID: 370802054}
+  - component: {fileID: 370802053}
+  - component: {fileID: 370802052}
+  m_Layer: 0
+  m_Name: o3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &370802051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370802050}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5000001, y: 0.49999994, z: 0.5000001, w: 0.49999994}
+  m_LocalPosition: {x: -0.00932, y: -0.0016, z: -0.491}
+  m_LocalScale: {x: 0.02, y: 1, z: 0.0014}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1127615178}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &370802052
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370802050}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &370802053
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370802050}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &370802054
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370802050}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &371743435
 GameObject:
   m_ObjectHideFlags: 0
@@ -45750,7 +46086,6 @@ GameObject:
   - component: {fileID: 736849361}
   - component: {fileID: 736849364}
   - component: {fileID: 736849363}
-  - component: {fileID: 736849362}
   m_Layer: 0
   m_Name: STOL
   m_TagString: Untagged
@@ -45773,29 +46108,9 @@ Transform:
   m_Children:
   - {fileID: 2048135994}
   - {fileID: 497554325}
+  - {fileID: 1127615178}
   m_Father: {fileID: 1811992567}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &736849362
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 736849360}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.02, y: 0.020000001, z: 0.165}
-  m_Center: {x: 0, y: -1.5386752e-16, z: -0.08661969}
 --- !u!23 &736849363
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -70277,6 +70592,42 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1127104533}
   m_Mesh: {fileID: 5755738662862391140, guid: 6736bfd983ffa5b46b35ad5058dee8a8, type: 3}
+--- !u!1 &1127615177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1127615178}
+  m_Layer: 0
+  m_Name: colider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1127615178
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1127615177}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1955379896}
+  - {fileID: 1413712607}
+  - {fileID: 40466520}
+  - {fileID: 370802051}
+  - {fileID: 307442141}
+  m_Father: {fileID: 736849361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1127952810
 GameObject:
   m_ObjectHideFlags: 0
@@ -89500,6 +89851,118 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1413712606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1413712607}
+  - component: {fileID: 1413712610}
+  - component: {fileID: 1413712609}
+  - component: {fileID: 1413712608}
+  m_Layer: 0
+  m_Name: o1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1413712607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413712606}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5000001, y: 0.49999994, z: 0.5000001, w: 0.49999994}
+  m_LocalPosition: {x: -0, y: 0.0091, z: -0.491}
+  m_LocalScale: {x: 0.0015, y: 1, z: 0.017}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1127615178}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1413712608
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413712606}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1413712609
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413712606}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1413712610
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413712606}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1415681189
 GameObject:
   m_ObjectHideFlags: 0
@@ -89965,11 +90428,11 @@ MonoBehaviour:
   hintPages:
   - hintTitle: "\u015Arednia arytmetyczna: Co to jest?"
     hintImage: {fileID: 0}
-    content: "<b>\u015Arednia arytmetyczna</b> to najbardziej podstawowa miara przeci\u0119tna - m\xF3wi, jak\u0105 warto\u015B\u0107 mia\u0142by ka\u017Cdy wynik, gdyby ca\u0142\u0105 pul\u0119 podzieli\u0107 <b>po r\xF3wno</b>.\r\n\r\nW obliczeniach uwzgl\u0119dnia ka\u017Cd\u0105 liczb\u0119 z tak\u0105 sam\u0105 wag\u0105, niezale\u017Cnie od tego, czy jest bardzo ma\u0142a, czy bardzo du\u017Ca."
+    content: "<b>\u015Arednia arytmetyczna</b> to suma liczb podzielona przez ich liczb\u0119.\r\n\r\nW obliczeniach uwzgl\u0119dnia ka\u017Cd\u0105 liczb\u0119 z tak\u0105 sam\u0105 wag\u0105, niezale\u017Cnie od tego, czy jest bardzo ma\u0142a, czy bardzo du\u017Ca."
     unlockDelaySeconds: 0
   - hintTitle: "\u015Arednia arytmetyczna: Wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Aby obliczy\u0107 \u015Bredni\u0105 arytmetyczn\u0105 (<b>x\u0304</b>), dodaj wszystkie liczby i podziel sum\u0119 przez ich ilo\u015B\u0107 (<b>n</b>):\r\n\r\n<color=#00E5FF><b>x\u0304 = (x\u2081 + x\u2082 + ... + x\u2099) / n</b></color>\r\n\r\n\u2022 <b>x\u2081, x\u2082, ..., x\u2099</b> - kolejne warto\u015Bci ze zbioru\r\n\u2022 <b>n</b> - \u0142\u0105czna liczba wszystkich wynik\xF3w"
+    content: "Aby obliczy\u0107 \u015Bredni\u0105 arytmetyczn\u0105 (<b>x\u0304</b>), dodaj wszystkie liczby i podziel sum\u0119 przez ich liczb\u0119 (<b>n</b>):\r\n\r\n<color=#00E5FF><b>x\u0304 = (x\u2081 + x\u2082 + ... + x\u2099) / n</b></color>\r\n\r\n\u2022 <b>x\u2081, x\u2082, ..., x\u2099</b> - kolejne warto\u015Bci ze zbioru\r\n\u2022 <b>n</b> - \u0142\u0105czna liczba wszystkich warto\u015Bci"
     unlockDelaySeconds: 0
   - hintTitle: "\u015Arednia arytmetyczna: Przyk\u0142ad"
     hintImage: {fileID: 0}
@@ -91697,7 +92160,7 @@ MonoBehaviour:
   hintPages:
   - hintTitle: Notatnik Wiedzy
     hintImage: {fileID: 0}
-    content: "Nie wstyd\u017A si\u0119 mnie u\u017Cywa\u0107, jestem po to by pom\xF3c ci zrozumie\u0107 zagadnienia matematyczne :)"
+    content: "Nie wstyd\u017A si\u0119 mnie u\u017Cywa\u0107, jestem po to ,by pom\xF3c Ci zrozumie\u0107 zagadnienia matematyczne :)"
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
@@ -117919,7 +118382,7 @@ MonoBehaviour:
   hintPages:
   - hintTitle: 'Mediana: Co to jest? '
     hintImage: {fileID: 0}
-    content: "<b>Mediana</b> to warto\u015B\u0107 \u015Brodkowa w uporz\u0105dkowanym zbiorze liczb.\n\nDzieli ona wszystkie wyniki na dwie r\xF3wne cz\u0119\u015Bci: po\u0142owa liczb jest od niej mniejsza lub r\xF3wna, a druga po\u0142owa - wi\u0119ksza lub r\xF3wna.\n\n<color=#FFD700>Wa\u017Cne:</color> Przed wyznaczeniem mediany liczby <b>musisz ustawi\u0107 od najmniejszej do najwi\u0119kszej</b>!"
+    content: "<b>Mediana</b> to warto\u015B\u0107 \u015Brodkowa w uporz\u0105dkowanym zbiorze liczb.\n\nDzieli ona wszystkie wyniki na dwie r\xF3wne cz\u0119\u015Bci: po\u0142owa liczb jest od niej mniejsza lub r\xF3wna, a druga po\u0142owa - wi\u0119ksza lub r\xF3wna.\n\n<color=#FFD700>Wa\u017Cne:</color> Przed wyznaczeniem mediany <b>musisz ustawi\u0107 liczby od najmniejszej do najwi\u0119kszej</b>!"
     unlockDelaySeconds: 0
   - hintTitle: "Mediana: Jak j\u0105 wyznaczy\u0107? "
     hintImage: {fileID: 0}
@@ -117935,7 +118398,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Dominanta: Jak j\u0105 wyznaczy\u0107? "
     hintImage: {fileID: 0}
-    content: "Dla dominanty nie ma jednego wzoru algebraicznego - wyznacza si\u0119 j\u0105 z <b>cz\u0119sto\u015Bci wyst\u0105pie\u0144</b>:  \n\n1. Zlicz, ile razy pojawia si\u0119 ka\u017Cda unikalna warto\u015B\u0107. \n\n2. Wybierz t\u0119 liczb\u0119, kt\xF3rej licznik jest <b>najwi\u0119kszy</b>.  <color=#FFD700>\n\nUwaga:</color> Je\u015Bli dwie warto\u015Bci wyst\u0119puj\u0105 r\xF3wnie cz\u0119sto i najwi\u0119cej razy, zbi\xF3r ma dwie dominanty."
+    content: "Dla dominanty nie ma jednego wzoru algebraicznego - wyznacza si\u0119 j\u0105 z <b>cz\u0119sto\u015Bci wyst\u0105pie\u0144</b>:  \n\n1. Zlicz, ile razy pojawia si\u0119 ka\u017Cda unikatowa warto\u015B\u0107. \n\n2. Wybierz t\u0119 liczb\u0119, kt\xF3rej jest <b>najwi\u0119cej</b>.  <color=#FFD700>\n\nUwaga:</color> Je\u015Bli dwie warto\u015Bci wyst\u0119puj\u0105 r\xF3wnie cz\u0119sto i najwi\u0119cej razy, zbi\xF3r ma dwie dominanty."
     unlockDelaySeconds: 0
   - hintTitle: "Dominanta: Przyk\u0142ad "
     hintImage: {fileID: 0}
@@ -120497,7 +120960,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Prawdopodobie\u0144stwo klasyczne: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "W urnie jest <b>10 \u017Ceton\xF3w</b>: 3 z\u0142ote i 7 srebrnych. Losujemy jeden. Jakie jest prawdopodobie\u0144stwo wylosowania z\u0142otego?\r\n\r\n<b>Krok 1:</b> Wyniki sprzyjaj\u0105ce: <b>|A| = 3</b> (z\u0142ote \u017Cetony)\r\n<b>Krok 2:</b> Wszystkie wyniki: <b>|\u03A9| = 10</b> (wszystkie \u017Cetony)\r\n\r\n<b>Wynik:</b> P(A) = 3 / 10 = <color=#00FF00><b>0,3 (30%)</b></color>"
+    content: "W urnie jest <b>10 \u017Ceton\xF3w</b>: 3 z\u0142ote i 7 srebrnych. Losujemy dwa \u017Cetony po kolei (bez zwracania). Jakie jest prawdopodobie\u0144stwo wylosowania <b>dw\xF3ch srebrnych z rz\u0119du</b>?\r\n\r\n<b>Krok 1 (wszystkie mo\u017Cliwo\u015Bci |\u03A9|):</b>\r\nPierwszy \u017Ceton wybieramy na 10 sposob\xF3w, a drugi na 9 sposob\xF3w:\r\n<b>|\u03A9| = 10 \xB7 9 = 90</b>\r\n\r\n<b>Krok 2 (wyniki sprzyjaj\u0105ce |A|):</b>\r\nPierwszy srebrny wybieramy spo\u015Br\xF3d 7, a drugi spo\u015Br\xF3d 6 pozosta\u0142ych:\r\n<b>|A| = 7 \xB7 6 = 42</b>\r\n\r\n<b>Wynik:</b> P(A) = 42 / 90 = <color=#00FF00><b>7/15 (ok. 46,7%)</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: 'Odchylenie standardowe: Co to jest?'
     hintImage: {fileID: 0}
@@ -124282,6 +124745,118 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1955027395}
   m_Mesh: {fileID: 8494678483223984737, guid: 7c8a264a4aa1aff458151bf7f4ef5b72, type: 3}
+--- !u!1 &1955379895
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1955379896}
+  - component: {fileID: 1955379899}
+  - component: {fileID: 1955379898}
+  - component: {fileID: 1955379897}
+  m_Layer: 0
+  m_Name: p
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1955379896
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955379895}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5000001, y: 0.49999994, z: 0.5000001, w: 0.49999994}
+  m_LocalPosition: {x: 0, y: 0, z: -0.504}
+  m_LocalScale: {x: 0.017, y: 1, z: 0.017}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1127615178}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1955379897
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955379895}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1955379898
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955379895}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1955379899
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955379895}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1955385403
 GameObject:
   m_ObjectHideFlags: 0
@@ -130142,7 +130717,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Twierdzenie Bayesa: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "W sklepie <b>80%</b> \u017Car\xF3wek pochodzi z fabryki A (<b>5%</b> wadliwych), a <b>20%</b> z fabryki B (<b>30%</b> wadliwych). Kupiona \u017Car\xF3wka nie dzia\u0142a - jaka jest szansa, \u017Ce pochodzi z fabryki B?\r\n<b>Krok 1 (szansa na wadliw\u0105 z fabryki B):</b>\r\n0,20 \xB7 0,30 = <b>0,06</b>\r\n<b>Krok 2 (ca\u0142kowita szansa na wadliw\u0105 \u017Car\xF3wk\u0119 P(A)):</b>\r\n(0,80 \xB7 0,05) + (0,20 \xB7 0,30) = 0,04 + 0,06 = <b>0,10</b>\r\n\r\n<b>Wynik:</b> P(Fabryka B|Wadliwa) = 0,06 / 0,10 = <color=#00FF00><b>0,60 (60%)</b></color>"
+    content: "W sklepie <b>80%</b> \u017Car\xF3wek pochodzi z fabryki X (<b>5%</b> wadliwych), a <b>20%</b> z fabryki Y (<b>30%</b> wadliwych). Kupiona \u017Car\xF3wka nie dzia\u0142a - jaka jest szansa, \u017Ce pochodzi z fabryki Y?\r\n<b>Krok 1 (szansa na wadliw\u0105 z fabryki Y):</b>\r\n0,20 \xB7 0,30 = <b>0,06</b>\r\n<b>Krok 2 (ca\u0142kowita szansa na wadliw\u0105 \u017Car\xF3wk\u0119 P(Wadliwa)):</b>\r\n(0,80 \xB7 0,05) + (0,20 \xB7 0,30) = 0,04 + 0,06 = <b>0,10</b>\r\n\r\n<b>Wynik:</b> P(Fabryka Y|Wadliwa) = 0,06 / 0,10 = <color=#00FF00><b>0,60 (60%)</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: 'Schemat Bernoulliego: Co to jest?'
     hintImage: {fileID: 0}
@@ -130154,7 +130729,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Schemat Bernoulliego: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Rzucamy uczciw\u0105 monet\u0105 <b>n = 4</b> razy. Jaka jest szansa, \u017Ce orze\u0142 (sukces, <b>p = 1/2</b>) wypadnie dok\u0142adnie <b>k = 3</b> razy?\n\r\n<b>Krok 1 (parametry):</b>\r\nn = 4,  k = 3,  p = 1/2,  q = 1 - 1/2 = <b>1/2</b>\n\r\n<b>Krok 2 (podstawienie do wzoru):</b>\r\nP\u2084(3) = (4 nad 3) \xB7 (1/2)\xB3 \xB7 (1/2)\u2074\u207B\xB3\r\nP\u2084(3) = 4 \xB7 1/8 \xB7 1/2 = 4/16 = <color=#00FF00><b>1/4 (25%)</b></color>\n*(sk\u0105d 4? 3 or\u0142y w 4 rzutach mog\u0105 wypa\u015B\u0107 na 4 sposoby: OOOR, OORO, OROO, ROOO)*"
+    content: "Rzucamy uczciw\u0105 monet\u0105 <b>n = 4</b> razy. Jaka jest szansa, \u017Ce orze\u0142 (sukces, <b>p = 1/2</b>) wypadnie dok\u0142adnie <b>k = 3</b> razy?\n\r\n<b>Krok 1 (parametry):</b>\r\nn = 4,  k = 3,  p = 1/2,  q = 1 - 1/2 = <b>1/2</b>\n\r\n<b>Krok 2 (podstawienie do wzoru):</b>\r\nP\u2084(3) = (4 nad 3) \xB7 (1/2)\xB3 \xB7 (1/2)\u2074\u207B\xB3\r\nP\u2084(3) = 4 \xB7 1/8 \xB7 1/2 = 4/16 = <color=#00FF00><b>1/4 (25%)</b></color>\n(sk\u0105d 4? 3 or\u0142y w 4 rzutach mog\u0105 wypa\u015B\u0107 na 4 sposoby: OOOR, OORO, OROO, ROOO)"
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
@@ -134539,8 +135114,8 @@ GameObject:
   - component: {fileID: 2109460324}
   - component: {fileID: 2109460323}
   - component: {fileID: 2109460322}
-  - component: {fileID: 2109460321}
   - component: {fileID: 2109460320}
+  - component: {fileID: 2109460326}
   m_Layer: 0
   m_Name: ruletka
   m_TagString: Untagged
@@ -134664,34 +135239,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2109460321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2109460318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cfc97742acb09c498d84375beb1a5f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimpleButton
-  onClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1811992566}
-        m_TargetAssemblyTypeName: RouletteManager, Assembly-CSharp
-        m_MethodName: Verify
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  clickSound: {fileID: 8300000, guid: c526106acdd0699489961c0e1822c90f, type: 3}
 --- !u!114 &2109460322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134771,6 +135318,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 2, z: 4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2109460326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109460318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 669074a09fa545841abe5f5d4375a69f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteCheck
+  rouletteManager: {fileID: 1811992566}
+  clickSound: {fileID: 8300000, guid: c526106acdd0699489961c0e1822c90f, type: 3}
 --- !u!1 &2109593051
 GameObject:
   m_ObjectHideFlags: 0

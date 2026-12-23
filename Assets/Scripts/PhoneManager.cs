@@ -109,7 +109,7 @@ public class PhoneManager : NetworkBehaviour
                                $"• Szanse <b>{d.win1Fraction}</b> na wygran¹ <b>{d.win1Amount} ¿etonów</b>\n" +
                                $"• Szanse <b>{d.win2Fraction}</b> na wygran¹ <b>{d.win2Amount} ¿etonów</b>\n" +
                                $"• Szanse <b>{d.win3Fraction}</b>, ¿e nie wygrasz nic\n\n" +
-                               $"Wartoœæ oczekiwana pojedynczej gry to numer wewnêtrzny, zadzwoñ pod niego by otrzymaæ nagrodê.</mark>";
+                               $"Wartoœæ oczekiwana pojedynczej gry to numer wewnêtrzny, zadzwoñ pod niego ,by otrzymaæ nagrodê.</mark>";
 
         syncedRulesText.Value = riddle;
 

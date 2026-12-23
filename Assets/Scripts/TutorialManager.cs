@@ -63,12 +63,12 @@ public class TutorialManager : NetworkBehaviour
     };
 
     private readonly string msgIntro = "<mark=#FFFFFF0F><color=white>Witaj zagubiona duszo. Widzę, że znalazłeś/aś <color=yellow><i>latarkę indukcyjną</i></color>. Pozwala ona rozmawiać z duchami <color=yellow><i>wielkich kasyniarzy</i></color>. Skieruj ją na mnie i naciśnij <color=yellow><i>spust</i></color>.</color></mark>";
-    private readonly string msgOpenNotebook = "<mark=#FFFFFF0F><color=white>Wspaniale! Twoja latarka potrafi też przywołać <color=yellow><i>notatnik wiedzy</i></color>, w którym pojawią się wskazówki do zagadek. Naciśnij <color=yellow><i>przycisk 2</i></color> na kontrolerze, by go otworzyć.</color></mark>";
+    private readonly string msgOpenNotebook = "<mark=#FFFFFF0F><color=white>Wspaniale! Twoja latarka potrafi też przywołać <color=yellow><i>Notatnik Wiedzy</i></color>, w którym pojawią się wskazówki do zagadek. Naciśnij <color=yellow><i>przycisk 2</i></color> na kontrolerze, by go otworzyć.</color></mark>";
     private readonly string msgRotate = "<mark=#FFFFFF0F><color=white>Kapitalnie! Latarka pozwala ci też manipulować przestrzenią. Użyj <color=yellow><i>przycisków 1 lub 4</i></color> na kontrolerze, aby obrócić pokój.</color></mark>";
     private readonly string msgGreenCube = "<mark=#FFFFFF0F><color=white>Świetnie! Skoro znasz już podstawy, przenieś ten <color=green>zielony sześcian</color> na <color=green>zieloną podkładkę</color>. Wyceluj latarką i naciśnij <color=yellow><i>spust</i></color>, by go podnieść i upuścić.</color></mark>";
     private readonly string msgRedCube = "<mark=#FFFFFF0F><color=white>Cudownie! Teraz przenieś <color=red>czerwony sześcian</color> na <color=red>czerwoną podkładkę</color>. Użyj <color=yellow><i>joysticka</i></color> na kontrolerze, aby oddalać i przybliżać trzymany obiekt!</color></mark>";
     private readonly string msgFakeKey = "<mark=#FFFFFF0F><color=white>Niesamowite! Z komody przy drzwiach wyłonił się klucz. Podnieś go, aby wydostać się z tego pokoju!</color></mark>";
-    private readonly string msgDoorReset = "<mark=#FFFFFF0F><color=white>Cholibka, obiekty w tym miejscu potrafią znikać! Na szczęście często są powiązane z <b>drzwiami</b> lub <b>dzwonkami</b> i wystarczy taki obiekt kliknąć, by przywrócić ich pozycję. Spróbuj kliknąć <b>drzwi wyjściowe</b>.</color></mark>";
+    private readonly string msgDoorReset = "<mark=#FFFFFF0F><color=white>Cholibka, obiekty w tym miejscu potrafią znikać! Na szczęście często są powiązane z <b>drzwiami</b> lub <b>dzwonkami</b> i wystarczy je kliknąć, by przywrócić ich pozycję. Spróbuj kliknąć <b>drzwi wyjściowe</b>.</color></mark>";
     private readonly string msgTakeRealKey = "<mark=#FFFFFF0F><color=green>Rewelacyjnie! Więcej cię już nie nauczę. Bierz klucz i powodzenia!</color></mark>";
 
     private Vector3 openLocalOffset = new Vector3(0f, 0f, 0.2f);

@@ -293,7 +293,6 @@ public class DiceManager : NetworkBehaviour
             PlaySound(2);
 
             syncedDialogue.Value = failDialogue;
-            Explained.Value = false;
         }
     }
 

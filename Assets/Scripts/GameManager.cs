@@ -158,7 +158,7 @@ public class GameManager : NetworkBehaviour
 
         Vector3 offset = targetRoom.RoomAnchor.position - currentRoom.RoomAnchor.position;
 
-        ShiftPlayer(offset);
+        ShiftPlayer(offset, targetRoom.RoomAnchor.rotation);
         targetRoom.OnRoomEntered();
 
         if (IsServer)
@@ -281,7 +281,7 @@ public class GameManager : NetworkBehaviour
     }
 
     
-    private void ShiftPlayer(Vector3 offset)
+    private void ShiftPlayer(Vector3 offset, Quaternion targetRotation)
     {
         Transform target = playerTransform != null 
             ? playerTransform 
@@ -302,7 +302,7 @@ public class GameManager : NetworkBehaviour
 
         if (target.TryGetComponent<LzwpCoreMovementController>(out var lzwpMovement))
         {
-            lzwpMovement.Teleport(target.position + offset, target.rotation);
+            lzwpMovement.Teleport(target.position + offset, targetRotation);
             return;
         }
 
@@ -317,9 +317,11 @@ public class GameManager : NetworkBehaviour
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.position += offset;
+            rb.rotation = targetRotation;
         }
 
         target.position += offset;
+        target.rotation = targetRotation;
 
         if (cc != null) cc.enabled = true;
     }

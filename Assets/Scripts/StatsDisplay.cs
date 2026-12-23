@@ -11,7 +11,7 @@ public class StatsDisplay : NetworkBehaviour
     [SerializeField] private AudioSource celebrationAudioSource;
     [SerializeField] private AudioClip celebrationClip;
 
-    private string textFormat = "Uciek³eœ/aœ z kasyna \nw czasie:\n<b>{0}</b>\n\nUdzielaj¹c tylko:\n<color=red>{1} odpowiedzi.</color>";
+    private string textFormat = "Ucieczka z kasyna \nw czasie:\n<b>{0}</b>\n\nUdzielaj¹c tylko:\n<color=red>{1} odpowiedzi.</color>";
 
     private bool hasTriggeredEffects = false;
 
