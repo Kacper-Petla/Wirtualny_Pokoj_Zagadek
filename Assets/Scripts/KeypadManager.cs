@@ -119,7 +119,7 @@ public class KeypadManager : NetworkBehaviour
         SyncedLeaderboardText.Value = sb.ToString();
 
         // 4. Komunikat na drzwiach
-        SyncedDoorRiddleText.Value = $"Wstêp tylko dla gracza, którego wynik znajduje siê w <b>{chosenPercentile}</b> centylu. WprowadŸ minimalny wymagany wynik.";
+        SyncedDoorRiddleText.Value = $"Wstêp tylko dla gracza, którego wynik znajduje siê w <b>{chosenPercentile}</b>. centylu. WprowadŸ minimalny wymagany wynik.";
     }
 
     public void OnKeypadDigitPressed(int digit)

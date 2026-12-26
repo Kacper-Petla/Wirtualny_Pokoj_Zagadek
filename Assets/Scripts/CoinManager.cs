@@ -23,7 +23,7 @@ public class CoinManager : NetworkBehaviour
 
 
     private string riddleText = string.Empty;
-    private string winText = "<mark=#FFFFFF0F><color=green>Uda³o ci siê rozwi¹zaæ zagadkê. Odbierz swoj¹ nagrodê.</color></mark>";
+    private string winText = "<mark=#FFFFFF0F><color=green>Uda³o Ci siê rozwi¹zaæ zagadkê. Odbierz swoj¹ nagrodê.</color></mark>";
 
     private int targetRed;
     private int targetBlue;
