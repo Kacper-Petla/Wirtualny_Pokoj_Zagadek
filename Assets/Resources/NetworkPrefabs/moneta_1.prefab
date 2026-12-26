@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6405391526400191276}
   - component: {fileID: 614026232197553152}
   - component: {fileID: 2368176006367036603}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MONETA_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 9040299034319423391}
   - component: {fileID: 2956937370192522372}
   - component: {fileID: 8359689376845406802}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: NOMINAL_G
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ GameObject:
   - component: {fileID: 403529816876256367}
   - component: {fileID: 5379480480641315974}
   - component: {fileID: 2023530569232102093}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: moneta_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -407,7 +407,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 2
   maxDistanceFromSpawn: 10
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &2023530569232102093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -432,7 +434,7 @@ GameObject:
   - component: {fileID: 3281117404046458483}
   - component: {fileID: 6507029583357297358}
   - component: {fileID: 4750398764790864170}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: NOMINAL_D
   m_TagString: Untagged
   m_Icon: {fileID: 0}

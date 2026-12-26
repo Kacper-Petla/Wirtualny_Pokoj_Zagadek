@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 2966041}
   - component: {fileID: 2966043}
   - component: {fileID: 2966042}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1885,7 +1885,7 @@ GameObject:
   - component: {fileID: 34226276}
   - component: {fileID: 34226278}
   - component: {fileID: 34226277}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_20.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1975,7 +1975,7 @@ GameObject:
   - component: {fileID: 37145067}
   - component: {fileID: 37145069}
   - component: {fileID: 37145068}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3503,7 +3503,7 @@ GameObject:
   - component: {fileID: 52659692}
   - component: {fileID: 52659694}
   - component: {fileID: 52659693}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3683,7 +3683,7 @@ GameObject:
   - component: {fileID: 54420843}
   - component: {fileID: 54420845}
   - component: {fileID: 54420844}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_5.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5452,7 +5452,7 @@ GameObject:
   - component: {fileID: 93880741}
   - component: {fileID: 93880743}
   - component: {fileID: 93880742}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5959,7 +5959,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &96164911
 Transform:
   m_ObjectHideFlags: 0
@@ -7001,7 +7003,7 @@ GameObject:
   - component: {fileID: 117684064}
   - component: {fileID: 117684066}
   - component: {fileID: 117684065}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7653,7 +7655,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &123396520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8122,7 +8126,7 @@ GameObject:
   - component: {fileID: 135304839}
   - component: {fileID: 135304841}
   - component: {fileID: 135304840}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8212,7 +8216,7 @@ GameObject:
   - component: {fileID: 139380364}
   - component: {fileID: 139380366}
   - component: {fileID: 139380365}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8505,7 +8509,7 @@ GameObject:
   - component: {fileID: 145292751}
   - component: {fileID: 145292750}
   m_Layer: 0
-  m_Name: Pokoj5
+  m_Name: Pokoj6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8626,7 +8630,7 @@ GameObject:
   - component: {fileID: 148713249}
   - component: {fileID: 148713251}
   - component: {fileID: 148713250}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8985,7 +8989,7 @@ GameObject:
   - component: {fileID: 153090430}
   - component: {fileID: 153090432}
   - component: {fileID: 153090431}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9611,7 +9615,7 @@ GameObject:
   - component: {fileID: 169338001}
   - component: {fileID: 169338003}
   - component: {fileID: 169338002}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11336,7 +11340,7 @@ GameObject:
   - component: {fileID: 198512355}
   - component: {fileID: 198512357}
   - component: {fileID: 198512356}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11580,7 +11584,7 @@ GameObject:
   - component: {fileID: 206520540}
   - component: {fileID: 206520542}
   - component: {fileID: 206520541}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11806,7 +11810,7 @@ GameObject:
   - component: {fileID: 209289166}
   - component: {fileID: 209289168}
   - component: {fileID: 209289167}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13057,6 +13061,10 @@ MonoBehaviour:
   machineIndex: 0
   s_pullSound: {fileID: 8300000, guid: a9a9618c7eae68d46863d29ed4b65d52, type: 3}
   f_pullSound: {fileID: 8300000, guid: f1b31373b79cc1449bf5b3dc9311a895, type: 3}
+  leverPivot: {fileID: 0}
+  pullRotationOffset: {x: 0, y: 0, z: 45}
+  animSpeed: 8
+  resetDelay: 1
 --- !u!1 &228319851
 GameObject:
   m_ObjectHideFlags: 0
@@ -13201,7 +13209,7 @@ GameObject:
   - component: {fileID: 235028475}
   - component: {fileID: 235028477}
   - component: {fileID: 235028476}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13321,7 +13329,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 15
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &235503162
 Transform:
   m_ObjectHideFlags: 0
@@ -14122,7 +14132,7 @@ GameObject:
   - component: {fileID: 245625959}
   - component: {fileID: 245625961}
   - component: {fileID: 245625960}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14573,7 +14583,7 @@ GameObject:
   - component: {fileID: 257519088}
   - component: {fileID: 257519090}
   - component: {fileID: 257519089}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: AKCEPTUJ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16212,7 +16222,7 @@ GameObject:
   - component: {fileID: 298260760}
   - component: {fileID: 298260762}
   - component: {fileID: 298260761}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DZIURA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16302,7 +16312,7 @@ GameObject:
   - component: {fileID: 298973702}
   - component: {fileID: 298973704}
   - component: {fileID: 298973703}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DZIURA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16462,7 +16472,7 @@ GameObject:
   - component: {fileID: 301573218}
   - component: {fileID: 301573217}
   m_Layer: 0
-  m_Name: Pokoj8
+  m_Name: Pokoj9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16928,7 +16938,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &308855998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17543,7 +17555,7 @@ GameObject:
   - component: {fileID: 314259131}
   - component: {fileID: 314259130}
   - component: {fileID: 314259129}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stos_monet_20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17682,7 +17694,7 @@ GameObject:
   - component: {fileID: 317644466}
   - component: {fileID: 317644465}
   m_Layer: 0
-  m_Name: Pokoj6
+  m_Name: Pokoj7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17924,7 +17936,7 @@ GameObject:
   - component: {fileID: 320564312}
   - component: {fileID: 320564314}
   - component: {fileID: 320564313}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18014,7 +18026,7 @@ GameObject:
   - component: {fileID: 324834183}
   - component: {fileID: 324834185}
   - component: {fileID: 324834184}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18195,7 +18207,7 @@ GameObject:
   - component: {fileID: 327460328}
   - component: {fileID: 327460330}
   - component: {fileID: 327460329}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19196,7 +19208,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &343880167
 Transform:
   m_ObjectHideFlags: 0
@@ -19487,7 +19501,7 @@ GameObject:
   - component: {fileID: 344165985}
   - component: {fileID: 344165984}
   - component: {fileID: 344165983}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_WYCZYSC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19692,7 +19706,7 @@ GameObject:
   - component: {fileID: 347162170}
   - component: {fileID: 347162169}
   - component: {fileID: 347162168}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20201,7 +20215,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &351640113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22145,7 +22161,7 @@ GameObject:
   - component: {fileID: 379972812}
   - component: {fileID: 379972814}
   - component: {fileID: 379972813}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24147,7 +24163,7 @@ GameObject:
   - component: {fileID: 435084052}
   - component: {fileID: 435084051}
   - component: {fileID: 435084050}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24317,7 +24333,7 @@ GameObject:
   - component: {fileID: 437171214}
   - component: {fileID: 437171216}
   - component: {fileID: 437171215}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24865,7 +24881,7 @@ GameObject:
   - component: {fileID: 446113016}
   - component: {fileID: 446113018}
   - component: {fileID: 446113017}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wyswietlacz
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27548,7 +27564,7 @@ GameObject:
   - component: {fileID: 497724883}
   - component: {fileID: 497724885}
   - component: {fileID: 497724884}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28823,7 +28839,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &521136288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29222,7 +29240,7 @@ GameObject:
   - component: {fileID: 529021419}
   - component: {fileID: 529021421}
   - component: {fileID: 529021420}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WYSWIETLACZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29313,7 +29331,7 @@ GameObject:
   - component: {fileID: 529787545}
   - component: {fileID: 529787547}
   - component: {fileID: 529787546}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29888,7 +29906,7 @@ GameObject:
   - component: {fileID: 534143487}
   - component: {fileID: 534143489}
   - component: {fileID: 534143488}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30302,7 +30320,7 @@ GameObject:
   - component: {fileID: 540400742}
   - component: {fileID: 540400744}
   - component: {fileID: 540400743}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WYSWIETLACZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32554,7 +32572,7 @@ GameObject:
   - component: {fileID: 576297515}
   - component: {fileID: 576297517}
   - component: {fileID: 576297516}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_1.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32675,7 +32693,7 @@ GameObject:
   - component: {fileID: 577387940}
   - component: {fileID: 577387942}
   - component: {fileID: 577387941}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: AKCEPTUJ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33395,7 +33413,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &586050458
 Transform:
   m_ObjectHideFlags: 0
@@ -34499,7 +34519,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &600872469
 Transform:
   m_ObjectHideFlags: 0
@@ -35811,7 +35833,7 @@ GameObject:
   - component: {fileID: 626543778}
   - component: {fileID: 626543780}
   - component: {fileID: 626543779}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WYSWIETLACZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36601,7 +36623,7 @@ GameObject:
   - component: {fileID: 638929275}
   - component: {fileID: 638929277}
   - component: {fileID: 638929276}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_50
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37605,7 +37627,7 @@ GameObject:
   - component: {fileID: 664818298}
   - component: {fileID: 664818300}
   - component: {fileID: 664818299}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38082,7 +38104,7 @@ GameObject:
   - component: {fileID: 679114399}
   - component: {fileID: 679114401}
   - component: {fileID: 679114400}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39257,7 +39279,7 @@ GameObject:
   - component: {fileID: 698302454}
   - component: {fileID: 698302453}
   - component: {fileID: 698302452}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stos_monet_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39633,7 +39655,7 @@ GameObject:
   - component: {fileID: 705937110}
   - component: {fileID: 705937112}
   - component: {fileID: 705937111}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: komunikat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45521,7 +45543,7 @@ GameObject:
   - component: {fileID: 719926775}
   - component: {fileID: 719926777}
   - component: {fileID: 719926776}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LAMPKA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47062,7 +47084,7 @@ GameObject:
   - component: {fileID: 756010287}
   - component: {fileID: 756010286}
   - component: {fileID: 756010285}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48454,7 +48476,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &786698611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49801,7 +49825,7 @@ GameObject:
   - component: {fileID: 811400311}
   - component: {fileID: 811400313}
   - component: {fileID: 811400312}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_10.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50117,7 +50141,7 @@ GameObject:
   - component: {fileID: 822555694}
   - component: {fileID: 822555696}
   - component: {fileID: 822555695}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50712,7 +50736,7 @@ GameObject:
   - component: {fileID: 837478341}
   - component: {fileID: 837478343}
   - component: {fileID: 837478342}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52410,7 +52434,7 @@ GameObject:
   - component: {fileID: 870961803}
   - component: {fileID: 870961805}
   - component: {fileID: 870961804}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52590,7 +52614,7 @@ GameObject:
   - component: {fileID: 875424621}
   - component: {fileID: 875424623}
   - component: {fileID: 875424622}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_50.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53559,7 +53583,7 @@ GameObject:
   - component: {fileID: 894057592}
   - component: {fileID: 894057594}
   - component: {fileID: 894057593}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_10.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53739,7 +53763,7 @@ GameObject:
   - component: {fileID: 897865265}
   - component: {fileID: 897865267}
   - component: {fileID: 897865266}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54764,7 +54788,7 @@ GameObject:
   - component: {fileID: 922803129}
   - component: {fileID: 922803128}
   - component: {fileID: 922803127}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stos_monet_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56493,7 +56517,7 @@ GameObject:
   - component: {fileID: 961099078}
   - component: {fileID: 961099080}
   - component: {fileID: 961099079}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56995,7 +57019,7 @@ GameObject:
   - component: {fileID: 970360519}
   - component: {fileID: 970360521}
   - component: {fileID: 970360520}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58952,7 +58976,7 @@ MonoBehaviour:
   maxDistance: 20
   interactableLayer:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 4294967295
   rayOrigin: {fileID: 977907390}
   mouseSensitivity: 0.1
   scrollSpeed: 3
@@ -60462,7 +60486,7 @@ GameObject:
   - component: {fileID: 1028143587}
   - component: {fileID: 1028143589}
   - component: {fileID: 1028143588}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62312,7 +62336,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &1067500593
 Transform:
   m_ObjectHideFlags: 0
@@ -65627,7 +65653,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1083328583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66440,7 +66468,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1089098947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66621,7 +66651,7 @@ GameObject:
   - component: {fileID: 1090513272}
   - component: {fileID: 1090513274}
   - component: {fileID: 1090513273}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LAMPKA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66892,7 +66922,7 @@ GameObject:
   - component: {fileID: 1096190316}
   - component: {fileID: 1096190318}
   - component: {fileID: 1096190317}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: komunikat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68392,7 +68422,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1111763216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68659,7 +68691,7 @@ GameObject:
   - component: {fileID: 1113852802}
   - component: {fileID: 1113852804}
   - component: {fileID: 1113852803}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: AKCEPTUJ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69019,7 +69051,7 @@ GameObject:
   - component: {fileID: 1116524206}
   - component: {fileID: 1116524208}
   - component: {fileID: 1116524207}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wyswietlacz
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72084,7 +72116,7 @@ GameObject:
   - component: {fileID: 1156287843}
   - component: {fileID: 1156287845}
   - component: {fileID: 1156287844}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_1.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72605,7 +72637,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 35
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1167498333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74386,7 +74420,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1178464530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74567,7 +74603,7 @@ GameObject:
   - component: {fileID: 1180889471}
   - component: {fileID: 1180889473}
   - component: {fileID: 1180889472}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WYSWIETLACZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74853,7 +74889,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &1186060355
 Transform:
   m_ObjectHideFlags: 0
@@ -75377,7 +75415,7 @@ GameObject:
   - component: {fileID: 1197862155}
   - component: {fileID: 1197862157}
   - component: {fileID: 1197862156}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76448,7 +76486,7 @@ GameObject:
   - component: {fileID: 1220773856}
   - component: {fileID: 1220773858}
   - component: {fileID: 1220773857}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_1.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76628,7 +76666,7 @@ GameObject:
   - component: {fileID: 1228306661}
   - component: {fileID: 1228306663}
   - component: {fileID: 1228306662}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: OBUDOWA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78376,7 +78414,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &1254609685
 Transform:
   m_ObjectHideFlags: 0
@@ -78665,7 +78705,7 @@ GameObject:
   - component: {fileID: 1259327881}
   - component: {fileID: 1259327883}
   - component: {fileID: 1259327882}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_5.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79479,7 +79519,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1276129091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79921,7 +79963,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &1279830559
 Transform:
   m_ObjectHideFlags: 0
@@ -80645,7 +80689,7 @@ GameObject:
   - component: {fileID: 1287540039}
   - component: {fileID: 1287540041}
   - component: {fileID: 1287540040}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wyswietlacz
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81039,7 +81083,7 @@ GameObject:
   - component: {fileID: 1294276802}
   - component: {fileID: 1294276804}
   - component: {fileID: 1294276803}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81129,7 +81173,7 @@ GameObject:
   - component: {fileID: 1295206735}
   - component: {fileID: 1295206737}
   - component: {fileID: 1295206736}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DZIURA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81219,7 +81263,7 @@ GameObject:
   - component: {fileID: 1296777275}
   - component: {fileID: 1296777277}
   - component: {fileID: 1296777276}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82042,7 +82086,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1311989520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82334,7 +82380,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1316183652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82544,7 +82592,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 10
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1316504024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83567,7 +83617,7 @@ GameObject:
   - component: {fileID: 1328342168}
   - component: {fileID: 1328342170}
   - component: {fileID: 1328342169}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -83655,8 +83705,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1328438095}
-  - component: {fileID: 1328438097}
-  - component: {fileID: 1328438096}
   m_Layer: 0
   m_Name: pipe_orangedark_verticalcorner
   m_TagString: Untagged
@@ -83676,66 +83724,10 @@ Transform:
   m_LocalPosition: {x: 0.61499995, y: 2.241, z: 0.99600494}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1643246991}
   m_Father: {fileID: 1088463191}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!23 &1328438096
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328438094}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 24a25ef35f0bd684091bec49a16bb472, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1328438097
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328438094}
-  m_Mesh: {fileID: -8495529462307193790, guid: e79f0179f33baf841b228409a6c70b53, type: 3}
 --- !u!1 &1330171247
 GameObject:
   m_ObjectHideFlags: 0
@@ -83747,7 +83739,7 @@ GameObject:
   - component: {fileID: 1330171248}
   - component: {fileID: 1330171250}
   - component: {fileID: 1330171249}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LAMPKA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85033,7 +85025,7 @@ GameObject:
   - component: {fileID: 1341791574}
   - component: {fileID: 1341791576}
   - component: {fileID: 1341791575}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: komunikat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85718,7 +85710,7 @@ GameObject:
   - component: {fileID: 1350215723}
   - component: {fileID: 1350215725}
   - component: {fileID: 1350215724}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: AKCEPTUJ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86348,7 +86340,7 @@ GameObject:
   - component: {fileID: 1355029331}
   - component: {fileID: 1355029333}
   - component: {fileID: 1355029332}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86867,7 +86859,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1364292017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87048,7 +87042,7 @@ GameObject:
   - component: {fileID: 1364504805}
   - component: {fileID: 1364504807}
   - component: {fileID: 1364504806}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_50.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87577,7 +87571,7 @@ GameObject:
   - component: {fileID: 1367514406}
   - component: {fileID: 1367514408}
   - component: {fileID: 1367514407}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87714,7 +87708,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &1368122098
 Transform:
   m_ObjectHideFlags: 0
@@ -88060,7 +88056,7 @@ GameObject:
   - component: {fileID: 1369850862}
   - component: {fileID: 1369850864}
   - component: {fileID: 1369850863}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DZIURA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -88837,7 +88833,7 @@ GameObject:
   - component: {fileID: 1387405008}
   - component: {fileID: 1387405007}
   - component: {fileID: 1387405006}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stos_monet_50
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90404,7 +90400,7 @@ GameObject:
   - component: {fileID: 1430366310}
   - component: {fileID: 1430366309}
   m_Layer: 0
-  m_Name: Pokoj3
+  m_Name: Pokoj4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -90905,7 +90901,7 @@ GameObject:
   - component: {fileID: 1432909543}
   - component: {fileID: 1432909545}
   - component: {fileID: 1432909544}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_50.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -91942,7 +91938,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1449997829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92045,7 +92043,7 @@ GameObject:
   - component: {fileID: 1450129191}
   - component: {fileID: 1450129193}
   - component: {fileID: 1450129192}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92136,7 +92134,7 @@ GameObject:
   - component: {fileID: 1450150901}
   - component: {fileID: 1450150900}
   m_Layer: 0
-  m_Name: Pokoj1
+  m_Name: Pokoj2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -95039,7 +95037,7 @@ GameObject:
   - component: {fileID: 1500170222}
   - component: {fileID: 1500170224}
   - component: {fileID: 1500170223}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -95466,7 +95464,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1505169526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96226,7 +96226,7 @@ GameObject:
   - component: {fileID: 1514045087}
   - component: {fileID: 1514045089}
   - component: {fileID: 1514045088}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wyswietlacz
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99464,7 +99464,7 @@ GameObject:
   - component: {fileID: 1576027701}
   - component: {fileID: 1576027703}
   - component: {fileID: 1576027702}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_20.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99796,7 +99796,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1581423523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100394,7 +100396,7 @@ GameObject:
   - component: {fileID: 1595774277}
   - component: {fileID: 1595774279}
   - component: {fileID: 1595774278}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_10.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100484,7 +100486,7 @@ GameObject:
   - component: {fileID: 1600224546}
   - component: {fileID: 1600224548}
   - component: {fileID: 1600224547}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_1.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100574,7 +100576,7 @@ GameObject:
   - component: {fileID: 1602120340}
   - component: {fileID: 1602120342}
   - component: {fileID: 1602120341}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LAMPKA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101726,7 +101728,7 @@ GameObject:
   - component: {fileID: 1626770047}
   - component: {fileID: 1626770049}
   - component: {fileID: 1626770048}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101968,7 +101970,7 @@ GameObject:
   - component: {fileID: 1631317845}
   - component: {fileID: 1631317847}
   - component: {fileID: 1631317846}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_10.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102493,6 +102495,80 @@ Transform:
   - {fileID: 351012611}
   m_Father: {fileID: 2130962177}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1643246990
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1328438095}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.063
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.095
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+      propertyPath: m_Name
+      value: rura
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+--- !u!4 &1643246991 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 82412c70f0c331c4fb5cb4e329a9b51f, type: 3}
+  m_PrefabInstance: {fileID: 1643246990}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1643384803
 GameObject:
   m_ObjectHideFlags: 0
@@ -103454,7 +103530,7 @@ GameObject:
   - component: {fileID: 1669127372}
   - component: {fileID: 1669127374}
   - component: {fileID: 1669127373}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: OBUDOWA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103607,7 +103683,7 @@ GameObject:
   - component: {fileID: 1672519624}
   - component: {fileID: 1672519626}
   - component: {fileID: 1672519625}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103903,7 +103979,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!114 &1673944130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104218,7 +104296,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &1675507967
 Transform:
   m_ObjectHideFlags: 0
@@ -104567,7 +104647,7 @@ GameObject:
   - component: {fileID: 1679993596}
   - component: {fileID: 1679993595}
   - component: {fileID: 1679993594}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_WYCZYSC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105366,7 +105446,7 @@ GameObject:
   - component: {fileID: 1691544459}
   - component: {fileID: 1691544461}
   - component: {fileID: 1691544460}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105903,7 +105983,7 @@ GameObject:
   - component: {fileID: 1701513309}
   - component: {fileID: 1701513311}
   - component: {fileID: 1701513310}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107228,7 +107308,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 30
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &1743287810
 Transform:
   m_ObjectHideFlags: 0
@@ -108299,7 +108381,7 @@ GameObject:
   - component: {fileID: 1752186872}
   - component: {fileID: 1752186874}
   - component: {fileID: 1752186873}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: OBUDOWA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108390,7 +108472,7 @@ GameObject:
   - component: {fileID: 1755532988}
   - component: {fileID: 1755532990}
   - component: {fileID: 1755532989}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -114323,7 +114405,7 @@ GameObject:
   - component: {fileID: 1794033733}
   - component: {fileID: 1794033732}
   - component: {fileID: 1794033731}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stos_monet_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -115865,7 +115947,7 @@ GameObject:
   - component: {fileID: 1817963667}
   - component: {fileID: 1817963666}
   - component: {fileID: 1817963665}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_WYCZYSC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116842,7 +116924,7 @@ GameObject:
   - component: {fileID: 1835831537}
   - component: {fileID: 1835831539}
   - component: {fileID: 1835831538}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -118331,7 +118413,7 @@ GameObject:
   - component: {fileID: 1859555469}
   - component: {fileID: 1859555468}
   m_Layer: 0
-  m_Name: Pokoj2
+  m_Name: Pokoj3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -120231,7 +120313,7 @@ GameObject:
   - component: {fileID: 1911077079}
   - component: {fileID: 1911077081}
   - component: {fileID: 1911077080}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: komunikat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120901,7 +120983,7 @@ GameObject:
   - component: {fileID: 1937312709}
   - component: {fileID: 1937312708}
   m_Layer: 0
-  m_Name: Pokoj4
+  m_Name: Pokoj5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -120960,7 +121042,7 @@ MonoBehaviour:
     unlockDelaySeconds: 0
   - hintTitle: "Prawdopodobie\u0144stwo klasyczne: Przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "W urnie jest <b>10 \u017Ceton\xF3w</b>: 3 z\u0142ote i 7 srebrnych. Losujemy dwa \u017Cetony po kolei (bez zwracania). Jakie jest prawdopodobie\u0144stwo wylosowania <b>dw\xF3ch srebrnych z rz\u0119du</b>?\r\n\r\n<b>Krok 1 (wszystkie mo\u017Cliwo\u015Bci |\u03A9|):</b>\r\nPierwszy \u017Ceton wybieramy na 10 sposob\xF3w, a drugi na 9 sposob\xF3w:\r\n<b>|\u03A9| = 10 \xB7 9 = 90</b>\r\n\r\n<b>Krok 2 (wyniki sprzyjaj\u0105ce |A|):</b>\r\nPierwszy srebrny wybieramy spo\u015Br\xF3d 7, a drugi spo\u015Br\xF3d 6 pozosta\u0142ych:\r\n<b>|A| = 7 \xB7 6 = 42</b>\r\n\r\n<b>Wynik:</b> P(A) = 42 / 90 = <color=#00FF00><b>7/15 (ok. 46,7%)</b></color>"
+    content: "W urnie jest <b>10 \u017Ceton\xF3w</b>: 3 z\u0142ote i 7 srebrnych. Losujemy dwa \u017Cetony po kolei (bez zwracania). Jakie jest prawdopodobie\u0144stwo wylosowania <b>dw\xF3ch srebrnych z rz\u0119du</b>?\r\n<b>Krok 1 (wszystkie mo\u017Cliwo\u015Bci |\u03A9|):</b>\r\nPierwszy \u017Ceton wybieramy na 10 sposob\xF3w, a drugi na 9 sposob\xF3w:\r\n<b>|\u03A9| = 10 \xB7 9 = 90</b>\r\n<b>Krok 2 (wyniki sprzyjaj\u0105ce |A|):</b>\r\nPierwszy srebrny wybieramy spo\u015Br\xF3d 7, a drugi spo\u015Br\xF3d 6 pozosta\u0142ych:\r\n<b>|A| = 7 \xB7 6 = 42</b>\r\n<b>Wynik:</b> P(A) = 42 / 90 = <color=#00FF00><b>7/15 (ok. 46,7%)</b></color>"
     unlockDelaySeconds: 0
   - hintTitle: 'Odchylenie standardowe: Co to jest?'
     hintImage: {fileID: 0}
@@ -124347,7 +124429,7 @@ GameObject:
   - component: {fileID: 1946752553}
   - component: {fileID: 1946752555}
   - component: {fileID: 1946752554}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_5.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124900,7 +124982,7 @@ GameObject:
   - component: {fileID: 1955798552}
   - component: {fileID: 1955798554}
   - component: {fileID: 1955798553}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126565,7 +126647,7 @@ GameObject:
   - component: {fileID: 1981624388}
   - component: {fileID: 1981624387}
   - component: {fileID: 1981624386}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_WYCZYSC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128024,7 +128106,7 @@ GameObject:
   - component: {fileID: 2016650752}
   - component: {fileID: 2016650754}
   - component: {fileID: 2016650753}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128114,7 +128196,7 @@ GameObject:
   - component: {fileID: 2017599538}
   - component: {fileID: 2017599540}
   - component: {fileID: 2017599539}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: OBUDOWA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128266,7 +128348,9 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   boundaryAction: 1
   maxDistanceFromSpawn: 20
-  smoothFollowSpeed: 20
+  followSpeed: 15
+  maxFollowVelocity: 20
+  rotationSpeed: 15
 --- !u!4 &2019412395
 Transform:
   m_ObjectHideFlags: 0
@@ -128519,7 +128603,7 @@ GameObject:
   - component: {fileID: 2020008156}
   - component: {fileID: 2020008158}
   - component: {fileID: 2020008157}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -130685,7 +130769,7 @@ GameObject:
   - component: {fileID: 2052689439}
   - component: {fileID: 2052689438}
   m_Layer: 0
-  m_Name: Pokoj7
+  m_Name: Pokoj8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -130808,7 +130892,7 @@ GameObject:
   - component: {fileID: 2055423752}
   - component: {fileID: 2055423754}
   - component: {fileID: 2055423753}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133943,7 +134027,7 @@ GameObject:
   - component: {fileID: 2078350233}
   - component: {fileID: 2078350235}
   - component: {fileID: 2078350234}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134208,6 +134292,10 @@ MonoBehaviour:
   machineIndex: 1
   s_pullSound: {fileID: 8300000, guid: a9a9618c7eae68d46863d29ed4b65d52, type: 3}
   f_pullSound: {fileID: 8300000, guid: f1b31373b79cc1449bf5b3dc9311a895, type: 3}
+  leverPivot: {fileID: 0}
+  pullRotationOffset: {x: 0, y: 0, z: 45}
+  animSpeed: 8
+  resetDelay: 1
 --- !u!65 &2080962854
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -135828,7 +135916,7 @@ GameObject:
   - component: {fileID: 2118140853}
   - component: {fileID: 2118140855}
   - component: {fileID: 2118140854}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NOMINAL_G.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136246,7 +136334,7 @@ GameObject:
   - component: {fileID: 2128442263}
   - component: {fileID: 2128442265}
   - component: {fileID: 2128442264}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136459,7 +136547,7 @@ GameObject:
   - component: {fileID: 2129781111}
   - component: {fileID: 2129781113}
   - component: {fileID: 2129781112}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MONETA_20.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136550,7 +136638,7 @@ GameObject:
   - component: {fileID: 2130962176}
   - component: {fileID: 2130962175}
   m_Layer: 0
-  m_Name: Pokoj0
+  m_Name: Pokoj1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -137212,7 +137300,7 @@ GameObject:
   - component: {fileID: 2139079763}
   - component: {fileID: 2139079762}
   - component: {fileID: 2139079761}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PRZYCISK_ZATWIERDZ
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -16,10 +16,14 @@ public class GrabbableObject : NetworkBehaviour, IInteractable
         Despawn
     }
 
+    [Header("Boundary")]
     [SerializeField] private BoundaryAction boundaryAction = BoundaryAction.Reset;
     [SerializeField] private float maxDistanceFromSpawn = 10.0f;
 
-    [SerializeField] private float smoothFollowSpeed = 20f;
+    [Header("Physics Follow")]
+    [SerializeField] private float followSpeed = 15f;
+    [SerializeField] private float maxFollowVelocity = 20f;
+    [SerializeField] private float rotationSpeed = 15f;
 
     private Rigidbody rb;
     private Transform pointerTransform;
@@ -27,6 +31,9 @@ public class GrabbableObject : NetworkBehaviour, IInteractable
     private Quaternion initialRotationOffset;
     private bool isGrabbed = false;
     private bool isResettable = true;
+
+    private bool originalUseGravity;
+    private CollisionDetectionMode originalCollisionMode;
 
     private Vector3 initialPosition;
     private Quaternion initialRotation;
@@ -36,6 +43,8 @@ public class GrabbableObject : NetworkBehaviour, IInteractable
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        originalUseGravity = rb.useGravity;
+        originalCollisionMode = rb.collisionDetectionMode;
     }
 
     public override void OnNetworkSpawn()
@@ -47,17 +56,39 @@ public class GrabbableObject : NetworkBehaviour, IInteractable
         }
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (!IsServer) return;
 
         if (isGrabbed && pointerTransform != null)
         {
+            // 1. P³ynne pod¹¿anie za pozycj¹ z zachowaniem kolizji
             Vector3 targetPosition = pointerTransform.position + (pointerTransform.forward * grabDistance);
-            Quaternion targetRotation = pointerTransform.rotation * initialRotationOffset;
+            Vector3 positionDelta = targetPosition - rb.position;
 
-            transform.position = Vector3.Lerp(transform.position, targetPosition, Time.deltaTime * smoothFollowSpeed);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * smoothFollowSpeed);
+            Vector3 desiredVelocity = positionDelta * followSpeed;
+            if (desiredVelocity.magnitude > maxFollowVelocity)
+            {
+                desiredVelocity = desiredVelocity.normalized * maxFollowVelocity;
+            }
+            rb.linearVelocity = desiredVelocity;
+
+            // 2. P³ynne pod¹¿anie za rotacj¹ z zachowaniem kolizji
+            Quaternion targetRotation = pointerTransform.rotation * initialRotationOffset;
+            Quaternion rotationDelta = targetRotation * Quaternion.Inverse(rb.rotation);
+
+            rotationDelta.ToAngleAxis(out float angleInDegrees, out Vector3 rotationAxis);
+            if (angleInDegrees > 180f) angleInDegrees -= 360f;
+
+            if (Mathf.Abs(angleInDegrees) > 0.1f && !float.IsNaN(rotationAxis.x))
+            {
+                Vector3 angularDisplacement = rotationAxis.normalized * (angleInDegrees * Mathf.Deg2Rad);
+                rb.angularVelocity = angularDisplacement * rotationSpeed;
+            }
+            else
+            {
+                rb.angularVelocity = Vector3.zero;
+            }
         }
 
         CheckBoundaryDistance();
@@ -119,8 +150,11 @@ public class GrabbableObject : NetworkBehaviour, IInteractable
         pointerTransform = pointer;
         grabDistance = distance;
 
-        initialRotationOffset = Quaternion.Inverse(pointer.rotation) * transform.rotation;
-        rb.isKinematic = true;
+        initialRotationOffset = Quaternion.Inverse(pointer.rotation) * rb.rotation;
+
+        rb.isKinematic = false;
+        rb.useGravity = false;
+        rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
 
         OnGrabbed?.Invoke();
     }
@@ -138,12 +172,13 @@ public class GrabbableObject : NetworkBehaviour, IInteractable
 
         isGrabbed = false;
         pointerTransform = null;
-        rb.isKinematic = false;
+
+        rb.useGravity = originalUseGravity;
+        rb.collisionDetectionMode = originalCollisionMode;
 
         OnDropped?.Invoke();
     }
 
-    // Wizualizacja zasiêgu w edytorze Unity
     private void OnDrawGizmosSelected()
     {
         if (boundaryAction == BoundaryAction.None) return;
