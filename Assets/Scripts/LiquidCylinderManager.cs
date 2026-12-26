@@ -132,9 +132,9 @@ public class LiquidCylinderManager : NetworkBehaviour
 
         var d = prebakedSets[idx];
         syncedNote.Value = $"Wys³aliœmy zapytania do trzech sektorów. System losuje sektor z prawdopodobieñstwem:\n\n" +
-                           $"• <b>Sektor A (Czerwony)</b>: {d.probA}% (wadliwe: {d.defectA}%)\n" +
-                           $"• <b>Sektor B (Niebieski)</b>: {d.probB}% (wadliwe: {d.defectB}%)\n" +
-                           $"• <b>Sektor C (Zielony)</b>: {d.probC}% (wadliwe: {d.defectC}%)\n\n" +
+                           $"• <b>sektor A (Czerwony)</b>: {d.probA}% (wadliwe: {d.defectA}%)\n" +
+                           $"• <b>sektor B (Niebieski)</b>: {d.probB}% (wadliwe: {d.defectB}%)\n" +
+                           $"• <b>sektor C (Zielony)</b>: {d.probC}% (wadliwe: {d.defectC}%)\n\n" +
                            $"Oblicz ca³kowite prawdopodobieñstwo wylosowania wadliwego ¿etonu. " +
                            $"Ustaw poziom w promilach na cylindrach ciœnienia i przekrêæ zawór bezpieczeñstwa.";
 

@@ -111,7 +111,7 @@ public class KeypadManager : NetworkBehaviour
 
         // 3. Budowanie tekstu tablicy wyników
         StringBuilder sb = new StringBuilder();
-        sb.AppendLine("<b>== WYNIKI TURNIEJU (TOP 20) ==</b>");
+        sb.AppendLine("<b>WYNIKI TURNIEJU (TOP 20)</b>");
         for (int i = 0; i < scores.Count; i++)
         {
             sb.AppendLine($"#{20 - i:D2} - {scores[i]} pkt");
@@ -119,7 +119,7 @@ public class KeypadManager : NetworkBehaviour
         SyncedLeaderboardText.Value = sb.ToString();
 
         // 4. Komunikat na drzwiach
-        SyncedDoorRiddleText.Value = $"Wstêp tylko dla gracza, którego wynik znajduje siê w <b>{chosenPercentile}.</b> centylu. WprowadŸ minimalny wymagany wynik.";
+        SyncedDoorRiddleText.Value = $"Wstêp tylko dla gracza, którego wynik znajduje siê w <b>{chosenPercentile}</b> centylu. WprowadŸ minimalny wymagany wynik.";
     }
 
     public void OnKeypadDigitPressed(int digit)
@@ -179,7 +179,6 @@ public class KeypadManager : NetworkBehaviour
                 IsDoorUnlocked.Value = true;
                 SyncedFeedbackText.Value = "<color=green>Odblokowano Drzwi</color>";
                 PlayAudio(2);
-                Debug.Log("[PercentilePuzzle] Drzwi odblokowane!");
             }
             else
             {

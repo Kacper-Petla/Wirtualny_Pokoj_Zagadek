@@ -21,6 +21,10 @@ public class CardManager : NetworkBehaviour
 
     [SerializeField] private GameObject keyItem;
 
+    [Header("R_Audio")]
+    [SerializeField] private AudioSource r_audioSource;
+    [SerializeField] private AudioClip[] sounds = new AudioClip[1];
+
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip successSound;
@@ -37,7 +41,7 @@ public class CardManager : NetworkBehaviour
         },
         new ConditionalRiddleData
         {
-            riddleDescription = "Wylosowa³em jedn¹ z 52 klasycznych kart. Wiem na pewno, ¿e to <b>figura lub As</b> (Walet, Dama, Król, As).\n" +
+            riddleDescription = "Wylosowa³em jedn¹ z 52 klasycznych kart. Zdradzê Ci sekret... to na pewno jest <b>figura lub As</b> (Walet, Dama, Król, As).\n" +
                                 "Jakie jest prawdopodobieñstwo, ¿e karta le¿¹ca przed Tob¹ to <b>As Pik</b>?\n\n" +
                                 "U³ó¿ na stole karty pomocnicze sumuj¹ce siê do <b>mianownika</b> u³amka.",
             expectedDenominator = 16
@@ -51,7 +55,7 @@ public class CardManager : NetworkBehaviour
         },
         new ConditionalRiddleData
         {
-            riddleDescription = "Wylosowa³em jedn¹ z 52 klasycznych kart. To na pewno <b>czerwona figura</b> (Walet, Dama lub Król w kolorze Kier/Karo).\n" +
+            riddleDescription = "Wylosowa³em jedn¹ z 52 klasycznych kart. Zdradzê Ci sekret... to na pewno <b>czerwona figura</b> (Walet, Dama lub Król w kolorze Kier/Karo).\n" +
                                 "Jakie jest prawdopodobieñstwo, ¿e karta le¿¹ca przed Tob¹ to <b>Walet Kier</b>?\n\n" +
                                 "U³ó¿ na stole karty pomocnicze sumuj¹ce siê do <b>mianownika</b> u³amka.",
             expectedDenominator = 6
@@ -118,6 +122,8 @@ public class CardManager : NetworkBehaviour
         {
             syncedFeedbackText.Value = "<color=yellow>U³ó¿ odpowiedni¹ sumê kart i naciœnij przycisk.</color>";
             syncedRiddleText.Value = prebakedRiddles[selectedRiddleIndex.Value].riddleDescription;
+
+            PlaySound(0);
         }
     }
 
@@ -179,5 +185,19 @@ public class CardManager : NetworkBehaviour
         if (audioSource == null) return;
         if (soundId == 1 && successSound != null) audioSource.PlayOneShot(successSound);
         else if (soundId == 2 && errorSound != null) audioSource.PlayOneShot(errorSound);
+    }
+
+    private void PlaySound(int number)
+    {
+        if (GameManager.Instance == null || GameManager.Instance.AudioMode.Value != AudioMuteMode.MuteVoices)
+        {
+            if (r_audioSource == null) return;
+
+            if (sounds[number] != null)
+            {
+                r_audioSource.clip = sounds[number];
+                r_audioSource.Play();
+            }
+        }
     }
 }

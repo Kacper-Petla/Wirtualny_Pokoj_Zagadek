@@ -65,8 +65,8 @@ public class SlotManager : NetworkBehaviour
     private int[] targetCode1 = new int[3];
     private int[] targetCode2 = new int[3];
 
-    private string introDialogue1 = "<mark=#FFFFFF0F><color=white>Odkryłem, że ten automat ma ciekawą zasadę - jackpot można zdobyć, trafiając średnią arytmetyczną z 5 ostatnich wygranych!</color></mark>";
-    private string riddleDialogue1 = "<mark=#FFFFFF0F><color=white>Odkryłem, że ten automat ma ciekawą zasadę - jackpot można zdobyć, trafiając średnią arytmetyczną z 5 ostatnich wygranych!</color></mark>";
+    private string introDialogue1 = "<mark=#FFFFFF0F><color=white>Odkryłem, że ten automat ma ciekawą zasadę – jackpot można zdobyć, trafiając średnią arytmetyczną z 5 ostatnich wygranych!</color></mark>";
+    private string riddleDialogue1 = "<mark=#FFFFFF0F><color=white>Odkryłem, że ten automat ma ciekawą zasadę – jackpot można zdobyć, trafiając średnią arytmetyczną z 5 ostatnich wygranych!</color></mark>";
     private string introDialogue2 = "<mark=#FFFFFF0F><color=green>Wszędzie szukałem tej kartki, spisałem na niej, ile razy wypadła dana kombinacja na automacie po drugiej stronie, gdyż posiada podobną wadę, że jackpot to średnia wygranych, ale z całego dnia.</color></mark>";
     private string riddleDialogue2 = "<mark=#FFFFFF0F><color=white>Użyj mnożników z kartki i wygranych z tabliczki, by obliczyć średnią ważoną na drugim automacie.</color></mark>";
     private string successDialogue = "<mark=#FFFFFF0F><color=green>Niewiarygodne! To klucz do drzwi wyjściowych.</color></mark>";

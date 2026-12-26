@@ -2266,8 +2266,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 40466520}
-  - component: {fileID: 40466523}
-  - component: {fileID: 40466522}
   - component: {fileID: 40466521}
   m_Layer: 0
   m_Name: o2
@@ -2312,63 +2310,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &40466522
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 40466519}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &40466523
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 40466519}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &42344259
 GameObject:
   m_ObjectHideFlags: 0
@@ -8531,29 +8472,29 @@ MonoBehaviour:
   notebookSocket: {fileID: 1492296797}
   calculatorSocket: {fileID: 675570204}
   hintPages:
-  - hintTitle: "Warto\u015B\u0107 oczekiwana: Co to jest?"
+  - hintTitle: "Warto\u015B\u0107 oczekiwana: co to jest?"
     hintImage: {fileID: 0}
     content: "<b>Warto\u015B\u0107 oczekiwana E(X)</b> to \u015Brednia z warto\u015Bci, jakie mo\u017Ce przyj\u0105\u0107 zmienna losowa X, wa\u017Cona prawdopodobie\u0144stwami pojawiania si\u0119 tych warto\u015Bci w do\u015Bwiadczeniu losowym.\r\n\r\nJest to \u015Bredni wynik, jakiego mo\u017Cna si\u0119 spodziewa\u0107 przy wielokrotnym powtarzaniu tego do\u015Bwiadczenia."
     unlockDelaySeconds: 0
-  - hintTitle: "Warto\u015B\u0107 oczekiwana: Wz\xF3r"
+  - hintTitle: "Warto\u015B\u0107 oczekiwana: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Mno\u017Cymy ka\u017Cd\u0105 mo\u017Cliw\u0105 warto\u015B\u0107 (<b>x\u1D62</b>) przez prawdopodobie\u0144stwo jej wyst\u0105pienia (<b>p\u1D62</b>) i dodajemy wszystko do siebie:\r\n\r\n<color=#00E5FF><b>E(X) = x\u2081\xB7p\u2081 + x\u2082\xB7p\u2082 + ... + x\u2099\xB7p\u2099</b></color>\r\n\r\n\u2022 <b>x\u1D62</b> - warto\u015B\u0107 wygranej w danym przypadku\r\n\u2022 <b>p\u1D62</b> - prawdopodobie\u0144stwo tej wygranej (u\u0142amek lub procent)"
+    content: "Mno\u017Cymy ka\u017Cd\u0105 mo\u017Cliw\u0105 warto\u015B\u0107 (<b>x\u1D62</b>) przez prawdopodobie\u0144stwo jej wyst\u0105pienia (<b>p\u1D62</b>) i dodajemy wszystko do siebie:\r\n\r\n<color=#00E5FF><b>E(X) = x\u2081\xB7p\u2081 + x\u2082\xB7p\u2082 + ... + x\u2099\xB7p\u2099</b></color>\r\n\r\n\u2022 <b>x\u1D62</b> \u2013 warto\u015B\u0107 wygranej w danym przypadku\r\n\u2022 <b>p\u1D62</b> \u2013 prawdopodobie\u0144stwo tej wygranej (u\u0142amek lub procent)"
     unlockDelaySeconds: 0
-  - hintTitle: "Warto\u015B\u0107 oczekiwana: Przyk\u0142ad"
+  - hintTitle: "Warto\u015B\u0107 oczekiwana: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Zasady gry na automacie:\r\n\u2022 Szansa <b>1/4</b> na wygran\u0105 <b>20 monet</b>\r\n\u2022 Szansa <b>1/2</b> na wygran\u0105 <b>10 monet</b>\r\n\u2022 Szansa <b>1/4</b> na pusty los (<b>0 monet</b>)\r\n\r\n<b>Obliczenia:</b>\r\nE(X) = (20 \xB7 1/4) + (10 \xB7 1/2) + (0 \xB7 1/4)\r\nE(X) = 5 + 5 + 0 = <color=#00FF00><b>10 monet</b></color>"
+    content: "Zasady gry na automacie:\r\n\u2022 szansa <b>1/4</b> na wygran\u0105 <b>20 monet</b>\r\n\u2022 szansa <b>1/2</b> na wygran\u0105 <b>10 monet</b>\r\n\u2022 szansa <b>1/4</b> na pusty los (<b>0 monet</b>)\r\n\r\n<b>Obliczenia:</b>\r\nE(X) = (20 \xB7 1/4) + (10 \xB7 1/2) + (0 \xB7 1/4)\r\nE(X) = 5 + 5 + 0 = <color=#00FF00><b>10 monet</b></color>"
     unlockDelaySeconds: 0
-  - hintTitle: 'Skala centylowa: Co to jest?'
+  - hintTitle: 'Skala centylowa: co to jest?'
     hintImage: {fileID: 0}
-    content: "<b>Centyl (percentyl)</b> informuje, jaki procent wszystkich wynik\xF3w w grupie jest <b>mniejszy lub r\xF3wny</b> danej warto\u015Bci.\r\n\r\nNa przyk\u0142ad <b>80. centyl</b> oznacza wynik, od kt\xF3rego <b>80%</b> wszystkich wynik\xF3w w grupie jest gorszych lub takich samych."
+    content: "<b>Centyl (percentyl)</b> informuje, jaki procent wszystkich wynik\xF3w w grupie jest <b>mniejszy lub r\xF3wny</b> danej warto\u015Bci.\r\n\r\nNa przyk\u0142ad <b>80. centyl</b> oznacza wynik, od kt\xF3rego <b>80%</b> wszystkich wynik\xF3w w grupie jest mniejszych lub takich samych."
     unlockDelaySeconds: 0
-  - hintTitle: "Skala centylowa: Jak obliczy\u0107?"
+  - hintTitle: "Skala centylowa: jak obliczy\u0107?"
     hintImage: {fileID: 0}
-    content: "1. Uporz\u0105dkuj wszystkie wyniki <b>od najmniejszego do najwi\u0119kszego</b>.\r\n2. Oblicz, ile wynik\xF3w stanowi <b>k%</b> z ca\u0142ego zbioru (<b>n</b>):\r\n\r\n<color=#00E5FF><b>Pozycja = (k / 100) \xB7 n</b></color>\r\n(je\u015Bli wyjdzie u\u0142amek, zaokr\u0105glij w g\xF3r\u0119 do pe\u0142nej pozycji)\r\n\r\n<color=#FFD700>Warto pami\u0119ta\u0107:</color>\r\n\u2022  <b>25. centyl</b> = pierwszy kwartyl (Q1)\r\n\u2022  <b>50. centyl</b> = <b>mediana</b> (po\u0142owa wynik\xF3w)\r\n\u2022  <b>75. centyl</b> = trzeci kwartyl (Q3)"
+    content: "1. Uporz\u0105dkuj wszystkie wyniki <b>od najmniejszego do najwi\u0119kszego</b>.\r\n2. Oblicz, ile wynik\xF3w stanowi <b>k%</b> z ca\u0142ego zbioru (<b>n</b>):\r\n\r\n<color=#00E5FF><b>Pozycja = (k / 100) \xB7 n</b></color>\r\n(je\u015Bli wyjdzie u\u0142amek, zaokr\u0105glij w g\xF3r\u0119 do pe\u0142nej pozycji).\r\n\r\n<color=#FFD700>Warto pami\u0119ta\u0107:</color>\r\n\u2022  <b>25. centyl</b> = pierwszy kwartyl (Q1)\r\n\u2022  <b>50. centyl</b> = <b>mediana</b> (po\u0142owa wynik\xF3w)\r\n\u2022  <b>75. centyl</b> = trzeci kwartyl (Q3)"
     unlockDelaySeconds: 0
-  - hintTitle: "Skala centylowa: Przyk\u0142ad"
+  - hintTitle: "Skala centylowa: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Uporz\u0105dkowane wyniki 10 graczy:\r\n<b>10, 15, 20, 25, 30, 35, 40, <color=#00FF00>45</color>, 50, 60</b>\r\n\r\nSzukamy <b>80. centyla</b> (wyniku, od kt\xF3rego 80% graczy ma wynik mniejszy lub r\xF3wny):\r\n\u2022  Obliczamy pozycj\u0119: <b>80% z 10 = 8</b>.\r\n\u2022  Patrzymy na <b>8. wynik z kolei</b> - jest nim <color=#00FF00><b>45</b></color> (8 z 10 wynik\xF3w jest od niego mniejszych lub r\xF3wnych).\r\n\r\n<b>Wynik:</b> 80. centyl to <color=#00FF00><b>45</b></color>"
+    content: "Uporz\u0105dkowane wyniki 10 graczy:\r\n<b>10, 15, 20, 25, 30, 35, 40, <color=#00FF00>45</color>, 50, 60</b>\r\n\r\nSzukamy <b>80. centyla</b> (wyniku, od kt\xF3rego 80% graczy ma wynik mniejszy lub r\xF3wny):\r\n\u2022  obliczamy pozycj\u0119: <b>80% z 10 = 8</b>\r\n\u2022  patrzymy na <b>8. wynik z kolei</b> \u2013 jest nim <color=#00FF00><b>45</b></color> (8 z 10 wynik\xF3w jest od niego mniejszych lub r\xF3wnych)\r\n\r\n<b>Wynik:</b> 80. centyl to <color=#00FF00><b>45</b></color>."
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
@@ -16713,8 +16654,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 307442141}
-  - component: {fileID: 307442144}
-  - component: {fileID: 307442143}
   - component: {fileID: 307442142}
   m_Layer: 0
   m_Name: o4
@@ -16759,63 +16698,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &307442143
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 307442140}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &307442144
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 307442140}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &308855993
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17716,33 +17598,33 @@ MonoBehaviour:
   notebookSocket: {fileID: 1571715598}
   calculatorSocket: {fileID: 1492679870}
   hintPages:
-  - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: Co to jest?"
+  - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: co to jest?"
     hintImage: {fileID: 0}
     content: "<b>Twierdzenie o prawdopodobie\u0144stwie ca\u0142kowitym</b> pozwala obliczy\u0107 \u0142\u0105czn\u0105 szans\u0119 zaj\u015Bcia zdarzenia <b>A</b>, gdy wynik zale\u017Cy od kilku roz\u0142\u0105cznych scenariuszy (np. wyboru jednego z kilku \u017Ar\xF3de\u0142 lub maszyn).\r\n\r\nSumujemy szanse zaj\u015Bcia <b>A</b> w ka\u017Cdym scenariuszu, wa\u017C\u0105c je prawdopodobie\u0144stwem wyboru danego scenariusza."
     unlockDelaySeconds: 0
-  - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: Wz\xF3r"
+  - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Gdy mamy roz\u0142\u0105czne scenariusze <b>B\u2081, B\u2082, ..., B\u2099</b>, ca\u0142kowite prawdopodobie\u0144stwo zdarzenia <b>A</b> wynosi:\r\n\r\n<color=#00E5FF><b>P(A) = P(B\u2081)\xB7P(A|B\u2081) + P(B\u2082)\xB7P(A|B\u2082) + ... + P(B\u2099)\xB7P(A|B\u2099)</b></color>\r\n\r\n\u2022 <b>P(B\u1D62)</b> - szansa na wyb\xF3r danego sektora / maszyny\r\n\u2022 <b>P(A|B\u1D62)</b> - szansa na zdarzenie A w tym konkretnym sektorze"
+    content: "Gdy mamy roz\u0142\u0105czne scenariusze <b>B\u2081, B\u2082, ..., B\u2099</b>, ca\u0142kowite prawdopodobie\u0144stwo zdarzenia <b>A</b> wynosi:\r\n\r\n<color=#00E5FF><b>P(A) = P(B\u2081)\xB7P(A|B\u2081) + P(B\u2082)\xB7P(A|B\u2082) + ... + P(B\u2099)\xB7P(A|B\u2099)</b></color>\r\n\r\n\u2022 <b>P(B\u1D62)</b> \u2013 szansa na wyb\xF3r danego sektora / maszyny\r\n\u2022 <b>P(A|B\u1D62)</b> \u2013 szansa na zdarzenie A w tym konkretnym sektorze"
     unlockDelaySeconds: 0
-  - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: Przyk\u0142ad"
+  - hintTitle: "Prawdopodobie\u0144stwo ca\u0142kowite: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Dwie maszyny produkuj\u0105 \u017Cetony:\r\n\u2022 <b>Maszyna A</b> (60% produkcji) - <b>5%</b> wadliwych\r\n\u2022 <b>Maszyna B</b> (40% produkcji) - <b>10%</b> wadliwych\r\n\r\n<b>Obliczenia (zamieniamy procenty na u\u0142amki):</b>\r\nP(Wadliwy) = 0,60 \xB7 0,05 + 0,40 \xB7 0,10\r\nP(Wadliwy) = 0,030 + 0,040 = <b>0,070</b>\r\n\r\n<b>Wynik:</b> <color=#00FF00><b>7% (czyli 70\u2030 (promili))</b></color>"
+    content: "Dwie maszyny produkuj\u0105 \u017Cetony:\r\n\u2022 <b>maszyna A</b> (60% produkcji) \u2013 <b>5%</b> wadliwych\r\n\u2022 <b>maszyna B</b> (40% produkcji) \u2013 <b>10%</b> wadliwych\r\n\r\n<b>Obliczenia (zamieniamy procenty na u\u0142amki):</b>\r\nP(Wadliwy) = 0,60 \xB7 0,05 + 0,40 \xB7 0,10\r\nP(Wadliwy) = 0,030 + 0,040 = <b>0,070</b>\r\n\r\n<b>Wynik:</b> <color=#00FF00><b>7% (czyli 70\u2030 (promili))</b></color>"
     unlockDelaySeconds: 0
-  - hintTitle: "Prawdopodobie\u0144stwo warunkowe: Co to jest?"
+  - hintTitle: "Prawdopodobie\u0144stwo warunkowe: co to jest?"
     hintImage: {fileID: 0}
     content: "<b>Prawdopodobie\u0144stwo warunkowe P(A|B)</b> to szansa zaj\u015Bcia zdarzenia <b>A</b> pod warunkiem, \u017Ce zdarzenie <b>B ju\u017C zasz\u0142o</b>.\r\n\r\nDodatkowa informacja zaw\u0119\u017Ca pul\u0119 wszystkich mo\u017Cliwych przypadk\xF3w wy\u0142\u0105cznie do tych, w kt\xF3rych wyst\u0105pi\u0142o zdarzenie <b>B</b>."
     unlockDelaySeconds: 0
-  - hintTitle: "Prawdopodobie\u0144stwo warunkowe: Wz\xF3r"
+  - hintTitle: "Prawdopodobie\u0144stwo warunkowe: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Prawdopodobie\u0144stwo zaj\u015Bcia <b>A</b> przy warunku <b>B</b> (gdy P(B) > 0) obliczamy ze wzoru:\r\n\r\n<color=#00E5FF><b>P(A|B) = P(A \u2229 B) / P(B)</b></color>\r\n\r\n\u2022  <b>P(A \u2229 B)</b> \u2014 prawdopodobie\u0144stwo jednoczesnego zaj\u015Bcia A i B (symbol <b>\u2229</b> oznacza \u201Ei\u201D)\r\n\u2022  <b>P(B)</b> \u2014 prawdopodobie\u0144stwo samego warunku B"
+    content: "Prawdopodobie\u0144stwo zaj\u015Bcia <b>A</b> przy warunku <b>B</b> (gdy P(B) > 0) obliczamy ze wzoru:\r\n\r\n<color=#00E5FF><b>P(A|B) = P(A \u2229 B) / P(B)</b></color>\r\n\r\n\u2022  <b>P(A \u2229 B)</b> \u2013 prawdopodobie\u0144stwo jednoczesnego zaj\u015Bcia A i B (symbol <b>\u2229</b> oznacza \u201Ei\u201D)\r\n\u2022  <b>P(B)</b> \u2013 prawdopodobie\u0144stwo samego warunku B"
     unlockDelaySeconds: 0
-  - hintTitle: "Prawdopodobie\u0144stwo warunkowe: Przyk\u0142ad"
+  - hintTitle: "Prawdopodobie\u0144stwo warunkowe: przyk\u0142ad"
     hintImage: {fileID: 0}
     content: "Rzucamy uczciw\u0105 kostk\u0105. Wypad\u0142a <b>liczba parzysta</b> (zdarzenie B: {2, 4, 6}). Jakie jest prawdopodobie\u0144stwo, \u017Ce wyrzucono <b>6</b> (zdarzenie A)?\r\n\r\nWarunek B zaw\u0119\u017Ca zbi\xF3r do <b>3 wynik\xF3w</b> ({2, 4, 6}), a w\u015Br\xF3d nich jest tylko <b>1 wynik</b> sprzyjaj\u0105cy (sz\xF3stka).\r\n\r\n\u2022 <b>P(A \u2229 B) = 1/6</b> (szansa na wynik parzysty i r\xF3wny 6 jednocze\u015Bnie)\r\n\u2022 <b>P(B) = 3/6</b> (szansa na dowoln\u0105 liczb\u0119 parzyst\u0105)\r\n\u2022 P(A|B) = (1/6) / (3/6) = <color=#00FF00><b>1 / 3</b></color>"
     unlockDelaySeconds: 0
-  - hintTitle: 'Talia kart: Jak jest zbudowana?'
+  - hintTitle: 'Talia kart: jak jest zbudowana?'
     hintImage: {fileID: 0}
-    content: "Standardowa talia sk\u0142ada si\u0119 z <b>52 kart</b> podzielonych po r\xF3wno na <b>4 kolory</b> (po 13 kart w ka\u017Cdym):\r\n\r\n\u2022 <color=#FF4D4D><b>\u2665 Kier</b></color> (czerwone) - 13 kart\r\n\u2022 <color=#FF4D4D><b>\u2666 Karo</b></color> (czerwone) - 13 kart\r\n\u2022 <b>\u2660 Pik</b> (czarne) - 13 kart\r\n\u2022 <b>\u2663 Trefl</b> (czarne) - 13 kart\r\n\r\n\u0141\u0105cznie w talii jest <b>26 kart czerwonych</b> i <b>26 kart czarnych</b>."
+    content: "Standardowa talia sk\u0142ada si\u0119 z <b>52 kart</b> podzielonych po r\xF3wno na <b>4 kolory</b> (po 13 kart w ka\u017Cdym):\r\n\r\n\u2022 <color=#FF4D4D><b>\u2665 Kier</b></color> (czerwone) \u2013 13 kart\r\n\u2022 <color=#FF4D4D><b>\u2666 Karo</b></color> (czerwone) \u2013 13 kart\r\n\u2022 <b>\u2660 Pik</b> (czarne) \u2013 13 kart\r\n\u2022 <b>\u2663 Trefl</b> (czarne) \u2013 13 kart\r\n\r\n\u0141\u0105cznie w talii jest <b>26 kart czerwonych</b> i <b>26 kart czarnych</b>."
     unlockDelaySeconds: 0
   - hintTitle: "Talia kart: Figury i warto\u015Bci"
     hintImage: {fileID: 0}
@@ -17754,6 +17636,18 @@ MonoBehaviour:
       - m_Target: {fileID: 281114156}
         m_TargetAssemblyTypeName: LiquidCylinderManager, Assembly-CSharp
         m_MethodName: StartSteamParticles
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1088463192}
+        m_TargetAssemblyTypeName: CardManager, Assembly-CSharp
+        m_MethodName: DisplayRiddle
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -21387,8 +21281,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 370802051}
-  - component: {fileID: 370802054}
-  - component: {fileID: 370802053}
   - component: {fileID: 370802052}
   m_Layer: 0
   m_Name: o3
@@ -21433,63 +21325,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &370802053
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370802050}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &370802054
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370802050}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &371743435
 GameObject:
   m_ObjectHideFlags: 0
@@ -58976,7 +58811,7 @@ MonoBehaviour:
   maxDistance: 20
   interactableLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 435
   rayOrigin: {fileID: 977907390}
   mouseSensitivity: 0.1
   scrollSpeed: 3
@@ -66219,6 +66054,9 @@ MonoBehaviour:
   statusFeedbackText: {fileID: 1746955095}
   cardDropZone: {fileID: 1934308148}
   keyItem: {fileID: 1167498330}
+  r_audioSource: {fileID: 1510370681}
+  sounds:
+  - {fileID: 8300000, guid: 641b6d9575213c949808907112f4305d, type: 3}
   audioSource: {fileID: 1088463193}
   successSound: {fileID: 8300000, guid: e5f31eaa5a4d67c458180bb402d2067e, type: 3}
   errorSound: {fileID: 8300000, guid: 40fd5495d274b8c4f8cbf9f939e73c0f, type: 3}
@@ -72616,7 +72454,7 @@ Transform:
   m_GameObject: {fileID: 1167498330}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.37006, y: 6.99, z: 7.5299997}
+  m_LocalPosition: {x: 23.37006, y: 6.99, z: 4.11}
   m_LocalScale: {x: 20, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -74248,7 +74086,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7ddede817b5ffb4468a0a4555f11ad7f, type: 3}
   - {fileID: 8300000, guid: 66a7009a3a93e2547bcc5565280c86b0, type: 3}
   - {fileID: 8300000, guid: 2d13a027292c3214682152ac619d2452, type: 3}
-  - {fileID: 8300000, guid: 937f51c85bbe15b42ae5a00cd76d1866, type: 3}
+  - {fileID: 8300000, guid: 84cee7f249f1d184a8aafdec727a593f, type: 3}
   - {fileID: 8300000, guid: cb1e6f15333b99143a9794b67346c49e, type: 3}
 --- !u!4 &1177738346
 Transform:
@@ -83721,7 +83559,7 @@ Transform:
   m_GameObject: {fileID: 1328438094}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.61499995, y: 2.241, z: 0.99600494}
+  m_LocalPosition: {x: 0.935, y: 2.241, z: 0.996}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -89856,8 +89694,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1413712607}
-  - component: {fileID: 1413712610}
-  - component: {fileID: 1413712609}
   - component: {fileID: 1413712608}
   m_Layer: 0
   m_Name: o1
@@ -89902,63 +89738,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &1413712609
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1413712606}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1413712610
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1413712606}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1415681189
 GameObject:
   m_ObjectHideFlags: 0
@@ -90422,29 +90201,29 @@ MonoBehaviour:
   notebookSocket: {fileID: 716305881}
   calculatorSocket: {fileID: 217283890}
   hintPages:
-  - hintTitle: "\u015Arednia arytmetyczna: Co to jest?"
+  - hintTitle: "\u015Arednia arytmetyczna: co to jest?"
     hintImage: {fileID: 0}
     content: "<b>\u015Arednia arytmetyczna</b> to suma liczb podzielona przez ich liczb\u0119.\r\n\r\nW obliczeniach uwzgl\u0119dnia ka\u017Cd\u0105 liczb\u0119 z tak\u0105 sam\u0105 wag\u0105, niezale\u017Cnie od tego, czy jest bardzo ma\u0142a, czy bardzo du\u017Ca."
     unlockDelaySeconds: 0
-  - hintTitle: "\u015Arednia arytmetyczna: Wz\xF3r"
+  - hintTitle: "\u015Arednia arytmetyczna: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Aby obliczy\u0107 \u015Bredni\u0105 arytmetyczn\u0105 (<b>x\u0304</b>), dodaj wszystkie liczby i podziel sum\u0119 przez ich liczb\u0119 (<b>n</b>):\r\n\r\n<color=#00E5FF><b>x\u0304 = (x\u2081 + x\u2082 + ... + x\u2099) / n</b></color>\r\n\r\n\u2022 <b>x\u2081, x\u2082, ..., x\u2099</b> - kolejne warto\u015Bci ze zbioru\r\n\u2022 <b>n</b> - \u0142\u0105czna liczba wszystkich warto\u015Bci"
+    content: "Aby obliczy\u0107 \u015Bredni\u0105 arytmetyczn\u0105 (<b>x\\u0305</b>), dodaj wszystkie liczby i podziel sum\u0119 przez ich liczb\u0119 (<b>n</b>):\r\n\r\n<color=#00E5FF><b>x\\u0305 = (x\u2081 + x\u2082 + ... + x\u2099) / n</b></color>\r\n\r\n\u2022 <b>x\u2081, x\u2082, ..., x\u2099</b> \u2013 kolejne warto\u015Bci ze zbioru\r\n\u2022 <b>n</b> \u2013 \u0142\u0105czna liczba wszystkich warto\u015Bci"
     unlockDelaySeconds: 0
-  - hintTitle: "\u015Arednia arytmetyczna: Przyk\u0142ad"
+  - hintTitle: "\u015Arednia arytmetyczna: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Wygrane z 4 gier: <b>4, 8, 12, 16</b>\r\n\r\n<b>Krok 1:</b> Sumujemy wszystkie wyniki:\r\n4 + 8 + 12 + 16 = <b>40</b>\r\n\r\n<b>Krok 2:</b> Dzielimy przez liczb\u0119 gier (n = 4):\r\n40 / 4 = <color=#00FF00><b>10</b></color>\r\n\r\n<b>Wynik:</b> \u015Arednia arytmetyczna = <color=#00FF00><b>10</b></color>"
+    content: "Wygrane z 4 gier: <b>4, 8, 12, 16</b>.\r\n\r\n<b>Krok 1:</b> sumujemy wszystkie wygrane:\r\n4 + 8 + 12 + 16 = <b>40</b>.\r\n\r\n<b>Krok 2:</b> dzielimy przez liczb\u0119 gier (n = 4):\r\n40 / 4 = <color=#00FF00><b>10</b></color>.\r\n\r\n<b>Wynik:</b> \u015Brednia arytmetyczna = <color=#00FF00><b>10</b></color>."
     unlockDelaySeconds: 0
-  - hintTitle: "\u015Arednia wa\u017Cona: Co to jest?"
+  - hintTitle: "\u015Arednia wa\u017Cona: co to jest?"
     hintImage: {fileID: 0}
     content: "<b>\u015Arednia wa\u017Cona</b> to uog\xF3lnienie zwyk\u0142ej \u015Bredniej, w kt\xF3rym poszczeg\xF3lne liczby maj\u0105 <b>r\xF3\u017Cne znaczenie (wagi)</b>.\r\n\r\nWarto\u015B\u0107 z wi\u0119ksz\u0105 wag\u0105 mocniej \u201Eci\u0105gnie\u201D wynik w swoj\u0105 stron\u0119. Stosuje si\u0119 j\u0105 m.in. przy liczeniu ocen lub prawdopodobie\u0144stw."
     unlockDelaySeconds: 0
-  - hintTitle: "\u015Arednia wa\u017Cona: Wz\xF3r"
+  - hintTitle: "\u015Arednia wa\u017Cona: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Ka\u017Cd\u0105 warto\u015B\u0107 (<b>x\u1D62</b>) mno\u017Cymy przez jej wag\u0119 (<b>w\u1D62</b>), sumujemy iloczyny i dzielimy przez sum\u0119 samych wag:\r\n\r\n<color=#00E5FF><b>x\u0304_w = (x\u2081\xB7w\u2081 + x\u2082\xB7w\u2082 + ... + x\u2099\xB7w\u2099) / (w\u2081 + w\u2082 + ... + w\u2099)</b></color>\r\n\r\n<color=#FFD700>Wskaz\xF3wka:</color> Gdy wagi s\u0105 podane w procentach i sumuj\u0105 si\u0119 do <b>100% (1)</b>, wystarczy pomno\u017Cy\u0107 warto\u015Bci przez procenty i doda\u0107 wyniki."
+    content: "Ka\u017Cd\u0105 warto\u015B\u0107 (<b>x\u1D62</b>) mno\u017Cymy przez jej wag\u0119 (<b>w\u1D62</b>), sumujemy iloczyny i dzielimy przez sum\u0119 samych wag:\r\n\r\n<color=#00E5FF><b>x\\u0305<sub>w</sub> = (x\u2081\xB7w\u2081 + x\u2082\xB7w\u2082 + ... + x\u2099\xB7w\u2099) / (w\u2081 + w\u2082 + ... + w\u2099)</b></color>\r\n\r\n<color=#FFD700>Wskaz\xF3wka:</color> gdy wagi s\u0105 podane w procentach i sumuj\u0105 si\u0119 do <b>100% (1)</b>, wystarczy pomno\u017Cy\u0107 warto\u015Bci przez procenty i doda\u0107 wyniki."
     unlockDelaySeconds: 0
-  - hintTitle: "\u015Arednia wa\u017Cona: Przyk\u0142ad"
+  - hintTitle: "\u015Arednia wa\u017Cona: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Oceny gracza z r\xF3\u017Cnymi wagami:\r\n\u2022 Ocena <b>5</b> (waga <b>3</b>)\r\n\u2022 Ocena <b>2</b> (waga <b>1</b>)\r\n\r\n<b>Krok 1:</b> Mno\u017Cymy warto\u015Bci przez wagi i dodajemy:\r\n(5 \xB7 3) + (2 \xB7 1) = 15 + 2 = <b>17</b>\r\n\r\n<b>Krok 2:</b> Dzielimy przez sum\u0119 wag (3 + 1 = 4):\r\n17 / 4 = <color=#00FF00><b>4,25</b></color>"
+    content: "Oceny gracza z r\xF3\u017Cnymi wagami:\r\n\u2022 ocena <b>5</b> (waga <b>3</b>)\r\n\u2022 ocena <b>2</b> (waga <b>1</b>)\r\n\r\n<b>Krok 1:</b> mno\u017Cymy warto\u015Bci przez wagi i dodajemy:\r\n(5 \xB7 3) + (2 \xB7 1) = 15 + 2 = <b>17</b>.\r\n\r\n<b>Krok 2:</b> dzielimy przez sum\u0119 wag (3 + 1 = 4):\r\n17 / 4 = <color=#00FF00><b>4,25</b></color>."
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
@@ -95937,6 +95716,7 @@ GameObject:
   - component: {fileID: 1510370676}
   - component: {fileID: 1510370675}
   - component: {fileID: 1510370674}
+  - component: {fileID: 1510370681}
   m_Layer: 0
   m_Name: glosnik
   m_TagString: Untagged
@@ -96125,6 +95905,103 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1510370672}
   m_Mesh: {fileID: 8140401160466490554, guid: 6a3b7b2adf6c2094aad7cd11ce9a72e5, type: 3}
+--- !u!82 &1510370681
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510370672}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1511436032
 GameObject:
   m_ObjectHideFlags: 0
@@ -118462,29 +118339,29 @@ MonoBehaviour:
   notebookSocket: {fileID: 1060603211}
   calculatorSocket: {fileID: 483748018}
   hintPages:
-  - hintTitle: 'Mediana: Co to jest? '
+  - hintTitle: 'Mediana: co to jest? '
     hintImage: {fileID: 0}
-    content: "<b>Mediana</b> to warto\u015B\u0107 \u015Brodkowa w uporz\u0105dkowanym zbiorze liczb.\n\nDzieli ona wszystkie wyniki na dwie r\xF3wne cz\u0119\u015Bci: po\u0142owa liczb jest od niej mniejsza lub r\xF3wna, a druga po\u0142owa - wi\u0119ksza lub r\xF3wna.\n\n<color=#FFD700>Wa\u017Cne:</color> Przed wyznaczeniem mediany <b>musisz ustawi\u0107 liczby od najmniejszej do najwi\u0119kszej</b>!"
+    content: "<b>Mediana</b> to warto\u015B\u0107 \u015Brodkowa w uporz\u0105dkowanym zbiorze liczb.\n\nDzieli ona wszystkie wyniki na dwie r\xF3wne cz\u0119\u015Bci: po\u0142owa liczb jest od niej mniejsza lub r\xF3wna, a druga po\u0142owa \u2013 wi\u0119ksza lub r\xF3wna.\n\n<color=#FFD700>Wa\u017Cne:</color> przed wyznaczeniem mediany <b>musisz ustawi\u0107 liczby od najmniejszej do najwi\u0119kszej</b>!"
     unlockDelaySeconds: 0
-  - hintTitle: "Mediana: Jak j\u0105 wyznaczy\u0107? "
+  - hintTitle: "Mediana: jak j\u0105 wyznaczy\u0107? "
     hintImage: {fileID: 0}
-    content: "1. Uporz\u0105dkuj liczby <b>rosn\u0105co</b>.\n2. Policz, ile jest wszystkich liczb (<b>n</b>):\n\n\u2022 Gdy <b>n jest nieparzyste</b>:\nMediana to dok\u0142adnie \u015Brodkowy wyraz na pozycji <b>(n + 1) / 2</b>.\n\n\u2022 Gdy <b>n jest parzyste</b>:\nMediana to <b>\u015Brednia arytmetyczna</b> dw\xF3ch \u015Brodkowych liczb."
+    content: "1. Uporz\u0105dkuj liczby <b>rosn\u0105co</b>.\n2. Policz, ile jest wszystkich liczb (<b>n</b>):\n\n\u2022 gdy <b>n jest nieparzyste</b>:\nmediana to dok\u0142adnie \u015Brodkowy wyraz na pozycji <b>(n + 1) / 2</b>.\n\n\u2022 gdy <b>n jest parzyste</b>:\nmediana to <b>\u015Brednia arytmetyczna</b> dw\xF3ch \u015Brodkowych liczb."
     unlockDelaySeconds: 0
-  - hintTitle: "Mediana: Przyk\u0142ad "
+  - hintTitle: "Mediana: przyk\u0142ad "
     hintImage: {fileID: 0}
-    content: "Dane z losowa\u0144: <b>12, 4, 19, 7, 15</b>\n\n<b>Krok 1:</b> Ustawiamy rosn\u0105co:\n4,  7,  <color=#00FF00><b>12</b></color>,  15,  19\n\n<b>Krok 2:</b> Mamy 5 liczb (nieparzysta ilo\u015B\u0107), wi\u0119c bierzemy \u015Brodkow\u0105 (trzeci\u0105 z kolei).\n\n<b>Wynik:</b> Mediana = <color=#00FF00><b>12</b></color>"
+    content: "Dane z losowa\u0144: <b>12, 4, 19, 7, 15</b>.\n\n<b>Krok 1:</b> ustawiamy rosn\u0105co:\n4,  7,  <color=#00FF00><b>12</b></color>,  15,  19.\n\n<b>Krok 2:</b> mamy 5 liczb (nieparzysta ilo\u015B\u0107), wi\u0119c bierzemy \u015Brodkow\u0105 (trzeci\u0105 z kolei).\n\n<b>Wynik:</b> mediana = <color=#00FF00><b>12</b></color>."
     unlockDelaySeconds: 0
-  - hintTitle: 'Dominanta: Co to jest? '
+  - hintTitle: 'Dominanta: co to jest? '
     hintImage: {fileID: 0}
-    content: "<b>Dominanta</b> (nazywana te\u017C <b>mod\u0105</b>) to warto\u015B\u0107, kt\xF3ra pojawia si\u0119 w zbiorze <b>najcz\u0119\u015Bciej</b>.\n\nW przeciwie\u0144stwie do \u015Bredniej czy mediany nie wymaga \u017Cadnych oblicze\u0144 ani sortowania - wystarczy policzy\u0107, kt\xF3ry wynik powtarza si\u0119 najwi\u0119cej razy."
+    content: "<b>Dominanta</b> (nazywana te\u017C <b>mod\u0105</b>) to warto\u015B\u0107, kt\xF3ra pojawia si\u0119 w zbiorze <b>najcz\u0119\u015Bciej</b>.\n\nW przeciwie\u0144stwie do \u015Bredniej czy mediany nie wymaga \u017Cadnych oblicze\u0144 ani sortowania \u2013 wystarczy policzy\u0107, kt\xF3ry wynik powtarza si\u0119 najwi\u0119cej razy."
     unlockDelaySeconds: 0
-  - hintTitle: "Dominanta: Jak j\u0105 wyznaczy\u0107? "
+  - hintTitle: "Dominanta: jak j\u0105 wyznaczy\u0107? "
     hintImage: {fileID: 0}
-    content: "Dla dominanty nie ma jednego wzoru algebraicznego - wyznacza si\u0119 j\u0105 z <b>cz\u0119sto\u015Bci wyst\u0105pie\u0144</b>:  \n\n1. Zlicz, ile razy pojawia si\u0119 ka\u017Cda unikatowa warto\u015B\u0107. \n\n2. Wybierz t\u0119 liczb\u0119, kt\xF3rej jest <b>najwi\u0119cej</b>.  <color=#FFD700>\n\nUwaga:</color> Je\u015Bli dwie warto\u015Bci wyst\u0119puj\u0105 r\xF3wnie cz\u0119sto i najwi\u0119cej razy, zbi\xF3r ma dwie dominanty."
+    content: "Dla dominanty nie ma jednego wzoru algebraicznego \u2013 wyznacza si\u0119 j\u0105 z <b>cz\u0119sto\u015Bci wyst\u0105pie\u0144</b>.  \n\n1. Zlicz, ile razy pojawia si\u0119 ka\u017Cda unikatowa warto\u015B\u0107. \n\n2. Wybierz t\u0119 liczb\u0119, kt\xF3rej jest <b>najwi\u0119cej</b>.  \n\n<color=#FFD700>Uwaga:</color> je\u015Bli dwie warto\u015Bci wyst\u0119puj\u0105 r\xF3wnie cz\u0119sto i najwi\u0119cej razy, zbi\xF3r ma dwie dominanty."
     unlockDelaySeconds: 0
-  - hintTitle: "Dominanta: Przyk\u0142ad "
+  - hintTitle: "Dominanta: przyk\u0142ad "
     hintImage: {fileID: 0}
-    content: "Wyniki rzut\xF3w: <b>5, 8, 3, 8, 2, 8, 5</b>\n\nZliczamy wyst\u0105pienia:\n\u2022 2 -> 1 raz\n\u2022 3 -> 1 raz\n\u2022 5 -> 2 razy\n\u2022 <color=#00FF00><b>8 -> 3 razy (najwi\u0119cej)</b></color>\n\n<b>Wynik:</b> Dominanta = <color=#00FF00><b>8</b></color>"
+    content: "Wyniki rzut\xF3w: <b>5, 8, 3, 8, 2, 8, 5</b>.\n\nZliczamy wyst\u0105pienia:\n\u2022 2 -> 1 raz\n\u2022 3 -> 1 raz\n\u2022 5 -> 2 razy\n\u2022 <color=#00FF00><b>8 -> 3 razy (najwi\u0119cej)</b></color>\n\n<b>Wynik:</b> dominanta = <color=#00FF00><b>8</b></color>."
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
@@ -121032,31 +120909,31 @@ MonoBehaviour:
   notebookSocket: {fileID: 902382820}
   calculatorSocket: {fileID: 1793367796}
   hintPages:
-  - hintTitle: "Prawdopodobie\u0144stwo klasyczne: Co to jest?"
+  - hintTitle: "Prawdopodobie\u0144stwo klasyczne: co to jest?"
     hintImage: {fileID: 0}
-    content: "<b>Prawdopodobie\u0144stwo klasyczne</b> okre\u015Bla szans\u0119 zaj\u015Bcia zdarzenia w sytuacji, gdy wszystkie mo\u017Cliwe wyniki do\u015Bwiadczenia s\u0105 <b>jednakowo prawdopodobne</b> (np. rzut uczciw\u0105 kostk\u0105 czy losowanie karty).\r\n\r\nWynik zawsze mie\u015Bci si\u0119 w przedziale od <b>0</b> (zdarzenie niemo\u017Cliwe) do <b>1</b> (zdarzenie pewne), co mo\u017Cna te\u017C zapisa\u0107 jako <b>0% \u2013 100%</b>."
+    content: "<b>Prawdopodobie\u0144stwo klasyczne</b> okre\u015Bla szans\u0119 zaj\u015Bcia zdarzenia w sytuacji, gdy wszystkie mo\u017Cliwe wyniki do\u015Bwiadczenia s\u0105 <b>jednakowo prawdopodobne</b> (np. rzut uczciw\u0105 kostk\u0105 czy losowanie karty).\r\n\r\nWynik zawsze mie\u015Bci si\u0119 w przedziale od <b>0</b> (zdarzenie niemo\u017Cliwe) do <b>1</b> (zdarzenie pewne), co mo\u017Cna te\u017C zapisa\u0107 jako <b>0% - 100%</b>."
     unlockDelaySeconds: 0
-  - hintTitle: "Prawdopodobie\u0144stwo klasyczne: Wz\xF3r"
+  - hintTitle: "Prawdopodobie\u0144stwo klasyczne: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Prawdopodobie\u0144stwo zdarzenia <b>A</b> to stosunek liczby wynik\xF3w sprzyjaj\u0105cych do liczby wszystkich mo\u017Cliwych wynik\xF3w:\r\n\r\n<color=#00E5FF><b>P(A) = |A| / |\u03A9|</b></color>\r\n\r\n\u2022 <b>|A|</b> \u2014 liczba wynik\xF3w sprzyjaj\u0105cych zdarzeniu\r\n\u2022 <b>|\u03A9|</b> \u2014 liczba wszystkich mo\u017Cliwych wynik\xF3w"
+    content: "Prawdopodobie\u0144stwo zdarzenia <b>A</b> to stosunek liczby wynik\xF3w sprzyjaj\u0105cych do liczby wszystkich mo\u017Cliwych wynik\xF3w:\r\n\r\n<color=#00E5FF><b>P(A) = |A| / |\u03A9|</b></color>\r\n\r\n\u2022 <b>|A|</b> \u2013 liczba wynik\xF3w sprzyjaj\u0105cych zdarzeniu\r\n\u2022 <b>|\u03A9|</b> \u2013 liczba wszystkich mo\u017Cliwych wynik\xF3w"
     unlockDelaySeconds: 0
-  - hintTitle: "Prawdopodobie\u0144stwo klasyczne: Przyk\u0142ad"
+  - hintTitle: "Prawdopodobie\u0144stwo klasyczne: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "W urnie jest <b>10 \u017Ceton\xF3w</b>: 3 z\u0142ote i 7 srebrnych. Losujemy dwa \u017Cetony po kolei (bez zwracania). Jakie jest prawdopodobie\u0144stwo wylosowania <b>dw\xF3ch srebrnych z rz\u0119du</b>?\r\n<b>Krok 1 (wszystkie mo\u017Cliwo\u015Bci |\u03A9|):</b>\r\nPierwszy \u017Ceton wybieramy na 10 sposob\xF3w, a drugi na 9 sposob\xF3w:\r\n<b>|\u03A9| = 10 \xB7 9 = 90</b>\r\n<b>Krok 2 (wyniki sprzyjaj\u0105ce |A|):</b>\r\nPierwszy srebrny wybieramy spo\u015Br\xF3d 7, a drugi spo\u015Br\xF3d 6 pozosta\u0142ych:\r\n<b>|A| = 7 \xB7 6 = 42</b>\r\n<b>Wynik:</b> P(A) = 42 / 90 = <color=#00FF00><b>7/15 (ok. 46,7%)</b></color>"
+    content: "W urnie jest <b>10 \u017Ceton\xF3w</b>: 3 z\u0142ote i 7 srebrnych. Losujemy dwa \u017Cetony po kolei (bez zwracania). Jakie jest prawdopodobie\u0144stwo wylosowania <b>dw\xF3ch srebrnych z rz\u0119du</b>?\r\n<b>Krok 1 (wszystkie mo\u017Cliwo\u015Bci |\u03A9|):</b>\r\npierwszy \u017Ceton wybieramy na 10 sposob\xF3w, a drugi na 9 sposob\xF3w:\r\n<b>|\u03A9| = 10 \xB7 9 = 90</b>.\r\n<b>Krok 2 (wyniki sprzyjaj\u0105ce |A|):</b>\r\npierwszy srebrny wybieramy spo\u015Br\xF3d 7, a drugi spo\u015Br\xF3d 6 pozosta\u0142ych:\r\n<b>|A| = 7 \xB7 6 = 42</b>.\r\n<b>Wynik:</b> P(A) = 42 / 90 = <color=#00FF00><b>7/15 (ok. 46,7%)</b></color>."
     unlockDelaySeconds: 0
-  - hintTitle: 'Odchylenie standardowe: Co to jest?'
+  - hintTitle: 'Odchylenie standardowe: co to jest?'
     hintImage: {fileID: 0}
     content: "<b>Odchylenie standardowe (\u03C3)</b> mierzy, jak bardzo wyniki s\u0105 <b>rozrzucone wok\xF3\u0142 \u015Bredniej</b>.\r\n\r\n\u2022 <b>Ma\u0142e odchylenie</b> -> wyniki s\u0105 stabilne i skupione blisko \u015Bredniej.\r\n\u2022 <b>Du\u017Ce odchylenie</b> -> wyniki mocno skacz\u0105 i s\u0105 rozproszone."
     unlockDelaySeconds: 0
-  - hintTitle: "Odchylenie standardowe: Wz\xF3r"
+  - hintTitle: "Odchylenie standardowe: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Odchylenie standardowe (\u03C3) to <b>pierwiastek kwadratowy z wariancji (\u03C3\xB2)</b>:\r\n\r\n1. Oblicz \u015Bredni\u0105 <b>x\u0304</b>.\r\n2. Dla ka\u017Cdej liczby oblicz kwadrat r\xF3\u017Cnicy: <b>(x\u1D62 - x\u0304)\xB2</b>.\r\n3. Oblicz ich \u015Bredni\u0105 - to jest <b>wariancja (\u03C3\xB2)</b>:\r\n<color=#00E5FF><b>\u03C3\xB2 = [ (x\u2081 - x\u0304)\xB2 + ... + (x\u2099 - x\u0304)\xB2 ] / n</b></color>\r\n\r\n4. Wyci\u0105gnij pierwiastek: <color=#00E5FF><b>\u03C3 = \u221A\u03C3\xB2</b></color>"
+    content: "Odchylenie standardowe (\u03C3) to <b>pierwiastek kwadratowy z wariancji (\u03C3\xB2)</b>.\r\n\r\n1. Oblicz \u015Bredni\u0105 <b>x\\u0305</b>.\r\n2. Dla ka\u017Cdej liczby oblicz kwadrat r\xF3\u017Cnicy: <b>(x\u1D62 - x\\u0305)\xB2</b>.\r\n3. Oblicz ich \u015Bredni\u0105 \u2013 to jest <b>wariancja (\u03C3\xB2)</b>:\r\n<color=#00E5FF><b>\u03C3\xB2 = [ (x\u2081 - x\\u0305)\xB2 + ... + (x\u2099 - x\\u0305)\xB2 ] / n</b></color>.\r\n\r\n4. Wyci\u0105gnij pierwiastek: <color=#00E5FF><b>\u03C3 = \u221A\u03C3\xB2</b></color>."
     unlockDelaySeconds: 0
-  - hintTitle: "Odchylenie standardowe: Przyk\u0142ad"
+  - hintTitle: "Odchylenie standardowe: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Wygrane: <b>4, 8, 12, 16</b> (\u015Brednia <b>x\u0304 = 10</b>)\r\n\r\n<b>Krok 1 (kwadraty r\xF3\u017Cnic od 10):</b>\r\n\u2022 (4 - 10)\xB2 = <b>36</b>   \u2022 (8 - 10)\xB2 = <b>4</b>\r\n\u2022 (12 - 10)\xB2 = <b>4</b>   \u2022 (16 - 10)\xB2 = <b>36</b>\r\n\r\n<b>Krok 2 (wariancja):</b>\r\n\u03C3\xB2 = (36 + 4 + 4 + 36) / 4 = 80 / 4 = <b>20</b>\r\n\r\n<b>Wynik:</b> Odchylenie \u03C3 = <color=#00FF00><b>\u221A20 \u2248 4,47</b></color>"
+    content: "Wygrane: <b>4, 8, 12, 16</b> (\u015Brednia <b>x\\u0305 = 10</b>).\r\n\r\n<b>Krok 1 (kwadraty r\xF3\u017Cnic od 10):</b>\r\n\u2022 (4 - 10)\xB2 = <b>36</b>   \u2022 (8 - 10)\xB2 = <b>4</b>\r\n\u2022 (12 - 10)\xB2 = <b>4</b>   \u2022 (16 - 10)\xB2 = <b>36</b>\r\n\r\n<b>Krok 2 (wariancja):</b>\r\n\u03C3\xB2 = (36 + 4 + 4 + 36) / 4 = 80 / 4 = <b>20</b>.\r\n\r\n<b>Wynik:</b> Odchylenie \u03C3 = <color=#00FF00><b>\u221A20 \u2248 4,47</b></color>"
     unlockDelaySeconds: 0
-  - hintTitle: "Liczyd\u0142o: Jak dzia\u0142a w tym pokoju?"
+  - hintTitle: "Liczyd\u0142o: jak dzia\u0142a w tym pokoju?"
     hintImage: {fileID: -6467165380271863114, guid: 7234bc40bbcec9d4db000d31ee53a457, type: 3}
     content: 
     unlockDelaySeconds: 0
@@ -124836,8 +124713,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1955379896}
-  - component: {fileID: 1955379899}
-  - component: {fileID: 1955379898}
   - component: {fileID: 1955379897}
   m_Layer: 0
   m_Name: p
@@ -124882,63 +124757,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &1955379898
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1955379895}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1955379899
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1955379895}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1955385403
 GameObject:
   m_ObjectHideFlags: 0
@@ -130791,29 +130609,29 @@ MonoBehaviour:
   notebookSocket: {fileID: 48082728}
   calculatorSocket: {fileID: 48082728}
   hintPages:
-  - hintTitle: 'Twierdzenie Bayesa: Co to jest?'
+  - hintTitle: 'Twierdzenie Bayesa: co to jest?'
     hintImage: {fileID: 0}
-    content: "<b>Twierdzenie Bayesa</b> pozwala odwr\xF3ci\u0107 kierunek wnioskowania - obliczy\u0107 prawdopodobie\u0144stwo <b>przyczyny (B)</b>, gdy znamy ju\u017C jej <b>skutek (A)</b>.\r\n\r\nAktualizuje ono nasz\u0105 pocz\u0105tkow\u0105 wiedz\u0119 o szansach w oparciu o nowy fakt (np. \u017Car\xF3wka okaza\u0142a si\u0119 wadliwa - jaka jest szansa, \u017Ce pochodzi z konkretnej fabryki?)."
+    content: "<b>Twierdzenie Bayesa</b> pozwala odwr\xF3ci\u0107 kierunek wnioskowania \u2013 obliczy\u0107 prawdopodobie\u0144stwo <b>przyczyny (B)</b>, gdy znamy ju\u017C jej <b>skutek (A)</b>.\r\n\r\nAktualizuje ono nasz\u0105 pocz\u0105tkow\u0105 wiedz\u0119 o szansach w oparciu o nowy fakt (np. \u017Car\xF3wka okaza\u0142a si\u0119 wadliwa \u2013 jaka jest szansa, \u017Ce pochodzi z konkretnej fabryki?)."
     unlockDelaySeconds: 0
-  - hintTitle: "Twierdzenie Bayesa: Wz\xF3r"
+  - hintTitle: "Twierdzenie Bayesa: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Prawdopodobie\u0144stwo przyczyny <b>B</b> pod warunkiem zaobserwowania skutku <b>A</b> wynosi:\r\n\r\n<color=#00E5FF><b>P(B|A) = [ P(A|B) \xB7 P(B) ] / P(A)</b></color>\r\n\r\n\u2022 <b>P(B)</b> - pocz\u0105tkowa szansa na przyczyn\u0119 B\r\n\u2022 <b>P(A|B)</b> - szansa na skutek A, gdy zachodzi B\r\n\u2022 <b>P(A)</b> - ca\u0142kowita szansa na skutek A (ze wszystkich \u017Ar\xF3de\u0142)"
+    content: "Prawdopodobie\u0144stwo przyczyny <b>B</b> pod warunkiem zaobserwowania skutku <b>A</b> wynosi:\r\n\r\n<color=#00E5FF><b>P(B|A) = [ P(A|B) \xB7 P(B) ] / P(A)</b></color>\r\n\r\n\u2022 <b>P(B)</b> \u2013 pocz\u0105tkowa szansa na przyczyn\u0119 B\r\n\u2022 <b>P(A|B)</b> \u2013 szansa na skutek A, gdy zachodzi B\r\n\u2022 <b>P(A)</b> \u2013 ca\u0142kowita szansa na skutek A (ze wszystkich \u017Ar\xF3de\u0142)"
     unlockDelaySeconds: 0
-  - hintTitle: "Twierdzenie Bayesa: Przyk\u0142ad"
+  - hintTitle: "Twierdzenie Bayesa: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "W sklepie <b>80%</b> \u017Car\xF3wek pochodzi z fabryki X (<b>5%</b> wadliwych), a <b>20%</b> z fabryki Y (<b>30%</b> wadliwych). Kupiona \u017Car\xF3wka nie dzia\u0142a - jaka jest szansa, \u017Ce pochodzi z fabryki Y?\r\n<b>Krok 1 (szansa na wadliw\u0105 z fabryki Y):</b>\r\n0,20 \xB7 0,30 = <b>0,06</b>\r\n<b>Krok 2 (ca\u0142kowita szansa na wadliw\u0105 \u017Car\xF3wk\u0119 P(Wadliwa)):</b>\r\n(0,80 \xB7 0,05) + (0,20 \xB7 0,30) = 0,04 + 0,06 = <b>0,10</b>\r\n\r\n<b>Wynik:</b> P(Fabryka Y|Wadliwa) = 0,06 / 0,10 = <color=#00FF00><b>0,60 (60%)</b></color>"
+    content: "W sklepie <b>80%</b> \u017Car\xF3wek pochodzi z fabryki X (<b>5%</b> wadliwych), a <b>20%</b> z fabryki Y (<b>30%</b> wadliwych). Kupiona \u017Car\xF3wka nie dzia\u0142a \u2013 jaka jest szansa, \u017Ce pochodzi z fabryki Y?\r\n<b>Krok 1 (szansa na wadliw\u0105 z fabryki Y):</b>\r\n0,20 \xB7 0,30 = <b>0,06</b>.\r\n<b>Krok 2 (ca\u0142kowita szansa na wadliw\u0105 \u017Car\xF3wk\u0119 P(Wadliwa)):</b>\r\n(0,80 \xB7 0,05) + (0,20 \xB7 0,30) = 0,04 + 0,06 = <b>0,10</b>.\r\n\r\n<b>Wynik:</b> P(Fabryka Y|Wadliwa) = 0,06 / 0,10 = <color=#00FF00><b>0,60 (60%)</b></color>."
     unlockDelaySeconds: 0
-  - hintTitle: 'Schemat Bernoulliego: Co to jest?'
+  - hintTitle: 'Schemat Bernoulliego: co to jest?'
     hintImage: {fileID: 0}
     content: "<b>Schemat Bernoulliego</b> opisuje seri\u0119 <b>n niezale\u017Cnych pr\xF3b</b>, z kt\xF3rych ka\u017Cda ko\u0144czy si\u0119 tylko jednym z dw\xF3ch wynik\xF3w: <b>sukcesem</b> lub <b>pora\u017Ck\u0105</b>.\r\n\r\nSzansa na sukces (<b>p</b>) jest identyczna w ka\u017Cdym powt\xF3rzeniu, a wz\xF3r pozwala obliczy\u0107 prawdopodobie\u0144stwo uzyskania dok\u0142adnie <b>k sukces\xF3w</b>."
     unlockDelaySeconds: 0
-  - hintTitle: "Schemat Bernoulliego: Wz\xF3r"
+  - hintTitle: "Schemat Bernoulliego: wz\xF3r"
     hintImage: {fileID: 0}
-    content: "Prawdopodobie\u0144stwo uzyskania dok\u0142adnie <b>k sukces\xF3w</b> w <b>n pr\xF3bach</b> wynosi:\r\n\r\n<color=#00E5FF><b>P\u2099(k) = (n nad k) \xB7 p\u1D4F \xB7 q\u207F\u207B\u1D4F</b></color>\r\n\u2022 <b>(n nad k)</b> - symbol Newtona (liczba sposob\xF3w, na jakie mo\u017Ce wypa\u015B\u0107 k sukces\xF3w w n pr\xF3bach)\r\n\u2022 <b>n</b> - \u0142\u0105czna liczba wszystkich pr\xF3b\r\n\u2022 <b>k</b> - dok\u0142adna liczba oczekiwanych sukces\xF3w\r\n\u2022 <b>p</b> - prawdopodobie\u0144stwo sukcesu w jednej pr\xF3bie\r\n\u2022 <b>q = 1 - p</b> - prawdopodobie\u0144stwo pora\u017Cki w jednej pr\xF3bie"
+    content: "Prawdopodobie\u0144stwo uzyskania dok\u0142adnie <b>k sukces\xF3w</b> w <b>n pr\xF3bach</b> wynosi:\r\n\r\n<color=#00E5FF><b>P\u2099(k) = (n nad k) \xB7 p\u1D4F \xB7 q\u207F\u207B\u1D4F</b></color>\r\n\u2022 <b>(n nad k)</b> \u2013 symbol Newtona (liczba sposob\xF3w, na jakie mo\u017Ce wypa\u015B\u0107 k sukces\xF3w w n pr\xF3bach)\r\n\u2022 <b>n</b> \u2013 \u0142\u0105czna liczba wszystkich pr\xF3b\r\n\u2022 <b>k</b> \u2013 dok\u0142adna liczba oczekiwanych sukces\xF3w\r\n\u2022 <b>p</b> \u2013 prawdopodobie\u0144stwo sukcesu w jednej pr\xF3bie\r\n\u2022 <b>q = 1 - p</b> \u2013 prawdopodobie\u0144stwo pora\u017Cki w jednej pr\xF3bie"
     unlockDelaySeconds: 0
-  - hintTitle: "Schemat Bernoulliego: Przyk\u0142ad"
+  - hintTitle: "Schemat Bernoulliego: przyk\u0142ad"
     hintImage: {fileID: 0}
-    content: "Rzucamy uczciw\u0105 monet\u0105 <b>n = 4</b> razy. Jaka jest szansa, \u017Ce orze\u0142 (sukces, <b>p = 1/2</b>) wypadnie dok\u0142adnie <b>k = 3</b> razy?\n\r\n<b>Krok 1 (parametry):</b>\r\nn = 4,  k = 3,  p = 1/2,  q = 1 - 1/2 = <b>1/2</b>\n\r\n<b>Krok 2 (podstawienie do wzoru):</b>\r\nP\u2084(3) = (4 nad 3) \xB7 (1/2)\xB3 \xB7 (1/2)\u2074\u207B\xB3\r\nP\u2084(3) = 4 \xB7 1/8 \xB7 1/2 = 4/16 = <color=#00FF00><b>1/4 (25%)</b></color>\n(sk\u0105d 4? 3 or\u0142y w 4 rzutach mog\u0105 wypa\u015B\u0107 na 4 sposoby: OOOR, OORO, OROO, ROOO)"
+    content: "Rzucamy uczciw\u0105 monet\u0105 <b>n = 4</b> razy. Jaka jest szansa, \u017Ce orze\u0142 (sukces, <b>p = 1/2</b>) wypadnie dok\u0142adnie <b>k = 3</b> razy?\n\r\n<b>Krok 1 (parametry):</b>\r\nn = 4,  k = 3,  p = 1/2,  q = 1 - 1/2 = <b>1/2</b>.\n\r\n<b>Krok 2 (podstawienie do wzoru):</b>\r\nP\u2084(3) = (4 nad 3) \xB7 (1/2)\xB3 \xB7 (1/2)\u2074\u207B\xB3\r\nP\u2084(3) = 4 \xB7 1/8 \xB7 1/2 = 4/16 = <color=#00FF00><b>1/4 (25%)</b></color>\n(sk\u0105d 4? 3 or\u0142y w 4 rzutach mog\u0105 wypa\u015B\u0107 na 4 sposoby: OOOR, OORO, OROO, ROOO)."
     unlockDelaySeconds: 0
   onRoomEntered:
     m_PersistentCalls:
@@ -134730,7 +134548,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2094180990}
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0.55}
+  m_LocalPosition: {x: 0, y: 0, z: 0.286}
   m_LocalScale: {x: 0.20000002, y: 0.19999999, z: 0.20000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
